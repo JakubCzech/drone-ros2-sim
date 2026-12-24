@@ -1,0 +1,15 @@
+from setuptools import setup
+
+nodes = ['simulator', 'flight', 'camera', 'tracker', 'dashboard', 'smoke']
+setup(
+    name='drone_lab',
+    version='0.1.0',
+    packages=['drone_lab'],
+    package_data={'drone_lab': ['models/*.xml', 'index.html']},
+    data_files=[
+        ('share/ament_index/resource_index/packages', ['resource/drone_lab']),
+        ('share/drone_lab', ['package.xml']),
+        ('share/drone_lab/launch', ['launch/lab.launch.py']),
+    ],
+    entry_points={'console_scripts': [f'{n} = drone_lab.{n}:main' for n in nodes]},
+)

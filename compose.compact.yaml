@@ -1,0 +1,17 @@
+name: drone-lab-compact
+services:
+  compact:
+    image: drone-lab:lyrical
+    build: .
+    init: true
+    working_dir: /lab
+    environment:
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-42}"
+      LP_NUM_THREADS: "2"
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      DETECTOR: "${DETECTOR:-vest}"
+      TRACKING: "${TRACKING:-true}"
+      HEIGHT_M: "${HEIGHT_M:-2.6}"
+      GUST_N: "${GUST_N:-0.032}"
+    command: ["ros2", "launch", "drone_lab", "lab.launch.py"]
+    ports: ["127.0.0.1:${LAB_PORT:-8080}:8080"]

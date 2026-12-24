@@ -1,0 +1,26 @@
+<mujocoinclude>
+  <!-- Body axes FLU. The four thrust sites are FL, RL, RR, FR. -->
+  <body name="cf2x" pos="0 0 0.026">
+    <freejoint/>
+    <inertial pos="0 0 0" mass="0.027" diaginertia="1.4e-5 1.4e-5 2.17e-5"/>
+    <geom type="box" size=".018 .015 .009" rgba=".1 .17 .2 1"/>
+    <geom type="box" size=".014 .008 .005" pos="0 0 .014" rgba=".33 .38 .4 1"/>
+    <geom type="capsule" fromto="-.02807 -.02807 0 .02807 .02807 0" size=".0025" rgba=".13 .14 .14 1"/>
+    <geom type="capsule" fromto="-.02807 .02807 0 .02807 -.02807 0" size=".0025" rgba=".13 .14 .14 1"/>
+    <geom class="hub" pos=".02807 .02807 0"/>
+    <geom class="hub" pos="-.02807 .02807 0"/>
+    <geom class="hub" pos="-.02807 -.02807 0"/>
+    <geom class="hub" pos=".02807 -.02807 0"/>
+    <geom class="disc" pos=".02807 .02807 .015" rgba=".08 .73 .65 .75"/>
+    <geom class="disc" pos="-.02807 .02807 .015"/>
+    <geom class="disc" pos="-.02807 -.02807 .015"/>
+    <geom class="disc" pos=".02807 -.02807 .015" rgba=".08 .73 .65 .75"/>
+    <site name="fl" pos=".02807 .02807 0"/>
+    <site name="rl" pos="-.02807 .02807 0"/>
+    <site name="rr" pos="-.02807 -.02807 0"/>
+    <site name="fr" pos=".02807 -.02807 0"/>
+    <site name="imu" pos="0 0 0"/>
+    <!-- Pinhole looking forward, 15 degrees down. -->
+    <camera name="rgb" pos=".021 0 -.006" xyaxes="0 -1 0 .258819 0 .965926" fovy="55"/>
+  </body>
+</mujocoinclude>

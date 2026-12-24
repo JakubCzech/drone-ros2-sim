@@ -1,0 +1,36 @@
+name: drone-lab
+x-node: &node
+  image: drone-lab:lyrical
+  pull_policy: never
+  init: true
+  working_dir: /lab
+  environment:
+    ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-42}"
+    RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+    FASTDDS_BUILTIN_TRANSPORTS: UDPv4
+    LP_NUM_THREADS: "2"
+
+services:
+  simulator:
+    <<: *node
+    build: .
+    command: ["ros2", "run", "drone_lab", "simulator", "--ros-args", "-p", "gust_newtons:=${GUST_N:-0.032}"]
+  flight:
+    <<: *node
+    command: ["ros2", "run", "drone_lab", "flight", "--ros-args", "-p", "tracking:=${TRACKING:-true}", "-p", "height:=${HEIGHT_M:-2.6}"]
+  camera:
+    <<: *node
+    command: ["ros2", "run", "drone_lab", "camera"]
+  tracker:
+    <<: *node
+    command: ["ros2", "run", "drone_lab", "tracker", "--ros-args", "-p", "detector:=${DETECTOR:-vest}"]
+  dashboard:
+    <<: *node
+    command: ["ros2", "run", "drone_lab", "dashboard"]
+    ports: ["127.0.0.1:${LAB_PORT:-8080}:8080"]
+  recorder:
+    <<: *node
+    profiles: [record]
+    volumes: ["./bags:/bags"]
+    working_dir: /bags
+    command: ["ros2", "bag", "record", "--topics", "/clock", "/drone/odom", "/drone/imu", "/drone/motors", "/camera/image_raw", "/camera/camera_info", "/vision/target", "/vision/overlay/compressed"]

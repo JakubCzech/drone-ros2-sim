@@ -1,0 +1,11 @@
+#!/bin/sh
+# Execute ROS tools in the already running stack (no additional DDS participant container).
+set -eu
+cd "$(dirname "$0")"
+service=flight
+if [ "${1:-}" = "--compact" ]; then
+    shift
+    export COMPOSE_FILE=compose.compact.yaml
+    service=compact
+fi
+exec docker compose exec -T "$service" bash /lab/src/drone_lab/entrypoint.sh "$@"

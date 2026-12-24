@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lot próbny · Crazyflie 2.x</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c141b;color:#eff5f8;font:15px system-ui,sans-serif}
+main{width:min(1100px,94%);margin:4vh auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-1px;margin:6px 0 22px}
+small,.tag{font:12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:#92adbb}
+.tag{color:#69ecc7}#status{border:1px solid currentColor;padding:8px 12px;border-radius:20px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+section{background:#131f29;border:1px solid #293947;padding:20px;border-radius:16px;min-width:0}
+figure{margin:16px 0;aspect-ratio:3/2;position:relative;background:#0b141a;border-radius:8px;overflow:hidden}
+img{width:100%;height:100%;display:block}
+figure:after{content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%);border:1px solid white;border-radius:50%;box-shadow:0 0 0 1px #0005}
+b,output{font:500 17px monospace;font-variant-numeric:tabular-nums}
+strong{font-size:36px;font-weight:500;display:block;margin:10px 0}
+#values{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:18px 0 26px}
+#values b{display:block;margin-top:5px;font-size:21px}
+hr{border:0;border-top:1px solid #30404c;margin:20px 0}
+meter{width:52%;height:16px;accent-color:#69ecc7}
+.motor{margin-top:12px}
+svg{display:block;width:100%;height:116px;margin:14px 0 0;background:repeating-linear-gradient(to top,#2b3945 0 1px,transparent 1px 25%)}
+footer{padding:18px 2px;color:#91acb9;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:16px}main{margin:20px auto}}
+</style>
+<main>
+<header><div><small>MuJoCo &nbsp; / &nbsp; ROS 2 Lyrical</small><h1>Lot próbny · Crazyflie 2.x</h1></div>
+<span id="status" class="tag">Łączenie…</span></header>
+<div class="grid">
+<section>
+<div class="row"><small>Kamera pokładowa</small><span class="tag" id="lock">Brak obrazu</span></div>
+<figure><img id="rgb" alt="Oczekiwanie na obraz z kamery"></figure>
+<div class="row"><small>Błąd poziomy</small><output id="error">—</output></div>
+<hr>
+<div class="row"><small>Odchylenie od punktu startu · XY</small><b id="offset">—</b></div>
+<svg viewBox="0 0 600 116" preserveAspectRatio="none" aria-label="Odległość od punktu startu do 25 centymetrów">
+<polyline id="trace" fill="none" stroke="#69ecc7" stroke-width="2.5"/></svg>
+<div class="row"><small>Ostatnie 20 s</small><small>0–25 cm</small></div>
+</section>
+<section>
+<div class="row"><small>Wysokość</small><output id="time">—</output></div>
+<strong id="alt">—</strong>
+<hr>
+<div id="values"></div>
+<hr>
+<div class="row"><small>Wirniki</small><small>obr./min</small></div>
+<div id="motors"></div>
+</section>
+</div>
+<footer>Symulacja 3D · Kamera RGB 480 × 320 · Wskaźniki odnoszą się do czasu symulacji.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let samples=[], loading=false;
+async function refresh(){
+ try {
+  const d=await (await fetch('/state',{signal:AbortSignal.timeout(1800)})).json();
+  el('status').textContent=d.running?'● W locie':'Pauza symulacji';
+  const ok=d.live && d.visible && d.t-d.exposure<.8;
+  el('lock').textContent=!d.live?'Brak obrazu':ok?'Wykryto cel':'Brak celu';
+  el('rgb').style.opacity=d.live?1:.18;
+  if(d.live && !loading){
+    const pic=new Image(); loading=true;
+    pic.onload=()=>{el('rgb').src=pic.src;loading=false};
+    pic.onerror=()=>loading=false;
+    pic.src='/frame.jpg?t='+d.t;
+  }
+  if(d.t===undefined) return;
+  el('time').textContent=d.t.toFixed(1)+' s';
+  el('error').textContent=ok?d.error.toFixed(1)+'°':'—';
+  el('alt').textContent=d.z.toFixed(3)+' m';
+  const offset=Math.hypot(d.x,d.y)*100;
+  el('offset').textContent=offset.toFixed(1)+' cm';
+  if(d.t<samples.at(-1)?.[0]) samples=[];
+  if(d.t!==samples.at(-1)?.[0]) samples.push([d.t,offset]);
+  samples=samples.filter(([t])=>d.t-t<=20);
+  el('trace').setAttribute('points',samples.map(([t,v])=>[600-(d.t-t)*30,114-Math.min(25,v)*4.5].join(',')).join(' '));
+  el('values').innerHTML=[['Przechył',d.roll],['Pochylenie',d.pitch],['Kurs',d.yaw],['Oś X',d.x*100],['Oś Y',d.y*100]].map(([k,v],i)=>
+     '<div><small>'+k+'</small><b>'+v.toFixed(1)+(i<3?'°':' cm')+'</b></div>').join('');
+  el('motors').innerHTML=(d.rpm||[]).map((rpm,i)=>'<div class="row motor"><small>'+['FL','RL','RR','FR'][i]+'</small><meter max="22000" value="'+rpm+'"></meter><b>'+rpm+'</b></div>').join('');
+ }catch(e){el('status').textContent='Brak połączenia';el('rgb').style.opacity=.18}
+ finally{setTimeout(refresh,100)}
+}
+refresh();
+</script>
+</html>

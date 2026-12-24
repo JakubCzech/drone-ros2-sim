@@ -1,0 +1,48 @@
+<mujoco model="Flight lab">
+  <option timestep="0.002" integrator="RK4"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <quality offsamples="1" shadowsize="1024"/>
+    <map znear=".003" zfar="12"/>
+    <headlight ambient=".45 .45 .45" diffuse=".45 .45 .45" specular=".05 .05 .05"/>
+  </visual>
+  <default>
+    <site size=".001" rgba="0 0 0 0"/>
+    <default class="hub">
+      <geom type="cylinder" size=".004 .012" rgba=".3 .32 .33 1"/>
+    </default>
+    <default class="disc">
+      <geom type="cylinder" size=".023 .0004" contype="0" conaffinity="0" rgba=".2 .25 .3 .65"/>
+    </default>
+    <default class="actor">
+      <geom type="capsule" contype="0" conaffinity="0" rgba=".13 .19 .29 1"/>
+    </default>
+    <motor ctrllimited="true" ctrlrange="0 .149"/>
+  </default>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1=".22 .48 .74" rgb2=".85 .92 .96" width="256" height="1024"/>
+    <texture name="tile" type="2d" builtin="checker" rgb1=".28 .37 .40" rgb2=".31 .41 .44" width="256" height="256" mark="edge" markrgb=".5 .59 .6"/>
+    <material name="floor" texture="tile" texrepeat="1 1" texuniform="true" specular=".05"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -3 8" dir=".4 .2 -1" type="directional" diffuse=".49 .49 .47"/>
+    <geom name="ground" type="plane" size="15 15 .1" material="floor"/>
+    <geom type="box" pos="10 0 .45" size=".3 12 .45" rgba=".25 .3 .38 1"/>
+    <geom type="box" pos="9 4 1.1" size=".6 .6 1.1" rgba=".2 .45 .53 1"/>
+    <geom type="box" pos="8 -4 .6" size=".6 1 .6" rgba=".16 .4 .45 1"/>
+    <geom type="box" pos="4.3 0 .001" size=".04 7 .001" rgba=".88 .91 .84 1"/>
+    <geom type="box" pos="5.7 0 .001" size=".04 7 .001" rgba=".88 .91 .84 1"/>
+    <include file="cf2x.xml"/>
+    <include file="walker.xml"/>
+  </worldbody>
+  <actuator>
+    <motor name="fl" site="fl" gear="0 0 1 0 0 .02512658"/>
+    <motor name="rl" site="rl" gear="0 0 1 0 0 -.02512658"/>
+    <motor name="rr" site="rr" gear="0 0 1 0 0 .02512658"/>
+    <motor name="fr" site="fr" gear="0 0 1 0 0 -.02512658"/>
+  </actuator>
+  <sensor>
+    <gyro site="imu" name="gyro"/>
+    <accelerometer site="imu" name="accel"/>
+  </sensor>
+</mujoco>
