@@ -16,18 +16,24 @@ from .vision import vest, bearing, vertical_bearing
 CONTROLLERS = ('pid', 'lqr', 'mpc')
 
 
-def simulate(camera, controller, scenario, seed, duration, estimator):
+def simulate(camera, controller, scenario, seed, duration, estimator, *,
+             gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20):
     pilot = Pilot(controller=controller, follow_xy=True)
     s, nav = Simulation(), Navigation(estimator, seed)
+    nav.sensors.noise = noise
+    pilot.regulator.set_scales(gains)
     queue, rows = deque(), []
     for tick in range(round(duration/DT)):
         t, d = s.time, s.data
         xyz = d.qpos[:3]
-        if tick % 20 == 0 and not camera_off(scenario, t):
-            box = vest(camera.image(t, xyz, d.qpos[3:]))
+        if tick % period == 0 and not camera_off(scenario, t):
+            rgb = camera.image(t, xyz, d.qpos[3:])
+            if light != 1.:
+                rgb = np.clip(rgb.astype(np.float32)*light, 0, 255).astype(np.uint8)
+            box = vest(rgb)
             observation = ((bearing(box, W, FOCAL), True, vertical_bearing(box, H, FOCAL, 'vest'))
                            if box else (0., False, 0.))
-            queue.append((tick+10, t, observation))
+            queue.append((tick+delay_ticks, t, observation))
         while queue and queue[0][0] <= tick:
             _, stamp, angles = queue.popleft()
             pilot.observe(stamp, *angles)
@@ -38,7 +44,7 @@ def simulate(camera, controller, scenario, seed, duration, estimator):
         # Ground truth is for evaluation and rendering only in EKF mode.
         actor = np.array([5., 3.1*np.sin(.42*t)])
         lateral = xyz[1]-actor[1]
-        force = wind(scenario, t)
+        force = wind(scenario, t, force_n)
         rows.append(dict(time_s=t, x_m=xyz[0], y_m=xyz[1], z_m=xyz[2],
                          altitude_error_m=xyz[2]-pilot.height,
                          distance_error_m=np.linalg.norm(xyz[:2]-actor)-4.,

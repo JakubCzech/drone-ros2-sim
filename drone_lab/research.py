@@ -1,0 +1,119 @@
+"""Paired CPU MuJoCo flights, rendered RGB observations and EKF navigation."""
+import argparse
+import atexit
+from concurrent.futures import ProcessPoolExecutor
+from itertools import product
+import json
+from multiprocessing import get_context
+from pathlib import Path
+from statistics import mean
+
+from .experiment import CONTROLLERS, metrics, simulate, write_csv
+from .scene import Camera
+
+DEFAULT = (1., 1., 1.)
+GRID = tuple(product((.85, 1., 1.2), (.7, 1.), (1., 1.2)))
+TRAIN = (101, 102)
+VALIDATION = (201, 202, 203, 204)
+_camera = None
+
+
+def init_worker():
+    global _camera
+    _camera = Camera()
+    atexit.register(_camera.close)
+
+
+def conditions(seed):
+    return dict(seed=seed, scenario='combined' if seed % 2 == 0 else 'wind',
+                light=(.72, .9, 1., 1.15)[seed % 4],
+                delay_ticks=(4, 12, 24)[seed % 3],
+                force_n=(.016, .028, .04)[(seed//3) % 3],
+                noise=(.8, 1., 1.4)[(seed//9) % 3])
+
+
+def flight(job):
+    controller, gains, seed = job
+    case = conditions(seed)
+    trace = simulate(_camera, controller, duration=12., estimator='ekf',
+                     gains=gains, period=25, **case)
+    m = metrics(trace)
+    closest = min(r['distance_error_m']+4 for r in trace)
+    violation = closest < 3 or any(not 1.8 < r['z_m'] < 3.4 for r in trace[500:])
+    score = (m['range_rmse'] + .4*m['lateral_rmse'] + 2*m['alt_rmse']
+             + .6*(1-m['follow_fraction']) + 10*int(violation))
+    return dict(controller=controller, kp=gains[0], ki=gains[1], kd=gains[2],
+                **case, **m, min_distance=closest, violation=violation, score=score)
+
+
+def run_batch(pool, jobs, out):
+    rows = []
+    for i, row in enumerate(pool.map(flight, jobs), 1):
+        rows.append(row)
+        if i % 12 == 0 or i == len(jobs):
+            print(f'{out.name} {i}/{len(jobs)}', flush=True)
+            write_csv(out, rows)
+    return rows
+
+
+def save(path, data):
+    path.write_text(json.dumps(data, indent=2, allow_nan=False)+'\n')
+
+
+def tune(pool, out):
+    rows = run_batch(pool, [('pid', g, s) for g in GRID for s in TRAIN], out/'train.csv')
+    def key(r):
+        return r['kp'], r['ki'], r['kd']
+    def cost(g):
+        return mean(r['score'] for r in rows if key(r) == g)
+    winner = min(GRID, key=cost)
+    trials = run_batch(pool, [('pid', g, s) for g in dict.fromkeys((winner, DEFAULT))
+                               for s in VALIDATION], out/'validation.csv')
+    def validation(g):
+        return mean(r['score'] for r in trials if key(r) == g)
+    accept = (validation(winner) < validation(DEFAULT) and
+              not any(r['violation'] for r in trials if key(r) == winner))
+    result = dict(candidate=winner, baseline_score=validation(DEFAULT),
+                  candidate_score=validation(winner), accepted=accept,
+                  selected=winner if accept else DEFAULT)
+    save(out/'tuning.json', result)
+    print(result, flush=True)
+    return result['selected']
+
+
+def campaign(pool, out, gains, count=72):
+    jobs = [(name, gains if name == 'pid' else DEFAULT, seed)
+            for seed in range(300, 300+count) for name in CONTROLLERS]
+    rows = run_batch(pool, jobs, out/'flights.csv')
+    summary = []
+    for name in CONTROLLERS:
+        selected = [r for r in rows if r['controller'] == name]
+        stats = {k: mean(r[k] for r in selected)
+                 for k in ('score', 'range_rmse', 'lateral_rmse', 'alt_rmse', 'follow_fraction')}
+        summary.append(dict(controller=name, flights=len(selected),
+                            violations=sum(r['violation'] for r in selected), **stats))
+    summary.sort(key=lambda r: (r['violations'], r['score']))
+    save(out/'ranking.json', summary)
+    print(summary, flush=True)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['tune', 'full', 'smoke'])
+    parser.add_argument('--out', type=Path, default=Path('reports/research'))
+    parser.add_argument('--jobs', type=int, default=2, choices=range(1, 9))
+    args = parser.parse_args()
+    args.out.mkdir(exist_ok=True, parents=True)
+    with ProcessPoolExecutor(args.jobs, mp_context=get_context('spawn'),
+                             initializer=init_worker) as pool:
+        if args.mode == 'smoke':
+            campaign(pool, args.out, DEFAULT, 2)
+        else:
+            gains = tune(pool, args.out)
+            if args.mode == 'full':
+                campaign(pool, args.out, gains)
+
+
+if __name__ == '__main__':
+    main()

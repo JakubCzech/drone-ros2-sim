@@ -40,11 +40,12 @@ ACC_STD, GYRO_STD, ANGLE_STD = .12, .005, .006
 
 class Sensors:
     def __init__(self, seed=42):
+        self.noise = 1.
         self.rng = np.random.default_rng(seed)
 
     def read(self, sim, scenario):
         d, now = sim.data, sim.time
-        scale = 3. if noisy(scenario, now) else 1.
+        scale = self.noise*(3. if noisy(scenario, now) else 1.)
         # Always draw the same samples, including during GPS outages.
         g, a, angle, gps = self.rng.standard_normal((4, 3))*scale
         return Sample(

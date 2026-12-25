@@ -61,12 +61,21 @@ class Controller:
             raise ValueError('controller must be pd, pid, lqr or mpc')
         self.name, self.dt = name, dt
         self.integral = np.zeros(3)
+        self.set_scales((1., 1., 1.))
         if name == 'lqr':
             horizontal = lqr_gain(dt, 25., 4.)
             self.k = np.array([horizontal, horizontal, lqr_gain(dt, 81., 7.)])
         if name == 'mpc':
             self.mpc = MPC()
             self.ticks = 0
+
+    def set_scales(self, scales):
+        factors = np.asarray(scales, float)
+        if factors.shape != (3,) or not ((.5 <= factors) & (factors <= 1.5)).all():
+            raise ValueError('PID multipliers must be three numbers in [0.5, 1.5]')
+        self.scales = tuple(factors)
+        self.kp, self.ki, self.kd = factors[:, None]*np.array(
+            [[4., 4., 9.], [.55, .55, .85], [3.4, 3.4, 5.]])
 
     def reset_xy(self):
         self.integral[:2] = 0.
@@ -78,8 +87,8 @@ class Controller:
         lim = np.array([1.45, 1.45, 4.] if tracking else [2.4, 2.4, 4.])
         if self.name == 'pid':
             proposal = np.clip(self.integral + self.dt*error, -.5, .5)
-            p_d = np.array([4., 4., 9.])*error + [3.4, 3.4, 5.]*dv
-            ki = np.array([.55, .55, .85])
+            p_d = self.kp*error + self.kd*dv
+            ki = self.ki
             saturated = np.abs(p_d + ki*proposal) > lim
             self.integral = np.where(saturated & (error*p_d > 0), self.integral, proposal)
             result = p_d + ki*self.integral

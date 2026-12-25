@@ -12,6 +12,7 @@ services:
       SCENARIO: "${SCENARIO:-legacy}"
       ESTIMATOR: "${ESTIMATOR:-truth}"
       CONTROLLER: "${CONTROLLER:-pd}"
+      PID_SCALES: "${PID_SCALES:-1.0,1.0,1.0}"
       SEED: "${SEED:-42}"
       DETECTOR: "${DETECTOR:-vest}"
       TRACKING: "${TRACKING:-true}"

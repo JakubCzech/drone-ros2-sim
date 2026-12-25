@@ -70,7 +70,9 @@ class Pilot:
         if self.previous == t:
             return self.command
         if self.previous is not None and t < self.previous:
+            scales = self.regulator.scales
             self.__init__(self.height, self.tracking, self.follow_xy, self.follower.distance, self.regulator.name)
+            self.regulator.set_scales(scales)
         self.previous = t
         r = rotation(quat)
         roll, pitch, yaw = euler(r)
