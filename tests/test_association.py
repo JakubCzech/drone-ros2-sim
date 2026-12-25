@@ -28,3 +28,11 @@ class Association(unittest.TestCase):
         self.assertEqual(optical_point(d, (20, 0, 40, 40), 30), (0., 0., 4.))
         d[:] = np.nan
         self.assertIsNone(optical_point(d, (20, 0, 40, 40), 30))
+
+    def test_occluded_shrinking_box_never_inverts(self):
+        from drone_lab.association import Track
+        k = Track(1, (10, 10, 20, 20), 0.)
+        k.x[4:] = (15, 15, -15, -15)
+        k.predict(.6)
+        a, b, c, d = k.box
+        self.assertTrue(a < c and b < d)

@@ -18,7 +18,9 @@ class Track:
 
     @property
     def box(self):
-        return tuple(self.x[:4].round().astype(int))
+        # A shrinking silhouette at occlusion can invert extrapolated corners.
+        x0, y0, x1, y1 = map(int, self.x[:4].round())
+        return x0, y0, max(x0+1, x1), max(y0+1, y1)
 
     def predict(self, t):
         dt, self.time = t-self.time, t
