@@ -1,0 +1,497 @@
+{
+  "baseline": {
+    "flights": 27,
+    "alarms": 23,
+    "min_distance": 3.430036378142129,
+    "frames": 1296,
+    "xy_pairs": 742,
+    "rejected": 8,
+    "crossing": 23,
+    "cross_rejected": 8,
+    "delayed": 13,
+    "replaced": 0,
+    "shifts": 0,
+    "post_count": 76,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 719,
+    "other_rejected": 0,
+    "range_rmse": {
+      "count": 27,
+      "mean": 0.5659982755915813,
+      "median": 0.5040990041746466,
+      "matched": 27,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "alt_rmse": {
+      "count": 27,
+      "mean": 0.16924555692197013,
+      "median": 0.16185074963669174,
+      "matched": 27,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "follow_fraction": {
+      "count": 27,
+      "mean": 0.9800529100529101,
+      "median": 1.0,
+      "matched": 27,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "delayed_raw_m": {
+      "count": 13,
+      "mean": 0.6948290758830429,
+      "median": 0.7372103227528073,
+      "matched": 13,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "delayed_used_m": {
+      "count": 13,
+      "mean": 0.6948290758830429,
+      "median": 0.7372103227528073,
+      "matched": 13,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "post_error_m": {
+      "count": 23,
+      "mean": 0.29122347508946317,
+      "median": 0.24846995334731845,
+      "matched": 23,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0
+    },
+    "cross_dt_s": {
+      "count": 23,
+      "mean": 0.25,
+      "median": 0.25,
+      "matched": 23,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "cross_innovation_m": {
+      "count": 23,
+      "mean": 1.018275790912173,
+      "median": 1.1589449854995242,
+      "matched": 23,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    }
+  },
+  "pending": {
+    "flights": 27,
+    "alarms": 23,
+    "min_distance": 3.4061613466175023,
+    "frames": 1296,
+    "xy_pairs": 745,
+    "rejected": 5,
+    "crossing": 22,
+    "cross_rejected": 4,
+    "delayed": 13,
+    "replaced": 13,
+    "shifts": 0,
+    "post_count": 83,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 723,
+    "other_rejected": 1,
+    "range_rmse": {
+      "count": 27,
+      "mean": 0.5457459766807324,
+      "median": 0.5040990041746466,
+      "matched": 27,
+      "mean_delta": -0.020252298910848864,
+      "lower": 11,
+      "higher": 2,
+      "mean_delta_interval95": [
+        -0.03824580844294215,
+        -0.005898270106115562
+      ]
+    },
+    "alt_rmse": {
+      "count": 27,
+      "mean": 0.16926112704860716,
+      "median": 0.16186283930561784,
+      "matched": 27,
+      "mean_delta": 1.55701266370239e-05,
+      "lower": 6,
+      "higher": 7,
+      "mean_delta_interval95": [
+        -0.00015190106442110354,
+        0.0001948369341611208
+      ]
+    },
+    "follow_fraction": {
+      "count": 27,
+      "mean": 0.987037037037037,
+      "median": 1.0,
+      "matched": 27,
+      "mean_delta": 0.0069841269841269815,
+      "lower": 1,
+      "higher": 3,
+      "mean_delta_interval95": [
+        -0.0003703703703703707,
+        0.016243386243386237
+      ]
+    },
+    "delayed_raw_m": {
+      "count": 13,
+      "mean": 0.6948290758830429,
+      "median": 0.7372103227528073,
+      "matched": 13,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "delayed_used_m": {
+      "count": 13,
+      "mean": 0.16348091575005544,
+      "median": 0.13410738370854505,
+      "matched": 13,
+      "mean_delta": -0.5313481601329875,
+      "lower": 12,
+      "higher": 1,
+      "mean_delta_interval95": [
+        -0.6734515544322797,
+        -0.37449981746885824
+      ]
+    },
+    "post_error_m": {
+      "count": 23,
+      "mean": 0.2608271972564429,
+      "median": 0.2380194505657081,
+      "matched": 23,
+      "mean_delta": -0.030396277833020287,
+      "lower": 9,
+      "higher": 4,
+      "mean_delta_interval95": [
+        -0.058803200810826954,
+        -0.008018917492003163
+      ]
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_dt_s": {
+      "count": 22,
+      "mean": 0.25,
+      "median": 0.25,
+      "matched": 22,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "cross_innovation_m": {
+      "count": 22,
+      "mean": 0.7691832470964037,
+      "median": 0.6258475245836439,
+      "matched": 22,
+      "mean_delta": -0.23604428462196922,
+      "lower": 12,
+      "higher": 0,
+      "mean_delta_interval95": [
+        -0.3513356634091758,
+        -0.1255285886888732
+      ]
+    }
+  },
+  "aligned": {
+    "flights": 27,
+    "alarms": 23,
+    "min_distance": 3.4760893497832432,
+    "frames": 1296,
+    "xy_pairs": 750,
+    "rejected": 0,
+    "crossing": 23,
+    "cross_rejected": 0,
+    "delayed": 13,
+    "replaced": 13,
+    "shifts": 23,
+    "post_count": 92,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 727,
+    "other_rejected": 0,
+    "range_rmse": {
+      "count": 27,
+      "mean": 0.5474592973325031,
+      "median": 0.501627634970616,
+      "matched": 27,
+      "mean_delta": -0.018538978259078236,
+      "lower": 18,
+      "higher": 5,
+      "mean_delta_interval95": [
+        -0.036016473909227624,
+        -0.001857994002698434
+      ]
+    },
+    "alt_rmse": {
+      "count": 27,
+      "mean": 0.16927514264437338,
+      "median": 0.16187541386446277,
+      "matched": 27,
+      "mean_delta": 2.9585722403239776e-05,
+      "lower": 13,
+      "higher": 10,
+      "mean_delta_interval95": [
+        -0.00012018553978292103,
+        0.00020301012242470397
+      ]
+    },
+    "follow_fraction": {
+      "count": 27,
+      "mean": 1.0,
+      "median": 1.0,
+      "matched": 27,
+      "mean_delta": 0.019947089947089942,
+      "lower": 0,
+      "higher": 8,
+      "mean_delta_interval95": [
+        0.008834656084656084,
+        0.03253968253968253
+      ]
+    },
+    "delayed_raw_m": {
+      "count": 13,
+      "mean": 0.6948290758830429,
+      "median": 0.7372103227528073,
+      "matched": 13,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "delayed_used_m": {
+      "count": 13,
+      "mean": 0.16348091575005544,
+      "median": 0.13410738370854505,
+      "matched": 13,
+      "mean_delta": -0.5313481601329875,
+      "lower": 12,
+      "higher": 1,
+      "mean_delta_interval95": [
+        -0.6734515544322797,
+        -0.37449981746885824
+      ]
+    },
+    "post_error_m": {
+      "count": 23,
+      "mean": 0.2518425694113501,
+      "median": 0.19846662254583272,
+      "matched": 23,
+      "mean_delta": -0.03938090567811304,
+      "lower": 15,
+      "higher": 8,
+      "mean_delta_interval95": [
+        -0.0811518126925659,
+        0.00536588737365386
+      ]
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_dt_s": {
+      "count": 23,
+      "mean": 0.25,
+      "median": 0.25,
+      "matched": 23,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "cross_innovation_m": {
+      "count": 23,
+      "mean": 0.3774748215100614,
+      "median": 0.37355620234767933,
+      "matched": 23,
+      "mean_delta": -0.6408009694021116,
+      "lower": 22,
+      "higher": 1,
+      "mean_delta_interval95": [
+        -0.8286246825154692,
+        -0.4539970397806197
+      ]
+    }
+  },
+  "on_reject": {
+    "flights": 27,
+    "alarms": 23,
+    "min_distance": 3.430036378142129,
+    "frames": 1296,
+    "xy_pairs": 750,
+    "rejected": 0,
+    "crossing": 23,
+    "cross_rejected": 0,
+    "delayed": 13,
+    "replaced": 0,
+    "shifts": 8,
+    "post_count": 92,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 727,
+    "other_rejected": 0,
+    "range_rmse": {
+      "count": 27,
+      "mean": 0.5577815185821989,
+      "median": 0.5206538774953127,
+      "matched": 27,
+      "mean_delta": -0.008216757009382333,
+      "lower": 6,
+      "higher": 2,
+      "mean_delta_interval95": [
+        -0.022025322252683402,
+        0.004924921231871805
+      ]
+    },
+    "alt_rmse": {
+      "count": 27,
+      "mean": 0.16930858121671508,
+      "median": 0.16185074963669174,
+      "matched": 27,
+      "mean_delta": 6.302429474494605e-05,
+      "lower": 5,
+      "higher": 3,
+      "mean_delta_interval95": [
+        -4.532689701080916e-05,
+        0.00021528971956435338
+      ]
+    },
+    "follow_fraction": {
+      "count": 27,
+      "mean": 1.0,
+      "median": 1.0,
+      "matched": 27,
+      "mean_delta": 0.019947089947089942,
+      "lower": 0,
+      "higher": 8,
+      "mean_delta_interval95": [
+        0.008834656084656084,
+        0.03253968253968253
+      ]
+    },
+    "delayed_raw_m": {
+      "count": 13,
+      "mean": 0.6948290758830429,
+      "median": 0.7372103227528073,
+      "matched": 13,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "delayed_used_m": {
+      "count": 13,
+      "mean": 0.6948290758830429,
+      "median": 0.7372103227528073,
+      "matched": 13,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "post_error_m": {
+      "count": 23,
+      "mean": 0.27875249462643414,
+      "median": 0.22434162452046938,
+      "matched": 23,
+      "mean_delta": -0.012470980463028981,
+      "lower": 6,
+      "higher": 2,
+      "mean_delta_interval95": [
+        -0.0519379645621727,
+        0.02739862451415669
+      ]
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_dt_s": {
+      "count": 23,
+      "mean": 0.25,
+      "median": 0.25,
+      "matched": 23,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "cross_innovation_m": {
+      "count": 23,
+      "mean": 0.6527602680859453,
+      "median": 0.5874338643167468,
+      "matched": 23,
+      "mean_delta": -0.3655155228262277,
+      "lower": 8,
+      "higher": 0,
+      "mean_delta_interval95": [
+        -0.5942068575700923,
+        -0.16675104434975607
+      ]
+    }
+  }
+}

@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.7.0
+## Wersja 1.8.0
+
+Po przełączeniu estymatora wysokości filtr może przeliczyć ostatnią obserwację z użyciem zapisanej pozycji drona z zapasowego EKF. W 54 porównaniach przy błędzie barometru +40 cm korekta warunkowa zmniejszyła liczbę odrzuceń przy przełączeniu **z 6 do 0**. Udział FOLLOW wzrósł z 96,01% do 96,86% przy tej samej liczbie zdjęć. W trzech próbach wzrósł błąd odstępu, dlatego korekta pozostaje w eksperymencie offline.
+
+[Wyniki i dziennik badań](docs/v1.8/README.md) · [Sześć prób z korektą](docs/v1.8/switch.svg) · [Odtwarzanie w Compose](docs/experiments.md#korekta-pozycji-po-przełączeniu-ekf)
+
+### Wersja 1.7.0
 
 W trybie `CAMERA_CADENCE=resume` można wybrać, ile kolejnych odczytów wysokości ma potwierdzić powrót powyżej progu. W 19 porównaniach osiem odczytów zmniejszyło liczbę przedwczesnych sygnałów dla kamery **z 4 do 1**, ale mediana powrotu do stabilnego FOLLOW wzrosła **ze 170 do 240 ms**. Dlatego pozostają domyślne `RESUME_CONFIRM_TICKS=1` i standardowa kamera 10 Hz.
 
@@ -50,6 +56,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Korekta pozycji po przełączeniu EKF, 4 warianty | `make benchmark-switch JOBS=4` |
 | Potwierdzenie wysokości przez 1, 4 lub 8 odczytów | `make benchmark-confirmation JOBS=4` |
 | Synchronizacja kamery z odblokowaniem wysokości, zmienne opóźnienia | `make benchmark-resume JOBS=4` |
 | Decyzja kamery na podstawie opóźnionych wyników detekcji | `make benchmark-feedback JOBS=4` |

@@ -134,6 +134,19 @@ Sygnał jest jednorazowy. Jeśli subskrypcja zacznie się za późno lub w danym
 
 Polecenie `make benchmark-confirmation JOBS=4` odtwarza [porównanie 1, 4 i 8 odczytów](v1.7/README.md). Parametr `resume_confirm_ticks` węzła `flight` jest odczytywany przy uruchomieniu, zarówno w pełnym, jak i kompaktowym Compose.
 
+### Korekta pozycji po przełączeniu EKF
+
+W symulacji z `ekf_guard` część zdjęć zrobionych przed wykryciem awarii barometru trafia do sterownika już po przełączeniu na zapasowy filtr IMU/GPS. Eksperyment [porównuje cztery sposoby obsługi historii zdjęć](v1.8/README.md). Działa wyłącznie w procesie badawczym z syntetycznym obrazem RGB. Nie zmienia zachowania węzła `flight`.
+
+```bash
+make benchmark-switch JOBS=4
+# Po zbudowaniu obrazu można odtworzyć tylko 16 lotów referencyjnych
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab switch_eval --series reference --out /reports/switch --jobs 2
+```
+
+Wyniki trafiają do `reports/switch/`. Opcja `--series` przyjmuje także `flights`, `validation`, `down` i `control`. Pełna seria zapisuje dodatkowo zbiorczy raport `up.json` dla dodatniego błędu barometru. Każdy wiersz CSV opisuje jeden lot. Pliki o nazwach zaczynających się od ziarna symulacji zawierają zdarzenia filtra pozycji.
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

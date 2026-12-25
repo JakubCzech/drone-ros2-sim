@@ -1,0 +1,452 @@
+{
+  "baseline": {
+    "flights": 9,
+    "alarms": 0,
+    "min_distance": 3.6897663998417416,
+    "frames": 432,
+    "xy_pairs": 251,
+    "rejected": 0,
+    "crossing": 0,
+    "cross_rejected": 0,
+    "delayed": 0,
+    "replaced": 0,
+    "shifts": 0,
+    "post_count": 0,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 251,
+    "other_rejected": 0,
+    "range_rmse": {
+      "count": 9,
+      "mean": 0.23426388280357796,
+      "median": 0.22857568541219342,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "alt_rmse": {
+      "count": 9,
+      "mean": 0.05936511823346583,
+      "median": 0.05979463507270033,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "follow_fraction": {
+      "count": 9,
+      "mean": 1.0,
+      "median": 1.0,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0
+    },
+    "delayed_raw_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0
+    },
+    "delayed_used_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0
+    },
+    "post_error_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0
+    },
+    "cross_dt_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0
+    },
+    "cross_innovation_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0
+    }
+  },
+  "pending": {
+    "flights": 9,
+    "alarms": 0,
+    "min_distance": 3.6897663998417416,
+    "frames": 432,
+    "xy_pairs": 251,
+    "rejected": 0,
+    "crossing": 0,
+    "cross_rejected": 0,
+    "delayed": 0,
+    "replaced": 0,
+    "shifts": 0,
+    "post_count": 0,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 251,
+    "other_rejected": 0,
+    "range_rmse": {
+      "count": 9,
+      "mean": 0.23426388280357796,
+      "median": 0.22857568541219342,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "alt_rmse": {
+      "count": 9,
+      "mean": 0.05936511823346583,
+      "median": 0.05979463507270033,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "follow_fraction": {
+      "count": 9,
+      "mean": 1.0,
+      "median": 1.0,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "delayed_raw_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "delayed_used_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "post_error_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_dt_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_innovation_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    }
+  },
+  "aligned": {
+    "flights": 9,
+    "alarms": 0,
+    "min_distance": 3.6897663998417416,
+    "frames": 432,
+    "xy_pairs": 251,
+    "rejected": 0,
+    "crossing": 0,
+    "cross_rejected": 0,
+    "delayed": 0,
+    "replaced": 0,
+    "shifts": 0,
+    "post_count": 0,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 251,
+    "other_rejected": 0,
+    "range_rmse": {
+      "count": 9,
+      "mean": 0.23426388280357796,
+      "median": 0.22857568541219342,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "alt_rmse": {
+      "count": 9,
+      "mean": 0.05936511823346583,
+      "median": 0.05979463507270033,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "follow_fraction": {
+      "count": 9,
+      "mean": 1.0,
+      "median": 1.0,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "delayed_raw_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "delayed_used_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "post_error_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_dt_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_innovation_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    }
+  },
+  "on_reject": {
+    "flights": 9,
+    "alarms": 0,
+    "min_distance": 3.6897663998417416,
+    "frames": 432,
+    "xy_pairs": 251,
+    "rejected": 0,
+    "crossing": 0,
+    "cross_rejected": 0,
+    "delayed": 0,
+    "replaced": 0,
+    "shifts": 0,
+    "post_count": 0,
+    "gate_breaches": 0,
+    "violation": 0,
+    "other_pairs": 251,
+    "other_rejected": 0,
+    "range_rmse": {
+      "count": 9,
+      "mean": 0.23426388280357796,
+      "median": 0.22857568541219342,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "alt_rmse": {
+      "count": 9,
+      "mean": 0.05936511823346583,
+      "median": 0.05979463507270033,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "follow_fraction": {
+      "count": 9,
+      "mean": 1.0,
+      "median": 1.0,
+      "matched": 9,
+      "mean_delta": 0.0,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "delayed_raw_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "delayed_used_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "post_error_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "stable_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_dt_s": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    },
+    "cross_innovation_m": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "matched": 0,
+      "mean_delta": null,
+      "lower": 0,
+      "higher": 0,
+      "mean_delta_interval95": null
+    }
+  }
+}

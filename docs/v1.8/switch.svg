@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="608" viewBox="0 0 1120 608" role="img" aria-labelledby="title desc">
+<title id="title">Wpływ korekty warunkowej na śledzenie i utrzymanie odstępu</title>
+<desc id="desc">Czas w trybie FOLLOW i zmiana błędu utrzymania odstępu w sześciu próbach z odrzuceniem pomiaru przy przełączeniu estymatora.</desc>
+<rect width="1120" height="608" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="44" font-size="29" font-weight="bold" fill="#123249" text-anchor="start">Jak korekta pozycji wpływa na śledzenie i odstęp?</text>
+<text x="32.00" y="80" font-size="18" font-weight="normal" fill="#48657a" text-anchor="start">Sześć prób z odrzuceniem przy zmianie filtra. Porównanie z bazą przy błędzie barometru +40 cm.</text>
+<rect x="28.00" y="105" width="1064.00" height="74" fill="#e9f1f6"/>
+<text x="46.00" y="136" font-size="18" font-weight="bold" fill="#123249" text-anchor="start">Próba</text>
+<text x="46.00" y="161" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">seria</text>
+<text x="165.00" y="136" font-size="17" font-weight="bold" fill="#123249" text-anchor="start">Dodatkowy czas FOLLOW</text>
+<text x="165.00" y="161" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">w ciągu 7 sekund</text>
+<text x="506.00" y="136" font-size="17" font-weight="bold" fill="#123249" text-anchor="start">Zmiana RMSE odstępu</text>
+<text x="506.00" y="161" font-size="15" font-weight="bold" fill="#007663" text-anchor="start">mniejszy błąd</text>
+<text x="742.00" y="161" font-size="15" font-weight="bold" fill="#ad411f" text-anchor="start">większy błąd</text>
+<text x="884.00" y="136" font-size="17" font-weight="bold" fill="#123249" text-anchor="start">Min. odstęp</text>
+<text x="884.00" y="161" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">baza → po korekcie</text>
+<text x="46.00" y="215" font-size="18" font-weight="bold" fill="#123249" text-anchor="start">1462</text>
+<text x="117.00" y="215" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">I</text>
+<rect x="165.00" y="201" width="190.00" height="16" fill="#e9f1f6"/>
+<rect x="165.00" y="201" width="157.43" height="16" fill="#136692"/>
+<text x="367.00" y="215" font-size="17" font-weight="bold" fill="#136692" text-anchor="start">+580 ms</text>
+<rect x="704.94" y="201" width="8.06" height="16" fill="#007663"/>
+<rect x="712.00" y="193" width="2.00" height="32" fill="#123249"/>
+<text x="694.94" y="215" font-size="16" font-weight="bold" fill="#007663" text-anchor="end">−1,7 cm</text>
+<text x="884.00" y="215" font-size="17" font-weight="normal" fill="#123249" text-anchor="start">3,559 → 3,461 m</text>
+<text x="46.00" y="267" font-size="18" font-weight="bold" fill="#123249" text-anchor="start">1464</text>
+<text x="117.00" y="267" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">I</text>
+<rect x="165.00" y="253" width="190.00" height="16" fill="#e9f1f6"/>
+<rect x="165.00" y="253" width="162.86" height="16" fill="#136692"/>
+<text x="367.00" y="267" font-size="17" font-weight="bold" fill="#136692" text-anchor="start">+600 ms</text>
+<rect x="713.00" y="253" width="23.05" height="16" fill="#ad411f"/>
+<rect x="712.00" y="245" width="2.00" height="32" fill="#123249"/>
+<text x="746.05" y="267" font-size="16" font-weight="bold" fill="#ad411f" text-anchor="start">+4,9 cm</text>
+<text x="884.00" y="267" font-size="17" font-weight="normal" fill="#123249" text-anchor="start">3,525 → 3,534 m</text>
+<text x="46.00" y="319" font-size="18" font-weight="bold" fill="#123249" text-anchor="start">1471</text>
+<text x="117.00" y="319" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">I</text>
+<rect x="165.00" y="305" width="190.00" height="16" fill="#e9f1f6"/>
+<rect x="165.00" y="305" width="176.43" height="16" fill="#136692"/>
+<text x="367.00" y="319" font-size="17" font-weight="bold" fill="#136692" text-anchor="start">+650 ms</text>
+<rect x="706.34" y="305" width="6.66" height="16" fill="#007663"/>
+<rect x="712.00" y="297" width="2.00" height="32" fill="#123249"/>
+<text x="696.34" y="319" font-size="16" font-weight="bold" fill="#007663" text-anchor="end">−1,4 cm</text>
+<text x="884.00" y="319" font-size="17" font-weight="normal" fill="#123249" text-anchor="start">3,304 → 3,172 m</text>
+<text x="46.00" y="371" font-size="18" font-weight="bold" fill="#123249" text-anchor="start">1474</text>
+<text x="117.00" y="371" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">I</text>
+<rect x="165.00" y="357" width="190.00" height="16" fill="#e9f1f6"/>
+<rect x="165.00" y="357" width="100.43" height="16" fill="#136692"/>
+<text x="367.00" y="371" font-size="17" font-weight="bold" fill="#136692" text-anchor="start">+370 ms</text>
+<rect x="590.04" y="357" width="122.96" height="16" fill="#007663"/>
+<rect x="712.00" y="349" width="2.00" height="32" fill="#123249"/>
+<text x="580.04" y="371" font-size="16" font-weight="bold" fill="#007663" text-anchor="end">−26,3 cm</text>
+<text x="884.00" y="371" font-size="17" font-weight="normal" fill="#123249" text-anchor="start">3,799 → 3,778 m</text>
+<rect x="32.00" y="390" width="1056.00" height="2" fill="#abc3d1"/>
+<text x="46.00" y="423" font-size="18" font-weight="bold" fill="#123249" text-anchor="start">1489</text>
+<text x="117.00" y="423" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">II</text>
+<rect x="165.00" y="409" width="190.00" height="16" fill="#e9f1f6"/>
+<rect x="165.00" y="409" width="141.14" height="16" fill="#136692"/>
+<text x="367.00" y="423" font-size="17" font-weight="bold" fill="#136692" text-anchor="start">+520 ms</text>
+<rect x="713.00" y="409" width="35.13" height="16" fill="#ad411f"/>
+<rect x="712.00" y="401" width="2.00" height="32" fill="#123249"/>
+<text x="758.13" y="423" font-size="16" font-weight="bold" fill="#ad411f" text-anchor="start">+7,5 cm</text>
+<text x="884.00" y="423" font-size="17" font-weight="normal" fill="#123249" text-anchor="start">3,388 → 3,329 m</text>
+<text x="46.00" y="475" font-size="18" font-weight="bold" fill="#123249" text-anchor="start">1502</text>
+<text x="117.00" y="475" font-size="15" font-weight="normal" fill="#48657a" text-anchor="start">II</text>
+<rect x="165.00" y="461" width="190.00" height="16" fill="#e9f1f6"/>
+<rect x="165.00" y="461" width="138.43" height="16" fill="#136692"/>
+<text x="367.00" y="475" font-size="17" font-weight="bold" fill="#136692" text-anchor="start">+510 ms</text>
+<rect x="713.00" y="461" width="36.33" height="16" fill="#ad411f"/>
+<rect x="712.00" y="453" width="2.00" height="32" fill="#123249"/>
+<text x="759.33" y="475" font-size="16" font-weight="bold" fill="#ad411f" text-anchor="start">+7,8 cm</text>
+<text x="884.00" y="475" font-size="17" font-weight="normal" fill="#123249" text-anchor="start">3,631 → 3,549 m</text>
+<rect x="32.00" y="503" width="1056.00" height="1" fill="#abc3d1"/>
+<text x="32.00" y="543" font-size="16" font-weight="normal" fill="#48657a" text-anchor="start">Słupki pokazują różnice między korektą warunkową a wersją 1.7. Ujemna zmiana RMSE oznacza poprawę.</text>
+<text x="32.00" y="575" font-size="16" font-weight="normal" fill="#48657a" text-anchor="start">Pozostałe 48 prób z dodatnim błędem barometru nie wymagało korekty warunkowej.</text>
+</g></svg>

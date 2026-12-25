@@ -38,6 +38,10 @@ def limit(vector, maximum):
     return vector if size <= maximum else vector * (maximum / size)
 
 
+def innovation_limit(dt):
+    return .85 + 1.65*dt
+
+
 def locate(position, rotation, horizontal, vertical):
     """Intersect the RGB ray with the assumed torso plane using pose at exposure."""
     if not np.isfinite([horizontal, vertical]).all() or abs(horizontal) > .71 or abs(vertical) > .49:
@@ -89,7 +93,7 @@ class Follower:
         dt = stamp - self.last
         prediction = self.estimate + dt*self.velocity
         innovation = point - prediction
-        if np.linalg.norm(innovation) > .85 + 1.65*dt:
+        if np.linalg.norm(innovation) > innovation_limit(dt):
             self.stop(xy, speed)
             return
         # Alpha-beta filter in world coordinates, not in the rotating image.

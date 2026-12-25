@@ -19,10 +19,15 @@ CONTROLLERS = ('pid', 'lqr', 'mpc')
 
 def simulate(camera, controller, scenario, seed, duration, estimator, *,
              gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20,
-             sampling='fixed', blackout=None, occlusion=None, notice_ticks=1, confirm_ticks=1):
+             sampling='fixed', blackout=None, occlusion=None, notice_ticks=1, confirm_ticks=1,
+             switch_tracker=None):
     if notice_ticks < 1:
         raise ValueError('A notice can only affect a later simulation tick')
     pilot = Pilot(controller=controller, follow_xy=True)
+    if switch_tracker is not None:
+        if estimator != 'ekf_guard' or switch_tracker.started:
+            raise ValueError('Use a fresh switch tracker with ekf_guard')
+        pilot.follower = switch_tracker
     schedule = CaptureSchedule(period, sampling)
     gate = HeightRecovery(confirm_ticks)
     notices = {}
@@ -56,6 +61,9 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
                 stale += 1
             pilot.observe(stamp, *angles)
         state = nav.read(s, scenario)
+        if switch_tracker is not None:
+            switch_tracker.record(t, captured, nav.backup, nav.monitor.alarm,
+                                  pilot.bearing, pilot.vertical)
         motors = pilot.step(t, *state)
         if not np.isfinite(motors).all() or not np.isfinite(xyz).all():
             raise RuntimeError(f'Non-finite state at {t}s')
