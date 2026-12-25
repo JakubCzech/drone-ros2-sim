@@ -21,7 +21,9 @@ services:
     environment:
       FASTDDS_BUILTIN_TRANSPORTS: UDPv4
       ROS_DOMAIN_ID: "0"
-    command: ["ros2", "run", "drone_lab", "px4_telemetry"]
+      DETECTOR: "${DETECTOR:-vest}"
+      TARGET_ID: "${TARGET_ID:-1}"
+    command: ["/bin/bash", "/lab/src/drone_lab/px4/lab.sh"]
 networks:
   simulation:
     internal: true
