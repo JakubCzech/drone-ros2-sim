@@ -1,0 +1,236 @@
+{
+  "flights": 12,
+  "screened": 3,
+  "alarms": 3,
+  "corrected": 3,
+  "seeds": [
+    1474,
+    1489,
+    1502
+  ],
+  "min_distance": 3.3294622405296765,
+  "violations": 0,
+  "gate_breaches": 0,
+  "paired": {
+    "keep": {
+      "min_distance": 3.3294622405296765,
+      "rejections": 0,
+      "full_lock": 3,
+      "velocity_rmse_mps": {
+        "n": 3,
+        "mean": 0.3825810139780504
+      },
+      "goal_rmse_m": {
+        "n": 3,
+        "mean": 0.30327267244107137
+      },
+      "jump_mps2": {
+        "n": 3,
+        "mean": 0.33760129405456124
+      },
+      "command_rms_mps2": {
+        "n": 3,
+        "mean": 1.0113020151014314
+      },
+      "window_range_rmse_m": {
+        "n": 3,
+        "mean": 0.4137852878067178
+      },
+      "range_rmse": {
+        "n": 3,
+        "mean": 0.3154524817707422
+      },
+      "alt_rmse": {
+        "n": 3,
+        "mean": 0.116981096519971
+      },
+      "follow_fraction": {
+        "n": 3,
+        "mean": 1.0
+      }
+    },
+    "zero": {
+      "min_distance": 3.3891411560149494,
+      "rejections": 0,
+      "full_lock": 3,
+      "velocity_rmse_mps": {
+        "n": 3,
+        "mean": 0.9199841973071851,
+        "delta": 0.5374031833291346,
+        "lower": 0,
+        "higher": 3
+      },
+      "goal_rmse_m": {
+        "n": 3,
+        "mean": 0.434876884460687,
+        "delta": 0.13160421201961567,
+        "lower": 0,
+        "higher": 3
+      },
+      "jump_mps2": {
+        "n": 3,
+        "mean": 1.8039086050641797,
+        "delta": 1.4663073110096185,
+        "lower": 0,
+        "higher": 3
+      },
+      "command_rms_mps2": {
+        "n": 3,
+        "mean": 1.3798597627080165,
+        "delta": 0.36855774760658505,
+        "lower": 0,
+        "higher": 3
+      },
+      "window_range_rmse_m": {
+        "n": 3,
+        "mean": 0.3881950163095486,
+        "delta": -0.02559027149716921,
+        "lower": 2,
+        "higher": 1
+      },
+      "range_rmse": {
+        "n": 3,
+        "mean": 0.2849944111779581,
+        "delta": -0.030458070592784114,
+        "lower": 2,
+        "higher": 1
+      },
+      "alt_rmse": {
+        "n": 3,
+        "mean": 0.11603067071974564,
+        "delta": -0.0009504258002253629,
+        "lower": 3,
+        "higher": 0
+      },
+      "follow_fraction": {
+        "n": 3,
+        "mean": 1.0,
+        "delta": 0.0,
+        "lower": 0,
+        "higher": 0
+      }
+    },
+    "project": {
+      "min_distance": 3.3891758146339077,
+      "rejections": 0,
+      "full_lock": 3,
+      "velocity_rmse_mps": {
+        "n": 3,
+        "mean": 0.3752837252485141,
+        "delta": -0.00729728872953624,
+        "lower": 2,
+        "higher": 1
+      },
+      "goal_rmse_m": {
+        "n": 3,
+        "mean": 0.23603107014266544,
+        "delta": -0.06724160229840591,
+        "lower": 2,
+        "higher": 1
+      },
+      "jump_mps2": {
+        "n": 3,
+        "mean": 0.8575014826795151,
+        "delta": 0.5199001886249538,
+        "lower": 0,
+        "higher": 2
+      },
+      "command_rms_mps2": {
+        "n": 3,
+        "mean": 1.1421397249351455,
+        "delta": 0.13083770983371393,
+        "lower": 0,
+        "higher": 3
+      },
+      "window_range_rmse_m": {
+        "n": 3,
+        "mean": 0.40550016078825635,
+        "delta": -0.008285127018461477,
+        "lower": 2,
+        "higher": 1
+      },
+      "range_rmse": {
+        "n": 3,
+        "mean": 0.29797810426111393,
+        "delta": -0.017474377509628315,
+        "lower": 2,
+        "higher": 1
+      },
+      "alt_rmse": {
+        "n": 3,
+        "mean": 0.11703228893884089,
+        "delta": 5.119241886989793e-05,
+        "lower": 1,
+        "higher": 2
+      },
+      "follow_fraction": {
+        "n": 3,
+        "mean": 1.0,
+        "delta": 0.0,
+        "lower": 0,
+        "higher": 0
+      }
+    },
+    "bounded": {
+      "min_distance": 3.3879133322860335,
+      "rejections": 0,
+      "full_lock": 3,
+      "velocity_rmse_mps": {
+        "n": 3,
+        "mean": 0.23723029645000138,
+        "delta": -0.14535071752804898,
+        "lower": 3,
+        "higher": 0
+      },
+      "goal_rmse_m": {
+        "n": 3,
+        "mean": 0.22812832120360615,
+        "delta": -0.0751443512374652,
+        "lower": 3,
+        "higher": 0
+      },
+      "jump_mps2": {
+        "n": 3,
+        "mean": 0.788095834723729,
+        "delta": 0.45049454066916783,
+        "lower": 0,
+        "higher": 2
+      },
+      "command_rms_mps2": {
+        "n": 3,
+        "mean": 1.0578695383267627,
+        "delta": 0.04656752322533116,
+        "lower": 0,
+        "higher": 3
+      },
+      "window_range_rmse_m": {
+        "n": 3,
+        "mean": 0.39615654167570236,
+        "delta": -0.017628746131015487,
+        "lower": 2,
+        "higher": 1
+      },
+      "range_rmse": {
+        "n": 3,
+        "mean": 0.293424558644004,
+        "delta": -0.02202792312673819,
+        "lower": 2,
+        "higher": 1
+      },
+      "alt_rmse": {
+        "n": 3,
+        "mean": 0.11695298564494659,
+        "delta": -2.8110875024402644e-05,
+        "lower": 2,
+        "higher": 1
+      },
+      "follow_fraction": {
+        "n": 3,
+        "mean": 1.0,
+        "delta": 0.0,
+        "lower": 0,
+        "higher": 0
+      }
+    }
+  }
+}

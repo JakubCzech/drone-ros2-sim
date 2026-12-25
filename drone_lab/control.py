@@ -123,6 +123,7 @@ class Pilot:
             az = acceleration[2]
         if self.follow_xy:
             ax, ay = brake_at_edge(xy[0], speed[0], ax, ay, 1.45 if follow.locked else 2.4)
+        self.command_xy = (ax, ay)  # Requested acceleration after the speed and lane limits.
         if follow.locked:
             dx, dy = follow.goal - xy
             delta = atan2(dy, dx) - yaw

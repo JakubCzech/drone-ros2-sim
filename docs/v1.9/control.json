@@ -1,0 +1,11 @@
+{
+  "flights": 12,
+  "screened": 3,
+  "alarms": 0,
+  "corrected": 0,
+  "seeds": [],
+  "min_distance": 3.4570044434838674,
+  "violations": 0,
+  "gate_breaches": 0,
+  "paired": {}
+}

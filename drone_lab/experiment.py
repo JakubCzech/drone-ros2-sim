@@ -20,7 +20,7 @@ CONTROLLERS = ('pid', 'lqr', 'mpc')
 def simulate(camera, controller, scenario, seed, duration, estimator, *,
              gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20,
              sampling='fixed', blackout=None, occlusion=None, notice_ticks=1, confirm_ticks=1,
-             switch_tracker=None):
+             switch_tracker=None, record_guidance=False):
     if notice_ticks < 1:
         raise ValueError('A notice can only affect a later simulation tick')
     pilot = Pilot(controller=controller, follow_xy=True)
@@ -79,6 +79,11 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
                          gps_fix=int(nav.sample.gps is not None), camera_on=int(not offline),
                          captured=int(captured), observed_at_s=pilot.observed_at,
                          height_ok=pilot.height_ok, visible=bool(pilot.following)))
+        if record_guidance:
+            follow = pilot.follower
+            rows[-1].update(command_xy=pilot.command_xy,
+                            target_xy=follow.goal.copy() if follow.locked else None,
+                            target_velocity=follow.velocity.copy() if follow.locked else None)
         if sampling in FEEDBACK_MODES:
             rows[-1]['cadence_decision'] = schedule.decision
             recovered = gate.step(tick, pilot.mode, pilot.height_ok)

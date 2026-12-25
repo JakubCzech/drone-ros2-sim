@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="648" viewBox="0 0 1120 648" role="img" aria-labelledby="title desc">
+<title id="title">Kiedy zmiana prędkości pomaga w utrzymaniu odstępu?</title>
+<desc id="desc">Zmiana błędu odstępu po usunięciu składowej prędkości zgodnej z kierunkiem korekty. W próbie 1552 poprawa w pierwszej sekundzie nie utrzymuje się do końca pomiaru. Największą poprawę odnotowano w próbie 1575.</desc>
+<rect width="1120" height="648" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32.00" y="45" font-size="29" font-weight="bold" fill="#142f44" text-anchor="start">Czy korekta prędkości pomaga utrzymać odstęp?</text>
+<text x="32.00" y="80" font-size="17" font-weight="normal" fill="#485f73" text-anchor="start">Zmiana RMSE odstępu względem zachowania prędkości. Osiem interwencji przy błędzie barometru +40 cm.</text>
+<rect x="34.00" y="103" width="20.00" height="13" fill="#146c78"/>
+<text x="64.00" y="116" font-size="16" font-weight="bold" fill="#146c78" text-anchor="start">Mniejszy błąd</text>
+<rect x="243.00" y="103" width="20.00" height="13" fill="#ad411d"/>
+<text x="273.00" y="116" font-size="16" font-weight="bold" fill="#ad411d" text-anchor="start">Większy błąd</text>
+<text x="1084.00" y="116" font-size="16" font-weight="normal" fill="#485f73" text-anchor="end">Różnica w centymetrach</text>
+<rect x="32.00" y="141" width="1056.00" height="46" fill="#edf4f8"/>
+<text x="48.00" y="171" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">Próba</text>
+<text x="165.00" y="171" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">Pierwsza sekunda po korekcie</text>
+<text x="637.00" y="171" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">Cały pomiar od 5 do 12 s</text>
+<text x="48.00" y="219" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1552</text>
+<rect x="409.00" y="199" width="2.00" height="28" fill="#60778b"/>
+<rect x="406.54" y="209" width="3.46" height="8" fill="#146c78"/>
+<circle cx="406.5" cy="213" r="4" fill="#146c78"/>
+<text x="394.54" y="219" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,37</text>
+<rect x="890.00" y="199" width="2.00" height="28" fill="#60778b"/>
+<rect x="891.00" y="209" width="60.11" height="8" fill="#ad411d"/>
+<circle cx="951.1" cy="213" r="4" fill="#ad411d"/>
+<text x="963.11" y="219" font-size="16" font-weight="bold" fill="#ad411d" text-anchor="start">+6,46</text>
+<rect x="32.00" y="235" width="1056.00" height="42" fill="#f6f9fb"/>
+<text x="48.00" y="262" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1555</text>
+<rect x="409.00" y="242" width="2.00" height="28" fill="#60778b"/>
+<rect x="405.11" y="252" width="4.89" height="8" fill="#146c78"/>
+<circle cx="405.1" cy="256" r="4" fill="#146c78"/>
+<text x="393.11" y="262" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,53</text>
+<rect x="890.00" y="242" width="2.00" height="28" fill="#60778b"/>
+<rect x="882.19" y="252" width="8.81" height="8" fill="#146c78"/>
+<circle cx="882.2" cy="256" r="4" fill="#146c78"/>
+<text x="870.19" y="262" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,95</text>
+<text x="48.00" y="305" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1560</text>
+<rect x="409.00" y="285" width="2.00" height="28" fill="#60778b"/>
+<rect x="389.82" y="295" width="20.18" height="8" fill="#146c78"/>
+<circle cx="389.8" cy="299" r="4" fill="#146c78"/>
+<text x="377.82" y="305" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−2,17</text>
+<rect x="890.00" y="285" width="2.00" height="28" fill="#60778b"/>
+<rect x="889.98" y="295" width="1.02" height="8" fill="#146c78"/>
+<circle cx="890.0" cy="299" r="4" fill="#146c78"/>
+<text x="877.98" y="305" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,11</text>
+<rect x="32.00" y="321" width="1056.00" height="42" fill="#f6f9fb"/>
+<text x="48.00" y="348" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1568</text>
+<rect x="409.00" y="328" width="2.00" height="28" fill="#60778b"/>
+<rect x="409.86" y="338" width="0.14" height="8" fill="#146c78"/>
+<circle cx="409.9" cy="342" r="4" fill="#146c78"/>
+<text x="397.86" y="348" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,02</text>
+<rect x="890.00" y="328" width="2.00" height="28" fill="#60778b"/>
+<rect x="887.78" y="338" width="3.22" height="8" fill="#146c78"/>
+<circle cx="887.8" cy="342" r="4" fill="#146c78"/>
+<text x="875.78" y="348" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,35</text>
+<text x="48.00" y="391" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1575</text>
+<rect x="409.00" y="371" width="2.00" height="28" fill="#60778b"/>
+<rect x="227.08" y="381" width="182.92" height="8" fill="#146c78"/>
+<circle cx="227.1" cy="385" r="4" fill="#146c78"/>
+<text x="215.08" y="391" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−19,67</text>
+<rect x="890.00" y="371" width="2.00" height="28" fill="#60778b"/>
+<rect x="751.59" y="381" width="139.41" height="8" fill="#146c78"/>
+<circle cx="751.6" cy="385" r="4" fill="#146c78"/>
+<text x="739.59" y="391" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−14,99</text>
+<rect x="32.00" y="407" width="1056.00" height="42" fill="#f6f9fb"/>
+<text x="48.00" y="434" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1576</text>
+<rect x="409.00" y="414" width="2.00" height="28" fill="#60778b"/>
+<rect x="392.37" y="424" width="17.63" height="8" fill="#146c78"/>
+<circle cx="392.4" cy="428" r="4" fill="#146c78"/>
+<text x="380.37" y="434" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−1,90</text>
+<rect x="890.00" y="414" width="2.00" height="28" fill="#60778b"/>
+<rect x="874.86" y="424" width="16.14" height="8" fill="#146c78"/>
+<circle cx="874.9" cy="428" r="4" fill="#146c78"/>
+<text x="862.86" y="434" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−1,74</text>
+<text x="48.00" y="477" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1578</text>
+<rect x="409.00" y="457" width="2.00" height="28" fill="#60778b"/>
+<rect x="404.17" y="467" width="5.83" height="8" fill="#146c78"/>
+<circle cx="404.2" cy="471" r="4" fill="#146c78"/>
+<text x="392.17" y="477" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,63</text>
+<rect x="890.00" y="457" width="2.00" height="28" fill="#60778b"/>
+<rect x="885.98" y="467" width="5.02" height="8" fill="#146c78"/>
+<circle cx="886.0" cy="471" r="4" fill="#146c78"/>
+<text x="873.98" y="477" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,54</text>
+<rect x="32.00" y="493" width="1056.00" height="42" fill="#f6f9fb"/>
+<text x="48.00" y="520" font-size="17" font-weight="bold" fill="#142f44" text-anchor="start">1586</text>
+<rect x="409.00" y="500" width="2.00" height="28" fill="#60778b"/>
+<rect x="410.00" y="510" width="0.97" height="8" fill="#ad411d"/>
+<circle cx="411.0" cy="514" r="4" fill="#ad411d"/>
+<text x="422.97" y="520" font-size="16" font-weight="bold" fill="#ad411d" text-anchor="start">+0,10</text>
+<rect x="890.00" y="500" width="2.00" height="28" fill="#60778b"/>
+<rect x="889.36" y="510" width="1.64" height="8" fill="#146c78"/>
+<circle cx="889.4" cy="514" r="4" fill="#146c78"/>
+<text x="877.36" y="520" font-size="16" font-weight="bold" fill="#146c78" text-anchor="end">−0,18</text>
+<rect x="32.00" y="552" width="1056.00" height="1" fill="#d7e3ea"/>
+<text x="32.00" y="588" font-size="17" font-weight="normal" fill="#142f44" text-anchor="start">Po zaakceptowaniu korekty pozycji filtr usuwa składową prędkości wzdłuż przesunięcia.</text>
+<text x="32.00" y="618" font-size="17" font-weight="normal" fill="#485f73" text-anchor="start">W próbie 1552 błąd początkowo spadł o 0,37 cm, ale w całym pomiarze wzrósł o 6,46 cm.</text>
+</g></svg>

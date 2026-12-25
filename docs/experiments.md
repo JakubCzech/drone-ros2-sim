@@ -147,6 +147,19 @@ docker compose --profile report run --rm --no-deps experiment \
 
 Wyniki trafiają do `reports/switch/`. Opcja `--series` przyjmuje także `flights`, `validation`, `down` i `control`. Pełna seria zapisuje dodatkowo zbiorczy raport `up.json` dla dodatniego błędu barometru. Każdy wiersz CSV opisuje jeden lot. Pliki o nazwach zaczynających się od ziarna symulacji zawierają zdarzenia filtra pozycji.
 
+### Prędkość postaci po korekcie pozycji
+
+Eksperyment porównuje cztery warianty pamięci prędkości w filtrze pozycji syntetycznej postaci. Po przełączeniu EKF wszystkie warianty stosują tę samą korektę warunkową z wersji 1.8. Różnią się tylko wtedy, gdy filtr przyjmie skorygowany pomiar. Węzeł ROS 2 `flight` zachowuje dotychczasowe zachowanie.
+
+```bash
+make benchmark-velocity JOBS=4
+# Po zbudowaniu obrazu można powtórzyć trzy znane przypadki
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab velocity_eval --series reference --out /reports/velocity --jobs 2
+```
+
+Wyniki trafiają do `reports/velocity/`. Opcja `--series` przyjmuje `reference`, `control`, `up` albo `down`. W seriach `up` i `down` program uruchamia dodatkowe loty tylko dla ziaren, w których wystąpiła korekta. W raportach JSON pole `screened` oznacza liczbę lotów bazowych, `corrected` liczbę przypadków porównywanych w czterech wariantach, a `flights` faktyczną liczbę symulacji. [Raport i definicje miar](v1.9/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

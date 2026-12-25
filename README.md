@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.8.0
+## Wersja 1.9.0
+
+Po korekcie pozycji syntetycznej postaci porównaliśmy cztery sposoby aktualizacji jej prędkości w filtrze. Przy błędzie barometru +40 cm usunięcie składowej prędkości w kierunku korekty zmniejszyło średni RMSE odstępu w pierwszej sekundzie **z 27,46 do 24,32 cm** w ośmiu próbach. Przy −40 cm poprawa wyniosła poniżej 1 mm, a w jednej próbie pojawiła się dodatkowa przerwa w śledzeniu trwająca 590 ms. Nowe warianty pozostają w symulacji offline.
+
+[Wyniki 207 lotów i dziennik badań](docs/v1.9/README.md) · [Wpływ czasu pomiaru](docs/v1.9/velocity.svg) · [Odtwarzanie w Compose](docs/experiments.md#prędkość-postaci-po-korekcie-pozycji)
+
+### Wersja 1.8.0
 
 Po przełączeniu estymatora wysokości filtr może przeliczyć ostatnią obserwację z użyciem zapisanej pozycji drona z zapasowego EKF. W 54 porównaniach przy błędzie barometru +40 cm korekta warunkowa zmniejszyła liczbę odrzuceń przy przełączeniu **z 6 do 0**. Udział FOLLOW wzrósł z 96,01% do 96,86% przy tej samej liczbie zdjęć. W trzech próbach wzrósł błąd odstępu, dlatego korekta pozostaje w eksperymencie offline.
 
@@ -56,6 +62,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Prędkość postaci po korekcie pozycji i reakcja regulatora | `make benchmark-velocity JOBS=4` |
 | Korekta pozycji po przełączeniu EKF, 4 warianty | `make benchmark-switch JOBS=4` |
 | Potwierdzenie wysokości przez 1, 4 lub 8 odczytów | `make benchmark-confirmation JOBS=4` |
 | Synchronizacja kamery z odblokowaniem wysokości, zmienne opóźnienia | `make benchmark-resume JOBS=4` |
