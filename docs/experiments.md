@@ -87,6 +87,27 @@ docker compose -f compose.compact.yaml down
 
 Na `/drone/baro_status` publikowany jest `diagnostic_msgs/msg/DiagnosticArray` z czasem symulacji. Stan `monitoring` oznacza aktywny test, `isolated` oznacza przełączenie. `step_score` i `step_estimate_m` po przełączeniu zachowują wartości z chwili alarmu. Surowe odczyty pozostają dostępne na `/drone/baro`. Sam brak odczytu usuwa historię testu i nie wyzwala alarmu przesunięcia. [Opis algorytmu i pomiary](v1.3/README.md).
 
+### Odzyskanie śledzenia po przerwie obrazu
+
+W MuJoCo parametr `CAMERA_CADENCE` wybiera sposób pobierania klatek. Domyślny tryb ROS 2 to `standard` z odstępem 100 ms. Tryby eksperymentalne pracują przy 4 Hz. Po przerwie między klatkami trwającej co najmniej 800 ms działają według tabeli. Czasy są liczone względem pierwszej dostępnej klatki, w czasie symulacji.
+
+| Tryb | Chwile ekspozycji po przerwie [ms] |
+|---|---|
+| `fixed` | 0, 250, 500, 750 |
+| `pair` | 0, 100, 500, 750 |
+| `burst` | 0, 100, 250, 500, 750 |
+
+```bash
+CAMERA_CADENCE=pair SCENARIO=baro_mid_up ESTIMATOR=ekf_guard SEED=714 \
+  FOLLOW_XY=true CONTROLLER=pid PID_SCALES=0.85,0.70,1.20 \
+  docker compose -f compose.compact.yaml up --build -d
+./lab --compact ros2 topic echo /camera/image_raw --field header.stamp
+# Po zakończeniu podglądu przez Ctrl+C
+docker compose -f compose.compact.yaml down
+```
+
+Panel i węzły na żywo zależą od obciążenia procesora i DDS. Znaczniki kolejnych obrazów pokazują odstępy lepiej niż średnia częstotliwość. Przerwa w dostawie obrazu różni się od braku postaci na odebranych klatkach. Harmonogram reaguje na pierwszą sytuację. [Porównanie wariantów i próby z niewidoczną postacią](v1.4/README.md) można powtórzyć przez `make benchmark-recovery JOBS=4`. Standardowa seria `experiment` nadal pracuje przy 5 Hz.
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

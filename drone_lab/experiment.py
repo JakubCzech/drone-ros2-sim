@@ -7,6 +7,7 @@ import json
 
 import numpy as np
 
+from .cadence import CaptureSchedule
 from .control import DT, Pilot
 from .navigation import BARO_MODES, ESTIMATORS, Navigation
 from .scenarios import EXPERIMENTS, NAMES, camera_off, wind
@@ -17,8 +18,10 @@ CONTROLLERS = ('pid', 'lqr', 'mpc')
 
 
 def simulate(camera, controller, scenario, seed, duration, estimator, *,
-             gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20):
+             gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20,
+             sampling='fixed', blackout=None, occlusion=None):
     pilot = Pilot(controller=controller, follow_xy=True)
+    schedule = CaptureSchedule(period, sampling)
     s, nav = Simulation(), Navigation(estimator, seed)
     nav.sensors.noise = noise
     pilot.regulator.set_scales(gains)
@@ -26,8 +29,11 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
     for tick in range(round(duration/DT)):
         t, d = s.time, s.data
         xyz = d.qpos[:3]
-        if tick % period == 0 and not camera_off(scenario, t):
-            rgb = camera.image(t, xyz, d.qpos[3:])
+        offline = (camera_off(scenario, t) if blackout is None else blackout[0] <= t < blackout[1])
+        captured = schedule.capture(tick, not offline)
+        if captured:
+            hidden = occlusion is not None and occlusion[0] <= t < occlusion[1]
+            rgb = camera.image(t, xyz, d.qpos[3:], hidden=hidden)
             if light != 1.:
                 rgb = np.clip(rgb.astype(np.float32)*light, 0, 255).astype(np.uint8)
             box = vest(rgb)
@@ -50,7 +56,9 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
                          distance_error_m=np.linalg.norm(xyz[:2]-actor)-4.,
                          lateral_error_m=lateral, position_error_m=np.linalg.norm(xyz-state[0]),
                          speed_m_s=np.linalg.norm(d.qvel[:2]), force_n=force, mode=pilot.mode,
-                         gps_fix=int(nav.sample.gps is not None), camera_on=int(not camera_off(scenario, t))))
+                         gps_fix=int(nav.sample.gps is not None), camera_on=int(not offline),
+                         captured=int(captured), observed_at_s=pilot.observed_at,
+                         height_ok=pilot.height_ok, visible=bool(pilot.following)))
         ekf = nav.filter
         if ekf is not None:
             rows[-1].update(estimate_error_z_m=state[0][2]-xyz[2],

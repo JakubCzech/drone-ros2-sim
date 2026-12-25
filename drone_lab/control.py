@@ -77,9 +77,10 @@ class Pilot:
         r = rotation(quat)
         roll, pitch, yaw = euler(r)
         self.poses.append((t, yaw, position.copy(), r))
+        self.height_ok = bool(position[2] > self.height * .85)
         visible = (self.tracking and self.observed_at is not None and
                    0 <= t - self.observed_at < TIMEOUT and self.bearing is not None
-                   and position[2] > self.height * .85)
+                   and self.height_ok)
         if visible:
             # Positive image x is right. Positive ROS yaw is left.
             # Compensate for inference delay using yaw at exposure, not at delivery.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="535" viewBox="0 0 1020 535">
+<title>Mediana czasu od powrotu obrazu do stabilnego śledzenia</title>
+<rect width="1020" height="535" fill="white"/><g font-family="DejaVu Sans, sans-serif" font-size="16" fill="#193648">
+<text x="35" y="43" font-size="24" font-weight="bold">Powrót do stabilnego FOLLOW</text>
+<text x="35" y="73">Mediana od powrotu obrazu w milisekundach. Krótszy czas oznacza szybszy powrót.</text>
+<rect x="35" y="98" width="17" height="17" rx="2" fill="#536784"/><text x="61" y="113">fixed  ·  40 klatek</text>
+<rect x="281" y="98" width="17" height="17" rx="2" fill="#007568"/><text x="307" y="113">pair  ·  40 klatek</text>
+<rect x="527" y="98" width="17" height="17" rx="2" fill="#b04a1a"/><text x="553" y="113">burst  ·  41 klatek</text>
+<path d="M260.0 144V468" stroke="#dce4eb"/><text x="260.0" y="491" font-size="14" text-anchor="middle">0</text>
+<path d="M372.5 144V468" stroke="#dce4eb"/><text x="372.5" y="491" font-size="14" text-anchor="middle">150</text>
+<path d="M485.0 144V468" stroke="#dce4eb"/><text x="485.0" y="491" font-size="14" text-anchor="middle">300</text>
+<path d="M597.5 144V468" stroke="#dce4eb"/><text x="597.5" y="491" font-size="14" text-anchor="middle">450</text>
+<path d="M710.0 144V468" stroke="#dce4eb"/><text x="710.0" y="491" font-size="14" text-anchor="middle">600</text>
+<path d="M822.5 144V468" stroke="#dce4eb"/><text x="822.5" y="491" font-size="14" text-anchor="middle">750</text>
+<path d="M935.0 144V468" stroke="#dce4eb"/><text x="935.0" y="491" font-size="14" text-anchor="middle">900</text>
+<text x="35" y="186" font-weight="bold" font-size="16">Widoczna od razu</text><text x="35" y="208" fill="#526677" font-size="14">54 loty na tryb</text>
+<rect x="260" y="155" width="352.5" height="20" rx="3" fill="#536784"/><text x="622.5" y="171" font-weight="bold">470</text>
+<rect x="260" y="181" width="240.0" height="20" rx="3" fill="#007568"/><text x="510.0" y="197" font-weight="bold">320</text>
+<rect x="260" y="207" width="240.0" height="20" rx="3" fill="#b04a1a"/><text x="510.0" y="223" font-weight="bold">320</text>
+<text x="35" y="296" font-weight="bold" font-size="16">Ukryta przez 80 ms</text><text x="35" y="318" fill="#526677" font-size="14">9 lotów na tryb</text>
+<rect x="260" y="265" width="465.0" height="20" rx="3" fill="#536784"/><text x="735.0" y="281" font-weight="bold">620</text>
+<rect x="260" y="291" width="465.0" height="20" rx="3" fill="#007568"/><text x="735.0" y="307" font-weight="bold">620</text>
+<rect x="260" y="317" width="277.5" height="20" rx="3" fill="#b04a1a"/><text x="547.5" y="333" font-weight="bold">370</text>
+<text x="35" y="406" font-weight="bold" font-size="16">Ukryta przez 200 ms</text><text x="35" y="428" fill="#526677" font-size="14">9 lotów na tryb</text>
+<rect x="260" y="375" width="465.0" height="20" rx="3" fill="#536784"/><text x="735.0" y="391" font-weight="bold">620</text>
+<rect x="260" y="401" width="652.5" height="20" rx="3" fill="#007568"/><text x="922.5" y="417" font-weight="bold">870</text>
+<rect x="260" y="427" width="465.0" height="20" rx="3" fill="#b04a1a"/><text x="735.0" y="443" font-weight="bold">620</text>
+<text x="35" y="521" font-size="14" fill="#536784">MuJoCo · CF2X · PID · 4 Hz · zanik obrazu na 2 s · wymagane 0,5 s nieprzerwanego FOLLOW</text></g></svg>

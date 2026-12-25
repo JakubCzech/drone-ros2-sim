@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.3.0
+## Wersja 1.4.0
+
+Po przerwie obrazu `CAMERA_CADENCE=pair` przesuwa drugą klatkę na wcześniejszy moment. W 54 porównaniach przy 4 Hz z widoczną postacią mediana powrotu do stabilnego FOLLOW spadła **z 470 do 320 ms** przy 40 klatkach na lot. Gdy postać pozostawała niewidoczna przez 200 ms, ten sam wariant opóźniał powrót o 250 ms. Domyślne 10 Hz w ROS 2 pozostaje bez zmian.
+
+[Badania i wyniki 232 lotów](docs/v1.4/README.md) · [Porównanie czasów](docs/v1.4/recovery.svg) · [Ustawienia kamery w Compose](docs/experiments.md#odzyskanie-śledzenia-po-przerwie-obrazu)
+
+### Wersja 1.3.0
 
 Opcjonalny `ESTIMATOR=ekf_guard` wykrywa przesunięcie wskazania barometru i przełącza symulację na równolegle działający filtr IMU/GPS. Detektor zareagował podczas 53 z 54 awarii. W 27 lotach kontrolnych nie zgłosił fałszywego alarmu. Przy skoku ±40 cm średni RMSE wysokości zmalał z **23,70 do 12,33 cm**, ale udział czasu FOLLOW spadł z 73,68% do 72,03%. Ustawienia domyślne pozostały bez zmian.
 
@@ -26,6 +32,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Powrót do FOLLOW po utracie obrazu i ukryciu postaci | `make benchmark-recovery JOBS=4` |
 | Wykrywanie przesunięcia barometru, błędne alarmy i wpływ na lot | `make benchmark-faults JOBS=4` |
 | Porównanie estymatorów wysokości i próby z awarią czujnika | `make benchmark-altitude JOBS=4` |
 | Powtórzenie 216 przypadków z nastawami z 1.0.0 | `make benchmark-replay` |

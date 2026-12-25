@@ -1,0 +1,80 @@
+{
+  "fixed": {
+    "flights": 54,
+    "recovered": 54,
+    "violations": 0,
+    "gate_breaches": 0,
+    "min_distance": 3.159454096867404,
+    "frames": 2160,
+    "median_recovery_s": 0.47,
+    "median_confirmation_s": 0.25,
+    "follow_fraction": 0.7161904761904762,
+    "range_rmse": 0.3567772442027898,
+    "alt_rmse": 0.10720779740806852,
+    "lateral_rmse": 1.5100547901939823
+  },
+  "pair": {
+    "flights": 54,
+    "recovered": 54,
+    "violations": 0,
+    "gate_breaches": 0,
+    "min_distance": 3.159454096867404,
+    "frames": 2160,
+    "median_recovery_s": 0.32,
+    "median_confirmation_s": 0.1,
+    "follow_fraction": 0.7376190476190476,
+    "range_rmse": 0.34967233067764,
+    "alt_rmse": 0.1072606079599331,
+    "lateral_rmse": 1.474586171494688,
+    "matched_recoveries": 54,
+    "faster": 54,
+    "worse_range": 15,
+    "follow_fraction_delta": 0.02142857142857145,
+    "follow_fraction_ci95": [
+      0.02142857142857144,
+      0.02142857142857146
+    ],
+    "range_rmse_delta": -0.007104913525149791,
+    "range_rmse_ci95": [
+      -0.011318842050769953,
+      -0.002957115666032708
+    ],
+    "alt_rmse_delta": 5.2810551864577796e-05,
+    "alt_rmse_ci95": [
+      7.574276793088392e-06,
+      0.0001017707250760676
+    ]
+  },
+  "burst": {
+    "flights": 54,
+    "recovered": 54,
+    "violations": 0,
+    "gate_breaches": 0,
+    "min_distance": 3.159454096867404,
+    "frames": 2214,
+    "median_recovery_s": 0.32,
+    "median_confirmation_s": 0.1,
+    "follow_fraction": 0.7362962962962963,
+    "range_rmse": 0.349769781480115,
+    "alt_rmse": 0.10725551313530775,
+    "lateral_rmse": 1.475777105436071,
+    "matched_recoveries": 54,
+    "faster": 53,
+    "worse_range": 15,
+    "follow_fraction_delta": 0.020105820105820123,
+    "follow_fraction_ci95": [
+      0.01746031746031747,
+      0.021428571428571457
+    ],
+    "range_rmse_delta": -0.0070074627226748,
+    "range_rmse_ci95": [
+      -0.010592040539195375,
+      -0.0035806611838724916
+    ],
+    "alt_rmse_delta": 4.7715727239232504e-05,
+    "alt_rmse_ci95": [
+      -1.1559612138855991e-05,
+      0.00010887403903110345
+    ]
+  }
+}

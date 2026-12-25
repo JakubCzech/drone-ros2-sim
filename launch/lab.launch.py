@@ -17,7 +17,7 @@ def generate_launch_description():
                    'follow_xy': env.get('FOLLOW_XY', 'false').lower() == 'true',
                    'distance': float(env.get('DISTANCE_M', '4.0')),
                    'tracking': env.get('TRACKING', 'true').lower() == 'true'},
-        'camera': {'scenario': scenario},
+        'camera': {'scenario': scenario, 'cadence': env.get('CAMERA_CADENCE', 'standard')},
         'tracker': {'detector': env.get('DETECTOR', 'vest')},
         'dashboard': {},
     }

@@ -10,6 +10,7 @@ services:
       LP_NUM_THREADS: "2"
       RMW_IMPLEMENTATION: rmw_fastrtps_cpp
       SCENARIO: "${SCENARIO:-legacy}"
+      CAMERA_CADENCE: "${CAMERA_CADENCE:-standard}"
       ESTIMATOR: "${ESTIMATOR:-truth}"
       CONTROLLER: "${CONTROLLER:-pd}"
       PID_SCALES: "${PID_SCALES:-1.0,1.0,1.0}"
