@@ -1,5 +1,6 @@
 from math import isfinite
 
+from builtin_interfaces.msg import Time
 from geometry_msgs.msg import Vector3Stamped
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
@@ -7,7 +8,7 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import Image, CameraInfo
 from std_msgs.msg import Header
 
-from .cadence import CaptureSchedule
+from .cadence import CaptureSchedule, FEEDBACK_MODES
 from .control import DT
 from .ros import raw_image, run, seconds, unpack
 from .scenarios import camera_off, check
@@ -24,9 +25,15 @@ class CameraNode(Node):
         qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.frames = self.create_publisher(Image, '/camera/image_raw', 2)
         self.info = self.create_publisher(CameraInfo, '/camera/camera_info', qos)
-        if self.schedule.policy == 'feedback':
+        if self.schedule.policy in FEEDBACK_MODES:
             self.create_subscription(Vector3Stamped, '/vision/target', self.observe, 2)
+        if self.schedule.policy == 'resume':
+            self.create_subscription(Time, '/flight/height_recovered', self.recovered, 1)
         self.create_subscription(Odometry, '/sim/truth', self.capture, qos)
+
+    def recovered(self, msg):
+        if msg.nanosec % round(DT*1e9) == 0:
+            self.schedule.height_recovered(round((msg.sec + msg.nanosec*1e-9)/DT))
 
     def observe(self, msg):
         v = msg.vector
@@ -38,6 +45,8 @@ class CameraNode(Node):
     def capture(self, msg):
         t = seconds(msg)
         capture = self.schedule.capture(round(t/DT), not camera_off(self.scenario, t))
+        if self.schedule.resume_status:
+            self.get_logger().info(f'Height recovery at {t:.2f}s: {self.schedule.resume_status}')
         if self.schedule.decision:
             self.get_logger().info(f'RGB at {t:.2f}s: {self.schedule.decision}, capture={capture}')
         if not capture:

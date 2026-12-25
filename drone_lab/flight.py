@@ -1,3 +1,4 @@
+from builtin_interfaces.msg import Time
 from geometry_msgs.msg import Point, PointStamped, Vector3Stamped
 from nav_msgs.msg import Odometry
 from rcl_interfaces.msg import FloatingPointRange, ParameterDescriptor
@@ -5,7 +6,8 @@ from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64, Header, String
 
-from .control import Pilot, ROTORS, rotation
+from .cadence import HeightRecovery
+from .control import DT, Pilot, ROTORS, rotation
 from .follow import MARKER_Z, MAX_DISTANCE, MIN_DISTANCE
 from .ros import run, seconds, unpack
 
@@ -26,6 +28,8 @@ class Flight(Node):
         self.pilot.regulator.set_scales(self.scales)
         self.motors = self.create_publisher(JointState, '/drone/motors', 1)
         self.mode = self.create_publisher(String, '/flight/mode', 1)
+        self.gate = HeightRecovery()
+        self.recovered = self.create_publisher(Time, '/flight/height_recovered', 1)
         self.goal = self.create_publisher(PointStamped, '/flight/estimate', 1)
         self.distance = self.create_publisher(Float64, '/flight/distance', 1)
         self.create_subscription(Odometry, '/drone/odom', self.control, 1)
@@ -44,6 +48,8 @@ class Flight(Node):
         self.motors.publish(JointState(
             header=Header(stamp=msg.header.stamp, frame_id='base_link'),
             name=ROTORS, velocity=speeds.tolist()))
+        if self.gate.step(round(seconds(msg)/DT), pilot.mode, pilot.height_ok):
+            self.recovered.publish(msg.header.stamp)
         if msg.header.stamp.nanosec % 100_000_000 == 0:
             self.mode.publish(String(data=pilot.mode))
             self.distance.publish(Float64(data=pilot.follower.distance))

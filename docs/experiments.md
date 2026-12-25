@@ -97,6 +97,7 @@ W MuJoCo parametr `CAMERA_CADENCE` wybiera sposób pobierania klatek. Domyślny 
 | `pair` | 0, 100, 500, 750 |
 | `burst` | 0, 100, 250, 500, 750 |
 | `feedback` | 0, 100, opcjonalnie 250, 500, 750 |
+| `resume` | Jak `feedback`, dodatkowo reaguje na odblokowanie wysokości |
 
 W trybie `feedback` kamera odbiera z `/vision/target` wyniki dla dwóch pierwszych ekspozycji. Pomija klatkę po 250 ms, jeśli pierwsza detekcja jest dodatnia i nie odebrano ujemnego wyniku drugiej. Gdy brakuje pierwszej odpowiedzi, wykonuje zdjęcie. W dzienniku kamery pole `capture` pokazuje decyzję podjętą w terminie. Sterownik nadal niezależnie wymaga dwóch obserwacji i prawidłowej wysokości. Wariant jest eksperymentalny. Jeśli postać znika na drugiej klatce, powrót może trwać dłużej niż przy równych odstępach.
 
@@ -112,6 +113,21 @@ docker compose -f compose.compact.yaml down
 Panel i węzły na żywo zależą od obciążenia procesora i DDS. Znaczniki kolejnych obrazów pokazują odstępy lepiej niż średnia częstotliwość. Jeśli węzeł przegapi termin decyzji, pobiera spóźnioną klatkę bez próby odtwarzania pominiętych ekspozycji. Przerwa w dostawie obrazu uruchamia zmianę harmonogramu. Sam brak postaci na kolejnych klatkach jej nie uruchamia.
 
 Wariant na żywo nie narzuca sztucznego opóźnienia detektora. Powtarzalne warunki z [porównania czterech harmonogramów](v1.5/README.md) odtwarza `make benchmark-feedback JOBS=4`, a [wcześniejsze trzy harmonogramy](v1.4/README.md) odtwarza `make benchmark-recovery JOBS=4`. Standardowa seria `experiment` nadal pracuje przy 5 Hz.
+
+### Reakcja kamery na odblokowanie wysokości
+
+Jeśli blokada wysokości przerwała FOLLOW na mniej niż 800 ms, węzeł lotu po ponownym przekroczeniu progu publikuje czas odblokowania w `/flight/height_recovered` (`builtin_interfaces/msg/Time`). Eksperymentalny tryb `CAMERA_CADENCE=resume` wykorzystuje sygnał młodszy niż 100 ms. Kamera przyspiesza dwa zdjęcia, a gdy od odblokowania już wykonała pierwsze, przyspiesza tylko drugie. Zachowuje co najmniej 100 ms odstępu. Potem wraca do 4 Hz od nowej chwili ekspozycji. Brak obrazu i trwająca już sekwencja odzyskiwania po awarii kamery mają pierwszeństwo.
+
+```bash
+CAMERA_CADENCE=resume SCENARIO=baro_mid_up ESTIMATOR=ekf_guard SEED=714 GUST_N=0.028 \
+  FOLLOW_XY=true CONTROLLER=pid PID_SCALES=0.85,0.70,1.20 \
+  docker compose -f compose.compact.yaml up --build -d
+./lab --compact ros2 topic echo /flight/height_recovered
+# Po zakończeniu podglądu przez Ctrl+C
+docker compose -f compose.compact.yaml down
+```
+
+Sygnał jest jednorazowy. Jeśli subskrypcja zacznie się za późno lub w danym locie nie dojdzie do przerwania FOLLOW przez blokadę, temat może pozostać pusty. W pełnym Compose profil `record` rejestruje także ten temat. [Porównanie z wersją 1.5 i instrukcja odtwarzania](v1.6/README.md) obejmują opóźnione wiadomości i wyniki detekcji docierające w zmienionej kolejności.
 
 ### Regulatory translacji
 

@@ -1,13 +1,13 @@
 """Paired, deterministic MuJoCo trials, including real RGB rendering and sensor fusion."""
 import argparse
-from collections import deque
 import csv
+from heapq import heappop, heappush
 from pathlib import Path
 import json
 
 import numpy as np
 
-from .cadence import CaptureSchedule
+from .cadence import CaptureSchedule, FEEDBACK_MODES, HeightRecovery
 from .control import DT, Pilot
 from .navigation import BARO_MODES, ESTIMATORS, Navigation
 from .scenarios import EXPERIMENTS, NAMES, camera_off, wind
@@ -19,17 +19,23 @@ CONTROLLERS = ('pid', 'lqr', 'mpc')
 
 def simulate(camera, controller, scenario, seed, duration, estimator, *,
              gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20,
-             sampling='fixed', blackout=None, occlusion=None):
+             sampling='fixed', blackout=None, occlusion=None, notice_ticks=1):
+    if notice_ticks < 1:
+        raise ValueError('A notice can only affect a later simulation tick')
     pilot = Pilot(controller=controller, follow_xy=True)
     schedule = CaptureSchedule(period, sampling)
+    gate = HeightRecovery()
+    notices = {}
     s, nav = Simulation(), Navigation(estimator, seed)
     nav.sensors.noise = noise
     pilot.regulator.set_scales(gains)
-    queue, rows = deque(), []
+    queue, rows = [], []
     for tick in range(round(duration/DT)):
         t, d = s.time, s.data
         xyz = d.qpos[:3]
         offline = (camera_off(scenario, t) if blackout is None else blackout[0] <= t < blackout[1])
+        if tick in notices:
+            schedule.height_recovered(notices.pop(tick))
         captured = schedule.capture(tick, not offline)
         if captured:
             hidden = occlusion is not None and occlusion[0] <= t < occlusion[1]
@@ -39,11 +45,15 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
             box = vest(rgb)
             observation = ((bearing(box, W, FOCAL), True, vertical_bearing(box, H, FOCAL, 'vest'))
                            if box else (0., False, 0.))
-            queue.append((tick+delay_ticks, t, observation))
+            latency = delay_ticks(tick) if callable(delay_ticks) else delay_ticks
+            heappush(queue, (tick+latency, t, observation))
+        stale = 0
         while queue and queue[0][0] <= tick:
-            _, stamp, angles = queue.popleft()
+            _, stamp, angles = heappop(queue)
             # Capture precedes delivery, including at the exact decision deadline.
             schedule.observe(round(stamp/DT), angles[1])
+            if pilot.observed_at is not None and stamp < pilot.observed_at:
+                stale += 1
             pilot.observe(stamp, *angles)
         state = nav.read(s, scenario)
         motors = pilot.step(t, *state)
@@ -61,8 +71,13 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
                          gps_fix=int(nav.sample.gps is not None), camera_on=int(not offline),
                          captured=int(captured), observed_at_s=pilot.observed_at,
                          height_ok=pilot.height_ok, visible=bool(pilot.following)))
-        if sampling == 'feedback':
+        if sampling in FEEDBACK_MODES:
             rows[-1]['cadence_decision'] = schedule.decision
+            recovered = gate.step(tick, pilot.mode, pilot.height_ok)
+            if recovered and sampling == 'resume':
+                notices[tick+notice_ticks] = tick
+            rows[-1].update(height_recovered=recovered, resume_status=schedule.resume_status,
+                            stale_results=stale, latency_ticks=latency if captured else None)
         ekf = nav.filter
         if ekf is not None:
             rows[-1].update(estimate_error_z_m=state[0][2]-xyz[2],

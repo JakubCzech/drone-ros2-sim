@@ -1,0 +1,138 @@
+{
+  "feedback": {
+    "flights": 27,
+    "interrupted": 12,
+    "min_distance": 3.1623228468802558,
+    "violations": 0,
+    "frames": 1296,
+    "signals": 12,
+    "pairs": 0,
+    "singles": 0,
+    "late": 0,
+    "offline": 0,
+    "busy": 0,
+    "gate_breaches": 0,
+    "stale_results": 0,
+    "range_rmse": 0.2986242798969797,
+    "alt_rmse": 0.15673862102859712,
+    "follow_fraction": 0.9508994708994709,
+    "stable_s": {
+      "locks": 12,
+      "median": 0.22499999999999998,
+      "matched": 12,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    },
+    "fresh_pair_s": {
+      "locks": 12,
+      "median": 0.56,
+      "matched": 12,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    }
+  },
+  "resume_10ms": {
+    "flights": 27,
+    "interrupted": 12,
+    "min_distance": 3.1623228468802558,
+    "violations": 0,
+    "frames": 1312,
+    "signals": 12,
+    "pairs": 10,
+    "singles": 2,
+    "late": 0,
+    "offline": 0,
+    "busy": 0,
+    "gate_breaches": 0,
+    "stale_results": 2,
+    "range_rmse": 0.29848762968517073,
+    "alt_rmse": 0.15672825573503393,
+    "follow_fraction": 0.953968253968254,
+    "stable_s": {
+      "locks": 12,
+      "median": 0.16499999999999998,
+      "matched": 12,
+      "faster": 7,
+      "slower": 2,
+      "mean_delta": -0.048333333333333325
+    },
+    "fresh_pair_s": {
+      "locks": 12,
+      "median": 0.3,
+      "matched": 12,
+      "faster": 11,
+      "slower": 1,
+      "mean_delta": -0.19833333333333333
+    }
+  },
+  "resume_60ms": {
+    "flights": 27,
+    "interrupted": 12,
+    "min_distance": 3.1623228468802558,
+    "violations": 0,
+    "frames": 1311,
+    "signals": 12,
+    "pairs": 8,
+    "singles": 4,
+    "late": 0,
+    "offline": 0,
+    "busy": 0,
+    "gate_breaches": 0,
+    "stale_results": 0,
+    "range_rmse": 0.2990206934114964,
+    "alt_rmse": 0.15671984471898318,
+    "follow_fraction": 0.9505291005291006,
+    "stable_s": {
+      "locks": 12,
+      "median": 0.23,
+      "matched": 12,
+      "faster": 2,
+      "slower": 5,
+      "mean_delta": 0.0058333333333333405
+    },
+    "fresh_pair_s": {
+      "locks": 12,
+      "median": 0.365,
+      "matched": 12,
+      "faster": 10,
+      "slower": 2,
+      "mean_delta": -0.165
+    }
+  },
+  "resume_100ms": {
+    "flights": 27,
+    "interrupted": 12,
+    "min_distance": 3.1623228468802558,
+    "violations": 0,
+    "frames": 1296,
+    "signals": 12,
+    "pairs": 0,
+    "singles": 0,
+    "late": 12,
+    "offline": 0,
+    "busy": 0,
+    "gate_breaches": 0,
+    "stale_results": 0,
+    "range_rmse": 0.2986242798969797,
+    "alt_rmse": 0.15673862102859712,
+    "follow_fraction": 0.9508994708994709,
+    "stable_s": {
+      "locks": 12,
+      "median": 0.22499999999999998,
+      "matched": 12,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    },
+    "fresh_pair_s": {
+      "locks": 12,
+      "median": 0.56,
+      "matched": 12,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    }
+  }
+}

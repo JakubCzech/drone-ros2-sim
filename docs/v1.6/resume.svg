@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
+<title id="title">Powrót do FOLLOW po odblokowaniu wysokości</title>
+<desc id="desc">W próbie 1099 resume skraca powrót z 470 do 230 ms. W próbie 1235 przy dwóch ponownych blokadach opóźnia go z 370 do 460 ms.</desc>
+<rect width="1120" height="610" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="44" text-anchor="start" fill="#19354A" font-size="28" font-weight="bold">Powrót do FOLLOW po odblokowaniu wysokości</text>
+<text x="32" y="75" text-anchor="start" fill="#425C72" font-size="17" font-weight="normal">Czas od pierwszego ponownego przekroczenia progu 2,21 m. Sygnał do kamery dociera po 10 ms.</text>
+<rect x="32" y="100" width="21" height="16" fill="#CEDBE8"/>
+<text x="63" y="114" text-anchor="start" fill="#19354A" font-size="15" font-weight="bold">HOLD</text>
+<rect x="159" y="100" width="21" height="16" fill="#EDB442"/>
+<text x="190" y="114" text-anchor="start" fill="#19354A" font-size="15" font-weight="bold">ACQUIRE</text>
+<rect x="323" y="100" width="21" height="16" fill="#007466"/>
+<text x="354" y="114" text-anchor="start" fill="#19354A" font-size="15" font-weight="bold">FOLLOW</text>
+<circle cx="478" cy="108" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<text x="496" y="114" text-anchor="start" fill="#19354A" font-size="16" font-weight="normal">Ekspozycja</text>
+<rect x="651" y="100" width="21" height="16" fill="#FBE0D5"/>
+<text x="682" y="114" text-anchor="start" fill="#19354A" font-size="16" font-weight="normal">Ponowna blokada wysokości</text>
+<text x="32" y="180" text-anchor="start" fill="#19354A" font-size="20" font-weight="bold">1099   ·   Stabilna wysokość po odblokowaniu</text>
+<rect x="197" y="207" width="1" height="113" fill="#B4C4D0"/>
+<text x="197.0" y="344" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">0 ms</text>
+<rect x="344" y="207" width="1" height="113" fill="#B4C4D0"/>
+<text x="344.0" y="344" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">100 ms</text>
+<rect x="491" y="207" width="1" height="113" fill="#B4C4D0"/>
+<text x="491.0" y="344" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">200 ms</text>
+<rect x="638" y="207" width="1" height="113" fill="#B4C4D0"/>
+<text x="638.0" y="344" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">300 ms</text>
+<rect x="785" y="207" width="1" height="113" fill="#B4C4D0"/>
+<text x="785.0" y="344" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">400 ms</text>
+<rect x="932" y="207" width="1" height="113" fill="#B4C4D0"/>
+<text x="932.0" y="344" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">500 ms</text>
+<text x="32" y="244" text-anchor="start" fill="#19354A" font-size="19" font-weight="bold">feedback</text>
+<text x="970" y="245" text-anchor="start" fill="#19354A" font-size="22" font-weight="bold">470 ms</text>
+<rect x="197" y="225" width="147" height="25" fill="#CEDBE8"/>
+<rect x="344" y="225" width="176.4" height="25" fill="#CEDBE8"/>
+<rect x="520.4" y="225" width="191.1" height="25" fill="#EDB442"/>
+<rect x="711.5" y="225" width="176.4" height="25" fill="#EDB442"/>
+<rect x="887.9" y="225" width="44.1" height="25" fill="#007466"/>
+<circle cx="344" cy="237.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<circle cx="711.5" cy="237.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<text x="32" y="295" text-anchor="start" fill="#19354A" font-size="19" font-weight="bold">resume</text>
+<text x="970" y="296" text-anchor="start" fill="#19354A" font-size="22" font-weight="bold">230 ms</text>
+<rect x="197" y="276" width="14.7" height="25" fill="#CEDBE8"/>
+<rect x="211.7" y="276" width="147" height="25" fill="#CEDBE8"/>
+<rect x="358.7" y="276" width="29.4" height="25" fill="#CEDBE8"/>
+<rect x="388.1" y="276" width="147" height="25" fill="#EDB442"/>
+<rect x="535.1" y="276" width="191.1" height="25" fill="#007466"/>
+<rect x="726.2" y="276" width="176.4" height="25" fill="#007466"/>
+<rect x="902.6" y="276" width="29.4" height="25" fill="#007466"/>
+<circle cx="211.7" cy="288.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<circle cx="358.7" cy="288.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<circle cx="726.2" cy="288.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<text x="32" y="390" text-anchor="start" fill="#19354A" font-size="20" font-weight="bold">1235   ·   Dwie krótkie utraty wysokości według filtru</text>
+<rect x="241.1" y="417" width="73.5" height="113" fill="#FBE0D5"/>
+<rect x="314.6" y="417" width="14.7" height="113" fill="#FBE0D5"/>
+<rect x="329.3" y="417" width="44.1" height="113" fill="#FBE0D5"/>
+<rect x="388.1" y="417" width="176.4" height="113" fill="#FBE0D5"/>
+<rect x="197" y="417" width="1" height="113" fill="#B4C4D0"/>
+<text x="197.0" y="554" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">0 ms</text>
+<rect x="344" y="417" width="1" height="113" fill="#B4C4D0"/>
+<text x="344.0" y="554" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">100 ms</text>
+<rect x="491" y="417" width="1" height="113" fill="#B4C4D0"/>
+<text x="491.0" y="554" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">200 ms</text>
+<rect x="638" y="417" width="1" height="113" fill="#B4C4D0"/>
+<text x="638.0" y="554" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">300 ms</text>
+<rect x="785" y="417" width="1" height="113" fill="#B4C4D0"/>
+<text x="785.0" y="554" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">400 ms</text>
+<rect x="932" y="417" width="1" height="113" fill="#B4C4D0"/>
+<text x="932.0" y="554" text-anchor="middle" fill="#425C72" font-size="14" font-weight="normal">500 ms</text>
+<text x="32" y="454" text-anchor="start" fill="#19354A" font-size="19" font-weight="bold">feedback</text>
+<text x="970" y="455" text-anchor="start" fill="#19354A" font-size="22" font-weight="bold">370 ms</text>
+<rect x="197" y="435" width="44.1" height="25" fill="#EDB442"/>
+<rect x="241.1" y="435" width="73.5" height="25" fill="#CEDBE8"/>
+<rect x="314.6" y="435" width="14.7" height="25" fill="#CEDBE8"/>
+<rect x="329.3" y="435" width="44.1" height="25" fill="#CEDBE8"/>
+<rect x="373.4" y="435" width="14.7" height="25" fill="#EDB442"/>
+<rect x="388.1" y="435" width="176.4" height="25" fill="#CEDBE8"/>
+<rect x="564.5" y="435" width="58.8" height="25" fill="#CEDBE8"/>
+<rect x="623.3" y="435" width="58.8" height="25" fill="#EDB442"/>
+<rect x="682.1" y="435" width="58.8" height="25" fill="#EDB442"/>
+<rect x="740.9" y="435" width="191.1" height="25" fill="#007466"/>
+<circle cx="314.6" cy="447.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<circle cx="682.1" cy="447.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<text x="32" y="505" text-anchor="start" fill="#19354A" font-size="19" font-weight="bold">resume</text>
+<text x="970" y="506" text-anchor="start" fill="#19354A" font-size="22" font-weight="bold">460 ms</text>
+<rect x="197" y="486" width="14.7" height="25" fill="#EDB442"/>
+<rect x="211.7" y="486" width="29.4" height="25" fill="#EDB442"/>
+<rect x="241.1" y="486" width="29.4" height="25" fill="#CEDBE8"/>
+<rect x="270.5" y="486" width="58.8" height="25" fill="#CEDBE8"/>
+<rect x="329.3" y="486" width="29.4" height="25" fill="#CEDBE8"/>
+<rect x="358.7" y="486" width="14.7" height="25" fill="#CEDBE8"/>
+<rect x="373.4" y="486" width="14.7" height="25" fill="#EDB442"/>
+<rect x="388.1" y="486" width="176.4" height="25" fill="#CEDBE8"/>
+<rect x="564.5" y="486" width="102.9" height="25" fill="#CEDBE8"/>
+<rect x="667.4" y="486" width="58.8" height="25" fill="#EDB442"/>
+<rect x="726.2" y="486" width="147" height="25" fill="#EDB442"/>
+<rect x="873.2" y="486" width="58.8" height="25" fill="#007466"/>
+<circle cx="211.7" cy="498.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<circle cx="358.7" cy="498.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<circle cx="726.2" cy="498.5" r="5.8" stroke="#19354A" stroke-width="2.5" fill="white"/>
+<text x="32" y="592" text-anchor="start" fill="#425C72" font-size="15" font-weight="normal">MuJoCo  ·  CF2X  ·  warunek stabilności to 500 ms nieprzerwanego FOLLOW  ·  oś pokazuje początek powrotu</text>
+</g></svg>

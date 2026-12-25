@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.5.0
+## Wersja 1.6.0
+
+Po przerwaniu FOLLOW przez blokadę wysokości `CAMERA_CADENCE=resume` przyspiesza zdjęcia na sygnał ze sterownika. W 23 przypadkach z takim przerwaniem przy sygnale po 10 ms mediana powrotu do stabilnego śledzenia spadła **z 240 do 180 ms** względem `feedback`. W dwóch próbach powrót trwał dłużej. Tryb działa eksperymentalnie przy 4 Hz. Domyślne 10 Hz pozostaje bez zmian.
+
+[Wyniki 224 lotów i dziennik badań](docs/v1.6/README.md) · [Dwie reakcje na odblokowanie](docs/v1.6/resume.svg) · [Uruchomienie w Compose](docs/experiments.md#reakcja-kamery-na-odblokowanie-wysokości)
+
+### Wersja 1.5.0
 
 Eksperymentalny tryb `CAMERA_CADENCE=feedback` wykorzystuje dostarczone detekcje, żeby zdecydować o trzecim zdjęciu po wznowieniu obrazu. W 108 porównaniach z równomiernym próbkowaniem 4 Hz mediana powrotu do stabilnego FOLLOW spadła **z 620 do 540 ms** przy 81 dodatkowych zdjęciach. Gdy postać znikała tylko na drugiej klatce, nowy tryb wydłużał powrót o 250–500 ms. Domyślne 10 Hz w ROS 2 pozostaje bez zmian.
 
@@ -38,6 +44,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Synchronizacja kamery z odblokowaniem wysokości, zmienne opóźnienia | `make benchmark-resume JOBS=4` |
 | Decyzja kamery na podstawie opóźnionych wyników detekcji | `make benchmark-feedback JOBS=4` |
 | Powrót do FOLLOW po utracie obrazu i ukryciu postaci | `make benchmark-recovery JOBS=4` |
 | Wykrywanie przesunięcia barometru, błędne alarmy i wpływ na lot | `make benchmark-faults JOBS=4` |
