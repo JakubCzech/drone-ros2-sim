@@ -94,6 +94,9 @@ def campaign(pool, out, gains, count=72):
                             violations=sum(r['violation'] for r in selected), **stats))
     summary.sort(key=lambda r: (r['violations'], r['score']))
     save(out/'ranking.json', summary)
+    if count == 2:
+        from .regression import gate
+        gate(rows)
     print(summary, flush=True)
     return summary
 

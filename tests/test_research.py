@@ -34,3 +34,15 @@ class Research(unittest.TestCase):
         cases = [conditions(i) for i in range(300, 372)]
         for field in ('scenario', 'light', 'delay_ticks', 'force_n', 'noise'):
             self.assertGreater(len({c[field] for c in cases}), 1)
+
+    def test_gate_requires_safe_complete_trials(self):
+        from drone_lab.regression import gate
+        rows = [dict(seed=s, controller=c, score=1., alt_rmse=.02, range_rmse=.1, nav_rmse=.1,
+                     min_distance=3.8, follow_fraction=.9, peak_speed=1.6, violation=False)
+                for s in (300, 301) for c in ('pid', 'lqr', 'mpc')]
+        gate(rows)
+        with self.assertRaises(ValueError):
+            gate(rows[:-1])
+        for failure in (dict(violation=True), dict(min_distance=2.8), dict(score=float('nan'))):
+            with self.assertRaises(ValueError):
+                gate([dict(rows[0], **failure), *rows[1:]])

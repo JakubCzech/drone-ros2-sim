@@ -1,0 +1,37 @@
+name: Flight lab
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the full research campaign
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: flight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: make ci
+      - if: github.event_name == 'workflow_dispatch' && inputs.full
+        run: make benchmark-full
+      - name: Package verified sources
+        run: git archive --format=zip -o flight-lab.zip HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flight-lab-${{ github.sha }}
+          path: |
+            flight-lab.zip
+            reports/
+          retention-days: 7

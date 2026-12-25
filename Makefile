@@ -1,0 +1,34 @@
+SHELL := /bin/bash
+JOBS ?= 2
+RUN = docker compose --profile report run --rm --no-deps experiment
+LAB = docker compose -f compose.research.yaml
+.PHONY: build test config ci tune benchmark-full inference research research-down
+build:
+	docker compose build simulator
+
+config:
+	docker compose --profile report --profile record config -q
+	docker compose -f compose.compact.yaml config -q
+	docker compose -f compose.px4.yaml config -q
+	$(LAB) --profile mapping config -q
+
+test: build
+	$(RUN) python -m unittest discover -s /lab/src/drone_lab/tests -v
+
+ci: config test
+	$(RUN) ros2 run drone_lab research smoke --out /reports/ci --jobs $(JOBS)
+
+tune: build
+	$(RUN) ros2 run drone_lab research tune --out /reports/tune --jobs $(JOBS)
+
+benchmark-full: build
+	$(RUN) ros2 run drone_lab research full --out /reports/research --jobs $(JOBS)
+
+inference: build
+	$(RUN) ros2 run drone_lab inference
+
+research:
+	$(LAB) up --build -d
+
+research-down:
+	$(LAB) --profile mapping down
