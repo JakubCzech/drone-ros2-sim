@@ -1,0 +1,16 @@
+clip,policy,frames,visible,calls,measured_any,id_changes,id1_including_predictions,id1_measured,false_visible
+steady,baseline,45,45,45,44,0,44,44,0
+steady,ideal,45,45,45,44,0,44,44,0
+steady,noisy,45,45,45,44,0,44,44,0
+steady,late,45,45,45,44,0,44,44,0
+steady,adaptive,45,45,24,23,0,43,23,0
+yaw,baseline,45,45,45,35,11,2,2,0
+yaw,ideal,45,45,45,44,0,44,44,0
+yaw,noisy,45,45,45,44,0,44,44,0
+yaw,late,45,45,45,35,7,7,7,0
+yaw,adaptive,45,45,24,23,0,43,23,0
+gap,baseline,45,40,45,30,8,2,2,0
+gap,ideal,45,40,45,39,0,39,39,0
+gap,noisy,45,40,45,39,0,39,39,0
+gap,late,45,40,45,31,7,7,7,0
+gap,adaptive,45,40,27,22,0,39,22,0

@@ -4,7 +4,7 @@ from math import atan2, cos, sin, sqrt
 
 import numpy as np
 
-from .follow import Follower, TIMEOUT, limit, locate
+from .follow import Follower, TIMEOUT, brake_at_edge, limit, locate
 from .regulators import Controller
 
 MASS = 0.027
@@ -120,6 +120,8 @@ class Pilot:
                 lateral = (bounded - speed)/preview
             ax, ay = limit(lateral, 1.45 if follow.locked else 2.4)
             az = acceleration[2]
+        if self.follow_xy:
+            ax, ay = brake_at_edge(xy[0], speed[0], ax, ay, 1.45 if follow.locked else 2.4)
         if follow.locked:
             dx, dy = follow.goal - xy
             delta = atan2(dy, dx) - yaw

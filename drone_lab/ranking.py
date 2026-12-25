@@ -11,10 +11,13 @@ def build(out):
         rows = list(csv.DictReader(f))
     tune = json.loads((out/'tuning.json').read_text()) if (out/'tuning.json').exists() else None
     data = json.dumps(rows, separators=(',', ':')).replace('<', r'\u003c')
+    scales = sorted({(r['kp'], r['ki'], r['kd']) for r in rows if r['controller'] == 'pid'})
     note = ''
+    if len(scales) == 1:
+        note = 'Mnożniki PID dla P / I / D · ' + escape(' / '.join(scales[0]))
     if tune:
-        scales = ' / '.join(map(str, tune['selected']))
-        note = f"Mnożniki PID dla P / I / D · {escape(scales)}"
+        if scales != [tuple(map(str, tune['selected']))]:
+            raise ValueError('Tuning metadata does not match the recorded PID gains')
     page = """<!doctype html>
 <html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Porównanie regulatorów · Laboratorium lotu</title>

@@ -4,6 +4,14 @@ from functools import lru_cache
 import numpy as np
 
 
+def image_rotation(previous, current, width, height, focal, pitch):
+    """Rotational homography between frames, with ENU-from-FLU body attitudes."""
+    c, s = np.cos(pitch), np.sin(pitch)
+    mount = np.array([[0., -s, c], [-1., 0., 0.], [0., -c, -s]])
+    k = np.array([[focal, 0., (width-1)/2], [0., focal, (height-1)/2], [0., 0., 1.]])
+    return k @ mount.T @ current.T @ previous @ mount @ np.linalg.inv(k)
+
+
 def overlap(a, b):
     area = lambda q: max(0, q[2]-q[0])*max(0, q[3]-q[1])
     inter = area([max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])])
@@ -22,12 +30,21 @@ class Track:
         x0, y0, x1, y1 = map(int, self.x[:4].round())
         return x0, y0, max(x0+1, x1), max(y0+1, y1)
 
-    def predict(self, t):
+    def predict(self, t, homography=None):
         dt, self.time = t-self.time, t
         f = np.eye(8)
         f[:4, 4:] = dt*np.eye(4)
         self.x = f@self.x
         self.p = f@self.p@f.T + np.diag([9.]*4+[400.]*4)*dt
+        if homography is not None:
+            # Translate the box by the projected center displacement. The Kalman
+            # velocity models residual image motion, independent of this shift.
+            center = (self.x[:2]+self.x[2:4])/2.
+            ray = homography @ np.array([*center, 1.])
+            if np.isfinite(ray).all() and ray[2] > .25:
+                delta = ray[:2]/ray[2] - center
+                self.x[:2] += delta
+                self.x[2:4] += delta
 
     def correct(self, box, t):
         gain = self.p[:, :4] @ np.linalg.inv(self.p[:4, :4]+np.eye(4)*9)
@@ -60,13 +77,13 @@ class ByteTracker:
         self.ttl, self.high = ttl, high
         self.tracks, self.serial, self.now = [], 0, -1.
 
-    def update(self, detections, t):
+    def update(self, detections, t, homography=None):
         if t <= self.now:
             return []
         self.now = t
         self.tracks = [k for k in self.tracks if t-k.last <= self.ttl]
         for k in self.tracks:
-            k.predict(t)
+            k.predict(t, homography)
         candidates = sorted(detections, key=lambda x: -x[1])[:8]
         new = []
         for strong in [True, False]:

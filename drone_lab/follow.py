@@ -1,5 +1,5 @@
 """Monocular target localization and horizontal guidance for the MJCF test lane."""
-from math import cos, sin, radians, tan
+from math import cos, sin, radians, sqrt, tan
 
 import numpy as np
 
@@ -9,6 +9,28 @@ MARKER_Z = 1.16
 TIMEOUT = .8
 MIN_DISTANCE, MAX_DISTANCE = 3.5, 5.
 MIN_XY, MAX_XY = np.array([-1.5, -3.8]), np.array([2., 3.8])
+LANE_RESERVE = .20  # m, allowance for pose error near the forward geofence
+BRAKE = 1.2  # m/s², below the 1.45 m/s² tracking limit
+RESPONSE = .25  # s, nominal attitude and braking response
+
+
+def forward_limit(x):
+    """Speed compatible with reaction travel plus stopping distance in the CF2X lane."""
+    room = MAX_XY[0] - LANE_RESERVE - x
+    if room <= 0.:
+        return max(-.6, 1.8*room)
+    lag = BRAKE*RESPONSE
+    return sqrt(lag*lag + 2*BRAKE*room) - lag
+
+
+def brake_at_edge(x, vx, ax, ay, budget):
+    """Prioritize braking along +X while staying within the lateral acceleration budget."""
+    upper = (forward_limit(x)-vx)/RESPONSE
+    if ax <= upper:
+        return ax, ay
+    ax = max(-budget, upper)
+    spare = sqrt(max(0., budget*budget - ax*ax))
+    return ax, max(-spare, min(spare, ay))
 
 
 def limit(vector, maximum):
@@ -82,7 +104,11 @@ class Follower:
             return self.hold, np.zeros(2)
         self.goal = self.estimate + self.velocity * min(now - self.last, .45)
         reference = np.clip(self.goal - [self.distance, 0.], MIN_XY, MAX_XY)
-        return reference, self.velocity
+        reference[0] = min(reference[0], MAX_XY[0] - LANE_RESERVE)
+        # A clipped position must not carry a feed-forward speed through the edge.
+        feed = self.velocity.copy()
+        feed[0] = min(feed[0], forward_limit(reference[0]))
+        return reference, feed
 
     def acceleration(self, now, xy, speed):
         reference, velocity = self.reference(now, xy, speed)

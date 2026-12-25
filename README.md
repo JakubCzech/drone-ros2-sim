@@ -6,7 +6,20 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.0.0
+## Wersja 1.1.0
+
+Nowy filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej granicy toru. W próbie 316 minimalny odstęp wzrósł z 2,775 m do 3,424 m. W 216 powtórzonych lotach i 81 dodatkowych próbach nie wystąpiło naruszenie badanych limitów. Błąd wysokości podczas zaniku GPS nadal wymaga analizy.
+
+[Wyniki, źródła naukowe i ograniczenia](docs/v1.1/README.md) · [Porównanie regulatorów](docs/v1.1/replay/index.html) · [Test na nowych ziarnach](docs/v1.1/holdout/index.html)
+
+| Eksperyment | Polecenie |
+|---|---|
+| Powtórzenie 216 przypadków z nastawami z 1.0.0 | `make benchmark-replay` |
+| 81 lotów z innymi ziarnami | `make benchmark-holdout` |
+| YOLOX, kompensacja obrotu kamery i adaptacyjne próbkowanie | `make benchmark-tracking` |
+| Obserwator ROS 2 bez sterowania w działającym wariancie kompaktowym | `./lab --compact ros2 run drone_lab tracking_shadow` |
+
+### Uruchomienie
 
 Dwa warianty służą do różnych eksperymentów. MuJoCo pozwala porównać regulatory w tych samych warunkach. X500 w Gazebo korzysta z autopilota PX4 SITL, RGB-D i LiDAR-u. [Instrukcja profilu badawczego i opis testów](docs/research.md).
 
@@ -17,7 +30,7 @@ Dwa warianty służą do różnych eksperymentów. MuJoCo pozwala porównać reg
 | Dobór mnożników PID | `make tune` |
 | Pełny eksperyment na CPU | `make benchmark-full JOBS=3` |
 
-### Wyniki z MuJoCo
+### Historyczne wyniki z MuJoCo w wersji 1.0.0
 
 W serii 216 lotów każdy regulator przeszedł te same 72 przypadki. Mniejsza liczba lotów z naruszeniem ma pierwszeństwo przed średnią karą. [Pobierz raport HTML](docs/research/index.html) i otwórz go lokalnie. Dane są też dostępne w [CSV](docs/research/flights.csv) i [JSON](docs/research/ranking.json).
 

@@ -50,7 +50,7 @@ class Research(unittest.TestCase):
     def test_rank_from_raw_results_preserves_violations(self):
         from drone_lab.research import summarize
         from drone_lab.experiment import write_csv
-        rows = [dict(seed=300, controller=c, score=1., alt_rmse=.02, range_rmse=.1, lateral_rmse=.2,
+        rows = [dict(seed=300, controller=c, kp=1., ki=1., kd=1., score=1., alt_rmse=.02, range_rmse=.1, lateral_rmse=.2,
                      follow_fraction=.9, violation=np.bool_(c == 'pid')) for c in ('pid','mpc','lqr')]
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)

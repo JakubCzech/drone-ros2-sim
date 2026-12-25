@@ -13,6 +13,7 @@ from .experiment import CONTROLLERS, metrics, simulate, write_csv
 from .scene import Camera
 
 DEFAULT = (1., 1., 1.)
+BASELINE_PID = (.85, .7, 1.2)  # fixed in v1.0.0, shared by the replay and its regression test
 GRID = tuple(product((.85, 1., 1.2), (.7, 1.), (1., 1.2)))
 TRAIN = (101, 102)
 VALIDATION = (201, 202, 203, 204)
@@ -82,22 +83,22 @@ def tune(pool, out):
     return result['selected']
 
 
-def campaign(pool, out, gains, count=72):
+def campaign(pool, out, gains, count=72, first=300):
     jobs = [(name, gains if name == 'pid' else DEFAULT, seed)
-            for seed in range(300, 300+count) for name in CONTROLLERS]
+            for seed in range(first, first+count) for name in CONTROLLERS]
     rows = run_batch(pool, jobs, out/'flights.csv')
-    summary = summarize(out, count)
+    summary = summarize(out, count, first)
     if count == 2:
         from .regression import gate
         gate(rows)
     return summary
 
 
-def summarize(out, count=72):
+def summarize(out, count=72, first=300):
     # Rebuild from durable results, including the case of interrupted report generation.
     with (out/'flights.csv').open() as f:
         rows = list(csv.DictReader(f))
-    expected = {(seed, name) for seed in range(300, 300+count) for name in CONTROLLERS}
+    expected = {(seed, name) for seed in range(first, first+count) for name in CONTROLLERS}
     if (len(rows) != len(expected)
             or {(int(r['seed']), r['controller']) for r in rows} != expected
             or any(r['violation'] not in ('True', 'False') for r in rows)):
@@ -119,18 +120,26 @@ def summarize(out, count=72):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['tune', 'full', 'smoke', 'report'])
-    parser.add_argument('--out', type=Path, default=Path('reports/research'))
+    parser.add_argument('mode', choices=['tune', 'full', 'smoke', 'report', 'replay', 'holdout'])
+    parser.add_argument('--out', type=Path)
     parser.add_argument('--jobs', type=int, default=2, choices=range(1, 9))
     args = parser.parse_args()
+    if args.out is None:
+        args.out = Path('reports') / ('research' if args.mode in ('report', 'full') else args.mode)
     args.out.mkdir(exist_ok=True, parents=True)
     if args.mode == 'report':
         summarize(args.out)
         return
+    if args.mode in ('replay', 'holdout', 'smoke') and (args.out/'tuning.json').exists():
+        parser.error('Choose an output directory separate from tuning and full runs')
     with ProcessPoolExecutor(args.jobs, mp_context=get_context('spawn'),
                              initializer=init_worker) as pool:
         if args.mode == 'smoke':
             campaign(pool, args.out, DEFAULT, 2)
+        elif args.mode == 'replay':
+            campaign(pool, args.out, BASELINE_PID)
+        elif args.mode == 'holdout':
+            campaign(pool, args.out, BASELINE_PID, count=27, first=400)
         else:
             gains = tune(pool, args.out)
             if args.mode == 'full':
