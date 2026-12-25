@@ -1,0 +1,27 @@
+name: drone-lab-research
+services:
+  sitl:
+    image: px4io/px4-sitl-gazebo-ros2@sha256:1d05ca16769272bd1465e119fdb92d3c9d54714bcda959fd7652a39ed3e13d8d
+    platform: linux/amd64
+    init: true
+    entrypoint: ["/bin/bash", "/code/px4/start.sh"]
+    environment:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      FASTDDS_BUILTIN_TRANSPORTS: UDPv4
+      DWELL_S: "${DWELL_S:-18}"
+    volumes: [".:/code:ro"]
+    networks: [simulation]
+    stop_grace_period: 12s
+  lab:
+    image: drone-lab:lyrical
+    build: .
+    network_mode: service:sitl
+    depends_on: [sitl]
+    init: true
+    environment:
+      FASTDDS_BUILTIN_TRANSPORTS: UDPv4
+      ROS_DOMAIN_ID: "0"
+    command: ["ros2", "run", "drone_lab", "px4_telemetry"]
+networks:
+  simulation:
+    internal: true

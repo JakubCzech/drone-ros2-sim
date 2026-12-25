@@ -1,0 +1,26 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: px4_enu
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Ground
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: Frames
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: LiDAR
+      Topic: {Value: /lidar/points, Reliability Policy: Best Effort}
+      Size (m): 0.06
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: RGB
+      Topic: {Value: /camera/image_raw, Reliability Policy: Reliable}
+    - Class: rviz_default_plugins/Path
+      Enabled: true
+      Name: Path
+      Topic: {Value: /lab/path}
