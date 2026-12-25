@@ -6,14 +6,21 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.1.0
+## Wersja 1.2.0
 
-Nowy filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej granicy toru. W próbie 316 minimalny odstęp wzrósł z 2,775 m do 3,424 m. W 216 powtórzonych lotach i 81 dodatkowych próbach nie wystąpiło naruszenie badanych limitów. Błąd wysokości podczas zaniku GPS nadal wymaga analizy.
+Opcjonalny `ESTIMATOR=ekf_baro` łączy IMU i GPS z symulowanym barometrem. W 27 nowych próbach PID średni RMSE wysokości spadł z **9,41 do 6,68 cm**. Przy wymuszonym przesunięciu odczytu o 40 cm błąd wzrósł do 24,38 cm w osobnej serii. Ustawienia domyślne pozostały bez zmian.
+
+[Wyniki 147 lotów i dziennik badań](docs/v1.2/README.md) · [Próba 316 na wykresie](docs/v1.2/comparison.svg) · [Wyniki na nowych ziarnach](docs/v1.2/holdout.csv)
+
+### Wersja 1.1.0
+
+Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej granicy toru. W próbie 316 minimalny odstęp wzrósł z 2,775 m do 3,424 m. W 216 powtórzonych lotach i 81 dodatkowych próbach nie wystąpiło naruszenie badanych limitów.
 
 [Wyniki, źródła naukowe i ograniczenia](docs/v1.1/README.md) · [Porównanie regulatorów](docs/v1.1/replay/index.html) · [Test na nowych ziarnach](docs/v1.1/holdout/index.html)
 
 | Eksperyment | Polecenie |
 |---|---|
+| Porównanie estymatorów wysokości i próby z awarią czujnika | `make benchmark-altitude JOBS=4` |
 | Powtórzenie 216 przypadków z nastawami z 1.0.0 | `make benchmark-replay` |
 | 81 lotów z innymi ziarnami | `make benchmark-holdout` |
 | YOLOX, kompensacja obrotu kamery i adaptacyjne próbkowanie | `make benchmark-tracking` |
@@ -113,7 +120,7 @@ Aby zachować ustawienia, skopiuj `.env.example` do `.env` i zmień np. `FOLLOW_
 
 | Serwis | Zadanie | Główne wyjścia |
 |---|---|---|
-| simulator | Fizyka 6 DoF, CF2X, sensory, opcjonalny EKF | /clock, /drone/odom, /drone/imu, /drone/gps, /sim/truth |
+| simulator | Fizyka 6 DoF, CF2X, sensory, opcjonalny EKF | /clock, /drone/odom, /drone/imu, /drone/gps, /drone/baro (ekf_baro), /sim/truth |
 | flight | Regulator lotu, śledzenie XY i rozdział ciągu | /drone/motors, /flight/mode, /flight/estimate, /flight/distance |
 | camera | Renderowanie z pozycji drona, ruch postaci, parametry kamery | /camera/image_raw, /camera/camera_info |
 | tracker | Detekcja w RGB, błąd kątowy, obraz z ramką | /vision/target, /vision/overlay/compressed |

@@ -26,6 +26,12 @@ def init_worker():
     atexit.register(_camera.close)
 
 
+def worker_camera():
+    if _camera is None:
+        raise RuntimeError('The flight worker needs init_worker()')
+    return _camera
+
+
 def conditions(seed):
     return dict(seed=seed, scenario='combined' if seed % 2 == 0 else 'wind',
                 light=(.72, .9, 1., 1.15)[seed % 4],
@@ -37,7 +43,7 @@ def conditions(seed):
 def flight(job):
     controller, gains, seed = job
     case = conditions(seed)
-    trace = simulate(_camera, controller, duration=12., estimator='ekf',
+    trace = simulate(worker_camera(), controller, duration=12., estimator='ekf',
                      gains=gains, period=25, **case)
     m = metrics(trace)
     closest = min(r['distance_error_m']+4 for r in trace)

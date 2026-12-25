@@ -40,6 +40,8 @@ Jeden lot trwa domyślnie 16 s. Od 5. sekundy do końca liczymy pierwiastek śre
 | sensors | Potrójny szum od 5 do 11 s i brak GPS od 6 do 7,5 s w cyklu 18 s |
 | blackout | Przerwa w publikacji obrazu od 8 do 10 s w cyklu 18 s |
 | combined | Łączy wind, sensors i blackout |
+| wind_gps, wind_noise, wind_blackout, wind_sensors | Wiatr oraz kolejno przerwa GPS, potrójny szum, przerwa obrazu lub oba zakłócenia czujników |
+| baro_loss, baro_step | Warianty combined dla `ekf_baro`. Pierwszy wyłącza barometr równocześnie z GPS, drugi dodaje 0,40 m do wskazania od 6 do 11 s |
 
 W raporcie `all` obejmuje pięć scenariuszy od nominal do combined. Przebiegi używają tego samego ziarna oraz harmonogramu zakłóceń. Klatki różnią się, bo obraz zależy od położenia drona. Siłę przykładamy do środka bryły, bez modelu turbulencji śmigieł. Przy `ESTIMATOR=truth` szum i zanik GPS widać w tematach sensorów, ale sterownik nadal używa idealnej pozy.
 
@@ -63,6 +65,12 @@ Parametry startowe można też ustawić w `.env`. Po zmianie scenariusza uruchom
 W wariancie `ekf` symulator wewnętrznie przetwarza dokładnie te próbki, które publikuje. Nie subskrybuje zewnętrznych sensorów. Model propaguje pozycję, prędkość, kwaternion i bias akcelerometru. Filtr operuje na 12-wymiarowym błędzie z prawostronną perturbacją orientacji. Używa jakobianu obrotu przyspieszenia, korekcji orientacji i GPS, bramki innowacji 25 oraz aktualizacji kowariancji Josepha. Orientacja jest osobnym zaszumionym pomiarem. Sam akcelerometr i żyroskop bez odniesienia do kursu nie wystarczą do odtworzenia tego eksperymentu.
 
 Bazowe odchylenia standardowe wynoszą 0,12 m/s², 0,005 rad/s, 0,006 rad i 5,5/5,5/9 cm dla GPS. To model precyzyjnego pozycjonowania według założeń eksperymentu. Nie odwzorowuje typowego konsumenckiego GPS. Zakładamy znaną pozę początkową. Odtworzenie tej samej komendy w trybie lockstep nie generuje drugiego pomiaru ani drugiej korekcji.
+
+### Opcjonalne warianty EKF
+
+`ESTIMATOR=ekf_imu` wyznacza szum procesu ze znanych odchyleń próbek IMU. `ESTIMATOR=ekf_baro` zachowuje bazowy szum procesu i rozszerza filtr o dryf nowego czujnika. Publikuje `sensor_msgs/msg/FluidPressure` na `/drone/baro` przy 20 Hz. Lokalny model liniowy ma ciśnienie 101325 Pa na poziomie podłoża. Żeby uzyskać odczyt wysokości w metrach, użyj `(101325 - fluid_pressure) / (1.225 * 9.81)`. Pole `variance` opisuje biały szum w Pa². Dryf jest osobnym stanem. Pomiar jest syntetyczny, a PX4 SITL pozostaje osobnym profilem.
+
+Raport CSV dla wariantów EKF zawiera błąd estymaty Z, odchylenie standardowe, innowacje GPS i barometru oraz decyzje o przyjęciu pomiarów. [Porównanie i definicje miar](v1.2/README.md) obejmują dodatkowe próby z utratą pomiarów oraz skokiem odczytu.
 
 ### Regulatory translacji
 

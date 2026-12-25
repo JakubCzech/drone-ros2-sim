@@ -1,0 +1,126 @@
+{
+  "ekf": {
+    "flights": 27,
+    "violations": 0,
+    "min_distance": 3.296401736104519,
+    "rejected_total": 0,
+    "alt_rmse": 0.0940650678883596,
+    "range_rmse": 0.31516669301480066,
+    "follow_fraction": 0.7335978835978836,
+    "estimate_z_rmse": 0.0905483039547091,
+    "coverage_2sigma": 0.987989417989418,
+    "window_z_rmse": 0.09191210209307837,
+    "window_coverage": 1.0,
+    "window_sigma_z_m": 0.1615213297801278
+  },
+  "ekf_imu": {
+    "flights": 27,
+    "violations": 0,
+    "min_distance": 3.3012261010178143,
+    "rejected_total": 1,
+    "alt_rmse": 0.0951180388112556,
+    "alt_rmse_delta": 0.001052970922895998,
+    "alt_rmse_delta_ci95": [
+      -0.005851140395313885,
+      0.007962522890531261
+    ],
+    "lower_alt_rmse": 12,
+    "range_rmse": 0.29220041459204704,
+    "range_rmse_delta": -0.02296627842275365,
+    "range_rmse_delta_ci95": [
+      -0.04371271238461998,
+      -0.003451014969289441
+    ],
+    "follow_fraction": 0.7380952380952381,
+    "follow_fraction_delta": 0.004497354497354498,
+    "follow_fraction_delta_ci95": [
+      0.0,
+      0.013492063492063493
+    ],
+    "estimate_z_rmse": 0.08355679842429077,
+    "estimate_z_rmse_delta": -0.006991505530418315,
+    "estimate_z_rmse_delta_ci95": [
+      -0.011892349529395612,
+      -0.0022279254538987536
+    ],
+    "coverage_2sigma": 0.9696296296296296,
+    "coverage_2sigma_delta": -0.018359788359788368,
+    "coverage_2sigma_delta_ci95": [
+      -0.04010582010582012,
+      -0.0020105820105820143
+    ],
+    "window_z_rmse": 0.0876468030062796,
+    "window_z_rmse_delta": -0.00426529908679879,
+    "window_z_rmse_delta_ci95": [
+      -0.016730580763555002,
+      0.008824320090817529
+    ],
+    "window_coverage": 0.9508641975308642,
+    "window_coverage_delta": -0.0491358024691358,
+    "window_coverage_delta_ci95": [
+      -0.13530864197530865,
+      0.0
+    ],
+    "window_sigma_z_m": 0.10210580750858435,
+    "window_sigma_z_m_delta": -0.059415522271543446,
+    "window_sigma_z_m_delta_ci95": [
+      -0.0653294459438199,
+      -0.05392660578905567
+    ]
+  },
+  "ekf_baro": {
+    "flights": 27,
+    "violations": 0,
+    "min_distance": 3.5017351195818542,
+    "rejected_total": 0,
+    "alt_rmse": 0.06679113144245431,
+    "alt_rmse_delta": -0.027273936445905284,
+    "alt_rmse_delta_ci95": [
+      -0.043204632353712226,
+      -0.013394649858003349
+    ],
+    "lower_alt_rmse": 21,
+    "range_rmse": 0.3029001041418152,
+    "range_rmse_delta": -0.012266588872985458,
+    "range_rmse_delta_ci95": [
+      -0.06656805979260207,
+      0.04624475313701133
+    ],
+    "follow_fraction": 0.7380952380952381,
+    "follow_fraction_delta": 0.004497354497354498,
+    "follow_fraction_delta_ci95": [
+      0.0,
+      0.013492063492063493
+    ],
+    "estimate_z_rmse": 0.05770188923197289,
+    "estimate_z_rmse_delta": -0.0328464147227362,
+    "estimate_z_rmse_delta_ci95": [
+      -0.04405785907604866,
+      -0.02254176143360461
+    ],
+    "coverage_2sigma": 0.9769312169312171,
+    "coverage_2sigma_delta": -0.011058201058201055,
+    "coverage_2sigma_delta_ci95": [
+      -0.025079365079365073,
+      0.0010582010582010626
+    ],
+    "window_z_rmse": 0.05462934155809934,
+    "window_z_rmse_delta": -0.03728276053497903,
+    "window_z_rmse_delta_ci95": [
+      -0.06271904561552635,
+      -0.01423015042292467
+    ],
+    "window_coverage": 0.9935802469135803,
+    "window_coverage_delta": -0.0064197530864197536,
+    "window_coverage_delta_ci95": [
+      -0.01432098765432099,
+      0.0
+    ],
+    "window_sigma_z_m": 0.08358609502863762,
+    "window_sigma_z_m_delta": -0.07793523475149021,
+    "window_sigma_z_m_delta_ci95": [
+      -0.08573745885921905,
+      -0.07066584743400915
+    ]
+  }
+}

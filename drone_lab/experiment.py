@@ -8,8 +8,8 @@ import json
 import numpy as np
 
 from .control import DT, Pilot
-from .navigation import Navigation
-from .scenarios import NAMES, camera_off, wind
+from .navigation import ESTIMATORS, Navigation
+from .scenarios import EXPERIMENTS, NAMES, camera_off, wind
 from .scene import Simulation, Camera, W, H, FOCAL
 from .vision import vest, bearing, vertical_bearing
 
@@ -51,6 +51,16 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
                          lateral_error_m=lateral, position_error_m=np.linalg.norm(xyz-state[0]),
                          speed_m_s=np.linalg.norm(d.qvel[:2]), force_n=force, mode=pilot.mode,
                          gps_fix=int(nav.sample.gps is not None), camera_on=int(not camera_off(scenario, t))))
+        ekf = nav.filter
+        if ekf is not None:
+            rows[-1].update(estimate_error_z_m=state[0][2]-xyz[2],
+                            sigma_z_m=np.sqrt(ekf.P[2, 2]),
+                            gps_innovation_z_m=ekf.gps_innovation_z,
+                            gps_nis=ekf.gps_nis, gps_accepted=ekf.gps_accepted,
+                            baro_m=nav.sample.baro, baro_innovation_m=ekf.baro_innovation,
+                            baro_nis=ekf.baro_nis, baro_accepted=ekf.baro_accepted,
+                            baro_bias_m=ekf.baro_bias if estimator == 'ekf_baro' else None,
+                            rejected_total=ekf.rejected)
         s.advance(motors, force)
     return rows
 
@@ -67,7 +77,7 @@ def metrics(rows):
 
 def write_csv(path, rows):
     with path.open('w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -102,8 +112,8 @@ def main():
     parser.add_argument('--out', type=Path, default=Path('reports'))
     parser.add_argument('--duration', type=float, default=16.)
     parser.add_argument('--seed', type=int, default=42)
-    parser.add_argument('--scenario', choices=[*NAMES, 'all'], default='all')
-    parser.add_argument('--estimator', choices=['truth', 'ekf'], default='ekf')
+    parser.add_argument('--scenario', choices=[*EXPERIMENTS, 'all'], default='all')
+    parser.add_argument('--estimator', choices=ESTIMATORS, default='ekf')
     args = parser.parse_args()
     if not np.isfinite(args.duration) or args.duration < 12. or args.seed < 0:
         parser.error('Choose at least 12 seconds and a non-negative seed')

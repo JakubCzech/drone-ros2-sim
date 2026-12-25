@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .control import DT, G, rotation
-from .scenarios import gps_off, noisy
+from .scenarios import baro_reading, gps_off, noisy
 
 
 def skew(v):
@@ -32,38 +32,64 @@ class Sample:
     orientation: np.ndarray
     gps: np.ndarray | None
     scale: float
+    baro: float | None = None
 
 
 GPS_STD = np.array([.055, .055, .09])
 ACC_STD, GYRO_STD, ANGLE_STD = .12, .005, .006
+ESTIMATORS = ('truth', 'ekf', 'ekf_imu', 'ekf_baro')
+BARO_PERIOD = 5  # ticks
+BARO_STD, BIAS_STD, BIAS_TAU = .08, .10, 30.  # metres, metres, seconds
+BIAS_DECAY = np.exp(-DT/BIAS_TAU)
+BIAS_STEP = BIAS_STD*np.sqrt(1.-BIAS_DECAY**2)
 
 
 class Sensors:
-    def __init__(self, seed=42):
+    def __init__(self, seed=42, barometer=False):
         self.noise = 1.
         self.rng = np.random.default_rng(seed)
+        self.baro_rng = None
+        if barometer:
+            # A separate stream keeps IMU and GPS noise paired across estimators.
+            self.baro_rng = np.random.default_rng([seed, 1])
+            self.baro_bias = self.baro_rng.normal(0., BIAS_STD)
 
     def read(self, sim, scenario):
         d, now = sim.data, sim.time
         scale = self.noise*(3. if noisy(scenario, now) else 1.)
         # Always draw the same samples, including during GPS outages.
         g, a, angle, gps = self.rng.standard_normal((4, 3))*scale
+        baro = None
+        if self.baro_rng is not None:
+            if sim.tick:
+                self.baro_bias = BIAS_DECAY*self.baro_bias + self.baro_rng.normal(0., BIAS_STEP)
+            if sim.tick % BARO_PERIOD == 0:
+                baro = d.qpos[2] + self.baro_bias + self.baro_rng.normal(0., BARO_STD*scale)
+                baro = baro_reading(scenario, now, baro)
         return Sample(
             d.sensor('gyro').data + GYRO_STD*g,
             d.sensor('accel').data + ACC_STD*a + np.array([.012, -.018, .025]),
             increment(d.qpos[3:], ANGLE_STD*angle),
             d.qpos[:3] + GPS_STD*gps if sim.tick % 10 == 0 and not gps_off(scenario, now) else None,
-            scale)
+            scale, baro)
 
 
 class ErrorStateEKF:
-    """Nominal position, velocity, quaternion, accelerometer bias. 12-D error."""
-    def __init__(self):
+    """12-D error with an optional 13th state for barometric height bias."""
+    def __init__(self, mode='ekf'):
+        if mode not in ESTIMATORS[1:]:
+            raise ValueError(f'Unknown filter {mode}')
+        self.mode = mode
         self.p = np.array([0., 0., .026])
         self.v = np.zeros(3)
         self.q = np.array([1., 0., 0., 0.])
         self.bias = np.zeros(3)
-        self.P = np.diag(np.repeat([.02, .03, .01, .04], 3)**2)
+        std = np.repeat([.02, .03, .01, .04], 3)
+        self.baro_bias = 0.
+        if mode == 'ekf_baro':
+            std = np.append(std, BIAS_STD)
+        self.P = np.diag(std**2)
+        self.identity = np.eye(len(std))
         self.rejected = 0
 
     def predict(self, sample):
@@ -74,59 +100,87 @@ class ErrorStateEKF:
         self.v += DT*acc
         self.q = increment(self.q, sample.gyro*DT)
         # Discrete Jacobian of the nonlinear body-to-world prediction.
-        f = np.eye(12)
+        f = self.identity.copy()
         f[:3, 3:6] = DT*np.eye(3)
         f[3:6, 6:9] = -DT*r@skew(body)
-        f[3:6, 9:] = -DT*r
+        f[3:6, 9:12] = -DT*r
         f[:3, 6:] = .5*DT*f[3:6, 6:]
         f[6:9, 6:9] -= DT*skew(sample.gyro)
-        sigma = np.repeat([1e-5, .003*sample.scale, .00025*sample.scale, .00008], 3)
-        self.P = f @ self.P @ f.T + np.diag(sigma**2)
+        if self.mode == 'ekf_imu':
+            # Sensor STDs are per sample. A single acceleration draw drives both p and v.
+            dv = DT*ACC_STD*sample.scale
+            sigma = np.repeat([.5*DT*dv, dv, DT*GYRO_STD*sample.scale, .00008], 3)
+            process = np.diag(sigma**2)
+            process[:3, 3:6] = process[3:6, :3] = .5*DT*dv**2*np.eye(3)
+        else:
+            sigma = np.repeat([1e-5, .003*sample.scale, .00025*sample.scale, .00008], 3)
+            if self.mode == 'ekf_baro':
+                self.baro_bias *= BIAS_DECAY
+                f[12, 12] = BIAS_DECAY
+                sigma = np.append(sigma, BIAS_STEP)
+            process = np.diag(sigma**2)
+        self.P = f @ self.P @ f.T + process
 
     def correct(self, residual, start, variance):
-        h = np.eye(12)[start:start+3]
-        noise = np.diag(np.broadcast_to(variance, 3))
+        return self._update(residual, self.identity[start:start+3], variance)
+
+    def _update(self, residual, h, variance):
+        noise = np.diag(np.broadcast_to(variance, len(residual)))
         s = h @ self.P @ h.T + noise
-        if not np.isfinite(residual).all() or residual @ np.linalg.solve(s, residual) > 25.:
+        nis = float(residual @ np.linalg.solve(s, residual)) if np.isfinite(residual).all() else np.inf
+        if not np.isfinite(nis) or nis > 25.:
             self.rejected += 1
-            return
+            return nis, False
         k = np.linalg.solve(s, h @ self.P).T
         delta = k @ residual
         self.p += delta[:3]
         self.v += delta[3:6]
         self.q = increment(self.q, delta[6:9])
-        self.bias += delta[9:]
-        j = np.eye(12) - k @ h
+        self.bias += delta[9:12]
+        if self.mode == 'ekf_baro':
+            self.baro_bias += delta[12]
+        j = self.identity - k @ h
         posterior = j @ self.P @ j.T + k @ noise @ k.T
-        reset = np.eye(12)
+        reset = self.identity.copy()
         reset[6:9, 6:9] -= .5*skew(delta[6:9])
         self.P = reset @ posterior @ reset.T
         self.P = .5*(self.P + self.P.T)
+        return nis, True
 
     def step(self, sample, tick):
         if tick:
             self.predict(sample)
         dq = product(self.q * [1, -1, -1, -1], sample.orientation)
         self.correct((2. if dq[0] >= 0 else -2.) * dq[1:], 6, (ANGLE_STD*sample.scale)**2)
+        self.gps_innovation_z = self.gps_nis = self.gps_accepted = None
+        self.baro_innovation = self.baro_nis = self.baro_accepted = None
         if sample.gps is not None:
-            self.correct(sample.gps-self.p, 0, (GPS_STD*sample.scale)**2)
+            residual = sample.gps-self.p
+            self.gps_innovation_z = residual[2]
+            self.gps_nis, self.gps_accepted = self.correct(residual, 0, (GPS_STD*sample.scale)**2)
+        if self.mode == 'ekf_baro' and sample.baro is not None:
+            self.baro_innovation = sample.baro - (self.p[2] + self.baro_bias)
+            h = self.identity[[2]] + self.identity[[12]]
+            self.baro_nis, self.baro_accepted = self._update(
+                np.array([self.baro_innovation]), h, (BARO_STD*sample.scale)**2)
         return self.p.copy(), self.q.copy(), self.v.copy(), sample.gyro.copy()
 
 
 class Navigation:
     """One deterministic measurement and one filter step per simulation tick."""
     def __init__(self, estimator, seed):
-        if estimator not in ('truth', 'ekf'):
-            raise ValueError('estimator must be truth or ekf')
+        if estimator not in ESTIMATORS:
+            raise ValueError(f'Choose an estimator from {ESTIMATORS}')
         self.estimator = estimator
-        self.sensors, self.filter = Sensors(seed), ErrorStateEKF()
+        self.sensors = Sensors(seed, barometer=estimator == 'ekf_baro')
+        self.filter = ErrorStateEKF(estimator) if estimator != 'truth' else None
         self.tick = -1
 
     def read(self, sim, scenario):
         if self.tick != sim.tick:
             self.tick = sim.tick
             self.sample = self.sensors.read(sim, scenario)
-            if self.estimator == 'ekf':
+            if self.filter is not None:
                 self.state = self.filter.step(self.sample, self.tick)
             else:
                 d = sim.data

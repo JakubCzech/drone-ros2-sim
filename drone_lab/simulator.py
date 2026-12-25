@@ -7,11 +7,11 @@ from builtin_interfaces.msg import Time
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rosgraph_msgs.msg import Clock
-from sensor_msgs.msg import Imu, JointState, NavSatFix, NavSatStatus
+from sensor_msgs.msg import FluidPressure, Imu, JointState, NavSatFix, NavSatStatus
 from std_msgs.msg import Header
 
-from .control import ROTORS, DT, rotation
-from .navigation import Navigation, GPS_STD, ANGLE_STD, ACC_STD, GYRO_STD
+from .control import ROTORS, DT, G, rotation
+from .navigation import Navigation, GPS_STD, ANGLE_STD, ACC_STD, GYRO_STD, BARO_STD
 from .ros import run, set_pose, vector
 from .scenarios import check, wind
 from .scene import Simulation
@@ -42,6 +42,8 @@ class Simulator(Node):
         self.truth = self.create_publisher(Odometry, '/sim/truth', 1)
         self.imu = self.create_publisher(Imu, '/drone/imu', 1)
         self.gps = self.create_publisher(NavSatFix, '/drone/gps', 1)
+        if self.nav.estimator == 'ekf_baro':
+            self.baro = self.create_publisher(FluidPressure, '/drone/baro', 1)
         self.create_subscription(JointState, '/drone/motors', self.motors, 1)
         self.pending = None
         self.last_sent = -1.
@@ -69,7 +71,7 @@ class Simulator(Node):
         self.clock_pub.publish(Clock(clock=self.stamp))
         self.truth.publish(odometry(self.stamp, d.qpos[:3], d.qpos[3:], d.qvel[:3], d.qvel[3:]))
         state = odometry(self.stamp, *self.nav.read(s, self.scenario))
-        if self.nav.estimator == 'ekf':
+        if self.nav.filter is not None:
             p = self.nav.filter.P
             axes = [0, 1, 2, 6, 7, 8]
             state.pose.covariance = p[np.ix_(axes, axes)].flatten().tolist()
@@ -83,6 +85,12 @@ class Simulator(Node):
                   orientation_covariance=covariance(ANGLE_STD*sample.scale))
         imu.orientation.w, imu.orientation.x, imu.orientation.y, imu.orientation.z = map(float, sample.orientation)
         self.imu.publish(imu)
+        if sample.baro is not None:
+            # Local linear pressure model near the simulated floor, in Pa.
+            pa_per_m = 1.225 * G
+            self.baro.publish(FluidPressure(
+                header=hdr, fluid_pressure=float(101325. - pa_per_m*sample.baro),
+                variance=(pa_per_m*BARO_STD*sample.scale)**2))
         if sample.gps is not None:
             east, north, up = sample.gps
             self.gps.publish(NavSatFix(

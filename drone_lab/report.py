@@ -4,6 +4,9 @@ from html import escape
 from .scenarios import NAMES
 
 NAMES_PL = dict(zip(NAMES, ('Bazowy', 'Zmienny wiatr', 'Szum i przerwa GPS', 'Utrata obrazu', 'Łączony')))
+NAMES_PL.update(wind_gps='Wiatr i przerwa GPS', wind_noise='Wiatr i szum',
+                baro_loss='Łączony bez barometru podczas zaniku GPS', baro_step='Łączony ze skokiem barometru',
+                wind_blackout='Wiatr i utrata obrazu', wind_sensors='Wiatr, szum i przerwa GPS')
 COLORS = {'pid': '#b15316', 'lqr': '#097765', 'mpc': '#495aca'}
 FIELDS = [('distance_error_m', 'Błąd odległości XY'), ('altitude_error_m', 'Błąd wysokości'),
           ('position_error_m', 'Błąd pozycji z nawigacji'), ('lateral_error_m', 'Błąd poprzeczny Y')]
