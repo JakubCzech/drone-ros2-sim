@@ -11,6 +11,8 @@ def generate_launch_description():
     options = {
         'simulator': {'gust_newtons': float(env.get('GUST_N', '.032'))},
         'flight': {'height': float(env.get('HEIGHT_M', '2.6')),
+                   'follow_xy': env.get('FOLLOW_XY', 'false').lower() == 'true',
+                   'distance': float(env.get('DISTANCE_M', '4.0')),
                    'tracking': env.get('TRACKING', 'true').lower() == 'true'},
         'camera': {},
         'tracker': {'detector': env.get('DETECTOR', 'vest')},

@@ -1,5 +1,4 @@
 from io import BytesIO
-from math import atan2
 
 from geometry_msgs.msg import Vector3, Vector3Stamped
 from PIL import Image as PILImage, ImageDraw
@@ -9,7 +8,7 @@ from sensor_msgs.msg import Image, CompressedImage
 
 from .ros import pixels, run
 from .scene import FOCAL
-from .vision import YoloX, bearing, vest
+from .vision import YoloX, bearing, vest, vertical_bearing
 
 
 class Tracker(Node):
@@ -18,6 +17,7 @@ class Tracker(Node):
         method = self.declare_parameter('detector', 'vest').value
         if method not in ('vest', 'yolox'):
             raise ValueError('detector must be vest or yolox')
+        self.method = method
         self.detect = vest if method == 'vest' else YoloX()
         self.target = self.create_publisher(Vector3Stamped, '/vision/target', 1)
         qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
@@ -31,7 +31,7 @@ class Tracker(Node):
         error = Vector3()
         if box:
             error.x = bearing(box, msg.width, FOCAL)
-            error.y = atan2((box[1]+box[3]+1-msg.height)/2, FOCAL)
+            error.y = vertical_bearing(box, msg.height, FOCAL, self.method)
             error.z = 1.
         self.target.publish(Vector3Stamped(header=msg.header, vector=error))
         frame = PILImage.fromarray(rgb)

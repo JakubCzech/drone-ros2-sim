@@ -22,8 +22,15 @@ strong{font-size:36px;font-weight:500;display:block;margin:10px 0}
 hr{border:0;border-top:1px solid #30404c;margin:20px 0}
 meter{width:52%;height:16px;accent-color:#69ecc7}
 .motor{margin-top:12px}
-svg{display:block;width:100%;height:116px;margin:14px 0 0;background:repeating-linear-gradient(to top,#2b3945 0 1px,transparent 1px 25%)}
+#graph{display:block;width:100%;height:116px;margin:14px 0 0;background:repeating-linear-gradient(to top,#2b3945 0 1px,transparent 1px 25%)}
 footer{padding:18px 2px;color:#91acb9;font-size:13px}
+#map{display:block;width:100%;margin:12px auto;background:#0d1821;border-radius:8px}
+#mode{color:#69ecc7}
+#range,#speed{font-size:15px}
+#values{grid-template-columns:repeat(3,1fr);margin:14px 0}
+#values b{font-size:16px}
+#values small,.motor small{font-size:11px}
+.row + .row{margin-top:8px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:16px}main{margin:20px auto}}
 </style>
 <main>
@@ -35,16 +42,34 @@ footer{padding:18px 2px;color:#91acb9;font-size:13px}
 <figure><img id="rgb" alt="Oczekiwanie na obraz z kamery"></figure>
 <div class="row"><small>Błąd poziomy</small><output id="error">—</output></div>
 <hr>
-<div class="row"><small>Odchylenie od punktu startu · XY</small><b id="offset">—</b></div>
-<svg viewBox="0 0 600 116" preserveAspectRatio="none" aria-label="Odległość od punktu startu do 25 centymetrów">
-<polyline id="trace" fill="none" stroke="#69ecc7" stroke-width="2.5"/></svg>
-<div class="row"><small>Ostatnie 20 s</small><small>0–25 cm</small></div>
+<div class="row"><small id="metric">Odchylenie od punktu startu · XY</small><b id="offset">—</b></div>
+<svg id="graph" viewBox="0 0 600 116" preserveAspectRatio="none" aria-label="Przebieg w czasie">
+<path id="trace" fill="none" stroke="#69ecc7" stroke-width="2.5"/></svg>
+<div class="row"><small>Ostatnie 20 s</small><small id="scale">0–25 cm</small></div>
 </section>
 <section>
 <div class="row"><small>Wysokość</small><output id="time">—</output></div>
 <strong id="alt">—</strong>
 <hr>
 <div id="values"></div>
+<hr>
+<div class="row"><small>Widok z góry</small><span class="tag" id="mode">—</span></div>
+<svg id="map" viewBox="0 0 360 245" role="img" aria-label="Pozycja drona i estymowana pozycja postaci">
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" x="0" y="2"><path d="M30 0H0V30" stroke="#243849" stroke-width="1" fill="none"/></pattern></defs>
+<rect width="360" height="245" fill="url(#grid)"/>
+<g fill="#92adbb" font-size="11" font-family="monospace">
+<text x="12" y="19">+Y ↑</text><text x="313" y="232">+X →</text>
+<text x="12" y="232">1 m</text></g>
+<path d="M8 215H38" stroke="#92adbb" stroke-width="2"/>
+<path d="M84 122H96 M90 116V128" stroke="#92adbb"/>
+<polyline id="path" stroke="#48a9a0" stroke-width="2" fill="none"/>
+<g id="estimate" visibility="hidden">
+<path id="ray" stroke="#a2c6c2" stroke-dasharray="4 4"/>
+<circle id="actor" r="6" fill="#ff985f" stroke="#ffe0bd" stroke-width="1.5"/></g>
+<path id="craft" fill="#69ecc7" d="M11 0L-8-7L-5 0L-8 7Z"/>
+</svg>
+<div class="row"><small>Dystans XY · szac. / zad.</small><b id="range">—</b></div>
+<div class="row"><small>Prędkość XY</small><b id="speed">—</b></div>
 <hr>
 <div class="row"><small>Wirniki</small><small>obr./min</small></div>
 <div id="motors"></div>
@@ -54,7 +79,42 @@ footer{padding:18px 2px;color:#91acb9;font-size:13px}
 </main>
 <script>
 const el = id => document.getElementById(id);
-let samples=[], loading=false;
+let samples=[], loading=false, following=false;
+const modes={HOLD:'Zawis',FOLLOW:'Podążanie',ACQUIRE:'Potwierdzanie',YAW:'Obrót'};
+function plot(d){
+  const px=x=>90+x*30, py=y=>122-y*30;
+  const tracked=d.running && d.mode==='FOLLOW' && Math.abs(d.t-d.estimated_at)<.35;
+  const range=tracked?Math.hypot(d.tx-d.x,d.ty-d.y):null;
+  el('mode').textContent=d.running?(modes[d.mode]||'—'):'Pauza';
+  el('speed').textContent=d.speed.toFixed(2)+' m/s';
+  el('range').textContent=(tracked?range.toFixed(2):'—')+' / '+(d.distance?.toFixed(1)||'—')+' m';
+  el('estimate').setAttribute('visibility',tracked?'visible':'hidden');
+  el('craft').setAttribute('transform','translate('+px(d.x)+' '+py(d.y)+') rotate('+(-d.yaw)+')');
+  if(tracked){
+    el('actor').setAttribute('cx',px(d.tx));el('actor').setAttribute('cy',py(d.ty));
+    el('ray').setAttribute('d','M'+px(d.x)+' '+py(d.y)+' L'+px(d.tx)+' '+py(d.ty));
+  }
+  if(d.t<samples.at(-1)?.t){samples=[];following=false}
+  if(tracked)following=true;
+  if(d.mode==='YAW')following=false;
+  const offset=Math.hypot(d.x,d.y)*100;
+  const error=tracked?Math.abs(range-d.distance)*100:null;
+  if(d.t!==samples.at(-1)?.t)samples.push({t:d.t,x:px(d.x),y:py(d.y),offset,error});
+  samples=samples.filter(p=>d.t-p.t<=20);
+  el('path').setAttribute('points',samples.map(p=>[p.x,p.y].join(',')).join(' '));
+  const measure=p=>following?p.error:p.offset;
+  const ceiling=Math.max(25,25*Math.ceil(Math.max(...samples.map(measure))/25));
+  el('metric').textContent=following?'Błąd dystansu · szacunek':'Odchylenie od punktu startu · XY';
+  el('offset').textContent=measure({error,offset})==null?'—':measure({error,offset}).toFixed(1)+' cm';
+  el('scale').textContent='0–'+ceiling+' cm';
+  let move=true;
+  el('trace').setAttribute('d',samples.map(p=>{
+    const v=measure(p);
+    if(v==null){move=true;return ''}
+    const command=move?'M':'L';move=false;
+    return command+(600-(d.t-p.t)*30)+' '+(114-v*112/ceiling);
+  }).join(' '));
+}
 async function refresh(){
  try {
   const d=await (await fetch('/state',{signal:AbortSignal.timeout(1800)})).json();
@@ -72,14 +132,9 @@ async function refresh(){
   el('time').textContent=d.t.toFixed(1)+' s';
   el('error').textContent=ok?d.error.toFixed(1)+'°':'—';
   el('alt').textContent=d.z.toFixed(3)+' m';
-  const offset=Math.hypot(d.x,d.y)*100;
-  el('offset').textContent=offset.toFixed(1)+' cm';
-  if(d.t<samples.at(-1)?.[0]) samples=[];
-  if(d.t!==samples.at(-1)?.[0]) samples.push([d.t,offset]);
-  samples=samples.filter(([t])=>d.t-t<=20);
-  el('trace').setAttribute('points',samples.map(([t,v])=>[600-(d.t-t)*30,114-Math.min(25,v)*4.5].join(',')).join(' '));
-  el('values').innerHTML=[['Przechył',d.roll],['Pochylenie',d.pitch],['Kurs',d.yaw],['Oś X',d.x*100],['Oś Y',d.y*100]].map(([k,v],i)=>
-     '<div><small>'+k+'</small><b>'+v.toFixed(1)+(i<3?'°':' cm')+'</b></div>').join('');
+  plot(d);
+  el('values').innerHTML=[['Przechył',d.roll],['Pochylenie',d.pitch],['Kurs',d.yaw],['Oś X',d.x],['Oś Y',d.y],['Oś Z',d.z]].map(([k,v],i)=>
+     '<div><small>'+k+'</small><b>'+v.toFixed(i<3?1:2)+(i<3?'°':' m')+'</b></div>').join('');
   el('motors').innerHTML=(d.rpm||[]).map((rpm,i)=>'<div class="row motor"><small>'+['FL','RL','RR','FR'][i]+'</small><meter max="22000" value="'+rpm+'"></meter><b>'+rpm+'</b></div>').join('');
  }catch(e){el('status').textContent='Brak połączenia';el('rgb').style.opacity=.18}
  finally{setTimeout(refresh,100)}

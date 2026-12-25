@@ -4,6 +4,8 @@ from math import atan2, cos, sin, sqrt
 
 import numpy as np
 
+from .follow import Follower, TIMEOUT, locate
+
 MASS = 0.027
 G = 9.81
 INERTIA = np.array([1.4e-5, 1.4e-5, 2.17e-5])
@@ -39,7 +41,7 @@ def euler(r):
 
 
 class Pilot:
-    def __init__(self, height=2.6, tracking=True):
+    def __init__(self, height=2.6, tracking=True, follow_xy=False, distance=4.):
         self.height = height
         self.tracking = tracking
         self.observed_at = None
@@ -48,11 +50,17 @@ class Pilot:
         self.following = False
         self.previous = None
         self.command = None
-        self.headings = deque(maxlen=100)
+        self.poses = deque(maxlen=100)
+        self.follower = Follower(distance)
+        self.follow_xy = follow_xy
+        self.vertical = None
+        self.processed_at = None
+        self.mode = 'HOLD'
 
-    def observe(self, t, bearing, visible):
+    def observe(self, t, bearing, visible, vertical=None):
         if self.observed_at is None or t >= self.observed_at:
             self.observed_at = t
+            self.vertical = vertical
             self.bearing = float(bearing) if visible and np.isfinite(bearing) else None
 
     def step(self, t, position, quat, velocity, rates):
@@ -60,27 +68,44 @@ class Pilot:
         if self.previous == t:
             return self.command
         if self.previous is not None and t < self.previous:
-            self.__init__(self.height, self.tracking)
+            self.__init__(self.height, self.tracking, self.follow_xy, self.follower.distance)
         self.previous = t
         r = rotation(quat)
         roll, pitch, yaw = euler(r)
-        self.headings.append((t, yaw))
+        self.poses.append((t, yaw, position.copy(), r))
         visible = (self.tracking and self.observed_at is not None and
-                   0 <= t - self.observed_at < 0.8 and self.bearing is not None
+                   0 <= t - self.observed_at < TIMEOUT and self.bearing is not None
                    and position[2] > self.height * .85)
         if visible:
             # Positive image x is right. Positive ROS yaw is left.
             # Compensate for inference delay using yaw at exposure, not at delivery.
-            _, then = min(self.headings, key=lambda pair: abs(pair[0]-self.observed_at))
+            captured, then, pos, attitude = min(
+                self.poses, key=lambda pose: abs(pose[0]-self.observed_at))
             delta = then - self.bearing - yaw
             self.yaw_ref = yaw + np.clip(atan2(sin(delta), cos(delta)), -.10, .10)
         elif self.following:
             self.yaw_ref = yaw
         self.following = visible
 
-        target = np.array([0., 0., min(self.height, .026 + .85 * t)])
-        accel = [3., 3., 9.] * (target - position) - [2.8, 2.8, 5.] * velocity
-        ax, ay, az = accel
+        altitude = min(self.height, .026 + .85 * t)
+        az = 9.*(altitude - position[2]) - 5.*velocity[2]
+        xy, speed = position[:2], velocity[:2]
+        follow = self.follower
+        if self.follow_xy and visible and self.vertical is not None:
+            if self.processed_at != self.observed_at:
+                point = (locate(pos, attitude, self.bearing, self.vertical)
+                         if abs(captured - self.observed_at) < .015 else None)
+                follow.update(t, self.observed_at, point, xy, speed)
+                self.processed_at = self.observed_at
+        else:
+            follow.stop(xy, speed)
+        ax, ay = follow.acceleration(t, xy, speed)
+        if follow.locked:
+            dx, dy = follow.goal - xy
+            delta = atan2(dy, dx) - yaw
+            self.yaw_ref = yaw + np.clip(atan2(sin(delta), cos(delta)), -.10, .10)
+        self.mode = ('FOLLOW' if follow.locked else 'ACQUIRE' if follow.last is not None
+                     else 'YAW' if visible and not self.follow_xy else 'HOLD')
         desired = np.array([(sin(yaw)*ax - cos(yaw)*ay) / G,
                             (cos(yaw)*ax + sin(yaw)*ay) / G])
         tilt_error = np.clip(desired, -.24, .24) - [roll, pitch]

@@ -11,6 +11,8 @@ services:
       RMW_IMPLEMENTATION: rmw_fastrtps_cpp
       DETECTOR: "${DETECTOR:-vest}"
       TRACKING: "${TRACKING:-true}"
+      FOLLOW_XY: "${FOLLOW_XY:-false}"
+      DISTANCE_M: "${DISTANCE_M:-4.0}"
       HEIGHT_M: "${HEIGHT_M:-2.6}"
       GUST_N: "${GUST_N:-0.032}"
     command: ["ros2", "launch", "drone_lab", "lab.launch.py"]

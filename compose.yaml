@@ -17,7 +17,7 @@ services:
     command: ["ros2", "run", "drone_lab", "simulator", "--ros-args", "-p", "gust_newtons:=${GUST_N:-0.032}"]
   flight:
     <<: *node
-    command: ["ros2", "run", "drone_lab", "flight", "--ros-args", "-p", "tracking:=${TRACKING:-true}", "-p", "height:=${HEIGHT_M:-2.6}"]
+    command: ["ros2", "run", "drone_lab", "flight", "--ros-args", "-p", "tracking:=${TRACKING:-true}", "-p", "height:=${HEIGHT_M:-2.6}", "-p", "follow_xy:=${FOLLOW_XY:-false}", "-p", "distance:=${DISTANCE_M:-4.0}"]
   camera:
     <<: *node
     command: ["ros2", "run", "drone_lab", "camera"]
@@ -33,4 +33,4 @@ services:
     profiles: [record]
     volumes: ["./bags:/bags"]
     working_dir: /bags
-    command: ["ros2", "bag", "record", "--topics", "/clock", "/drone/odom", "/drone/imu", "/drone/motors", "/camera/image_raw", "/camera/camera_info", "/vision/target", "/vision/overlay/compressed"]
+    command: ["ros2", "bag", "record", "--topics", "/clock", "/drone/odom", "/drone/imu", "/drone/motors", "/camera/image_raw", "/camera/camera_info", "/vision/target", "/flight/mode", "/flight/distance", "/flight/estimate", "/vision/overlay/compressed"]

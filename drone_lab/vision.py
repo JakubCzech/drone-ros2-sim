@@ -53,3 +53,10 @@ class YoloX:
 
 def bearing(box, width, focal):
     return atan2((box[0] + box[2] + 1 - width) / 2, focal)
+
+
+def vertical_bearing(box, height, focal, detector):
+    """Aim at the torso for a full-body detection, or at the vest center."""
+    fraction = .35 if detector == 'yolox' else .5
+    y = box[1] + fraction * (box[3]-box[1])
+    return atan2(y - (height-1)/2, focal)

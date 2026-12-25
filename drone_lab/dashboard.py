@@ -6,7 +6,8 @@ from threading import Thread
 from time import monotonic
 
 import numpy as np
-from geometry_msgs.msg import Vector3Stamped
+from geometry_msgs.msg import PointStamped, Vector3Stamped
+from std_msgs.msg import Float64, String
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
@@ -27,6 +28,9 @@ class Dashboard(Node):
         self.create_subscription(Vector3Stamped, '/vision/target', self.target, qos_profile_sensor_data)
         self.create_subscription(CompressedImage, '/vision/overlay/compressed', self.frame,
                                  qos_profile_sensor_data)
+        self.create_subscription(String, '/flight/mode', self.mode, 1)
+        self.create_subscription(PointStamped, '/flight/estimate', self.estimate, 1)
+        self.create_subscription(Float64, '/flight/distance', self.distance, 1)
         page = Path(__file__).with_name('index.html').read_bytes()
         node = self
 
@@ -57,13 +61,22 @@ class Dashboard(Node):
         self.server = ThreadingHTTPServer(('0.0.0.0', 8080), Handler)
         Thread(target=self.server.serve_forever, daemon=True).start()
 
+    def mode(self, msg):
+        self.state['mode'] = msg.data
+
+    def distance(self, msg):
+        self.state['distance'] = msg.data
+
+    def estimate(self, msg):
+        self.state.update(tx=msg.point.x, ty=msg.point.y, estimated_at=seconds(msg))
+
     def pose(self, msg):
-        xyz, q, _, _ = unpack(msg)
+        xyz, q, v, _ = unpack(msg)
         roll, pitch, yaw = np.degrees(euler(rotation(q)))
         if self.state.get('t') != seconds(msg):
             self.last = monotonic()
         self.state.update(t=seconds(msg), x=xyz[0], y=xyz[1], z=xyz[2],
-                          roll=roll, pitch=pitch, yaw=yaw)
+                          roll=roll, pitch=pitch, yaw=yaw, speed=np.linalg.norm((rotation(q) @ v)[:2]))
 
     def motors(self, msg):
         self.state['rpm'] = (np.array(msg.velocity) * 30/np.pi).round().tolist()

@@ -22,11 +22,23 @@ Układ świata ma oś Z w górę. Dron startuje wzdłuż +X. Układ bryły ma os
 | /drone/motors | sensor_msgs/JointState | Pole velocity w rad/s, kolejność fl, rl, rr, fr. Dodatnie wartości oznaczają moduły prędkości |
 | /camera/image_raw | sensor_msgs/Image | rgb8, reliable, kolejka 2 |
 | /camera/camera_info | sensor_msgs/CameraInfo | Parametry wewnętrzne, bez dystorsji, best effort |
-| /vision/target | geometry_msgs/Vector3Stamped | x i y to kąty od środka kadru w radianach. z = 1 dla detekcji lub 0 przy braku celu |
+| /vision/target | geometry_msgs/Vector3Stamped | x i y to kąty w radianach do punktu na tułowiu względem środka kadru. z = 1 dla detekcji lub 0 przy braku celu |
+| /flight/mode | std_msgs/String | HOLD, YAW, ACQUIRE lub FOLLOW |
+| /flight/estimate | geometry_msgs/PointStamped | Szacowane położenie w world, tylko w FOLLOW |
+| /flight/distance | std_msgs/Float64 | Zadany odstęp w metrach |
 | /vision/overlay/compressed | sensor_msgs/CompressedImage | JPEG z ramką detekcji, best effort |
 
 ## Własny tracker
 
-Zatrzymaj poprzedni serwis `docker compose stop tracker`. Dodaj swój węzeł do tej samej sieci Compose i domeny DDS. Dla każdej klatki opublikuj `/vision/target` z oryginalnym nagłówkiem obrazu. Oblicz kąty jako `atan2(u-cx, fx)` i `atan2(v-cy, fy)` dla środka ramki (u, v). W razie braku detekcji wyślij wektor zerowy. Do prezentacji w panelu publikuj również JPEG na `/vision/overlay/compressed`.
+Zatrzymaj poprzedni serwis `docker compose stop tracker`. Dodaj swój węzeł do tej samej sieci Compose i domeny DDS. Dla każdej klatki opublikuj `/vision/target` z oryginalnym nagłówkiem obrazu. Oblicz kąty jako `atan2(u-cx, fx)` i `atan2(v-cy, fy)` dla punktu na tułowiu (u, v). Dla samej kamizelki jest to środek ramki, a dla pełnej sylwetki środek szerokości na wysokości 35% ramki od góry. W razie braku detekcji wyślij wektor zerowy. Do prezentacji w panelu publikuj również JPEG na `/vision/overlay/compressed`.
 
-Do sterowania używany jest wyłącznie kąt poziomy. Sterownik kompensuje opóźnienie na podstawie historii kursu z chwili ekspozycji. Wykrycie utraty lub wiek pomiaru ≥0,8 s oznacza przejście do utrzymania kursu. Tracker nie pobiera pozycji postaci z symulatora.
+## Tryby lotu
+
+- `HOLD` utrzymuje pozycję i kurs. Gdy dron traci cel podczas lotu, punkt zawisu znajduje się 0,32 s ruchu przed nim przy dotychczasowej prędkości. Taki wybór umożliwia hamowanie bez gwałtownego powrotu do punktu startu.
+- `YAW` działa przy `tracking=true` i `follow_xy=false`. Kąt poziomy i kurs w chwili ekspozycji wyznaczają zmianę kursu.
+- `ACQUIRE` oznacza oczekiwanie na drugą zgodną obserwację. Dron może obracać się w kierunku celu.
+- `FOLLOW` wymaga `tracking=true` i `follow_xy=true`. Dla pozycji i orientacji drona z chwili ekspozycji [algorytm](../drone_lab/follow.py) przecina promień kamery z poziomą płaszczyzną na wysokości 1,16 m. Odrzuca promienie skierowane w górę, prawie poziome oraz pomiary poza zakresem 1,8–9 m. Filtr alfa-beta szacuje pozycję i prędkość postaci, a następnie przewiduje jej położenie do 0,45 s naprzód.
+
+Dla oszacowanej pozycji (x, y) sterownik celuje w (x − distance, y). Oznacza to lot równoległy wzdłuż pasa. Odległość euklidesowa XY podczas zakrętu może przekraczać zadany odstęp. Ograniczenia punktu zadanego to X od −1,5 do 2,0 m i Y od −3,8 do 3,8 m. W FOLLOW zadana prędkość XY jest ograniczona do 1,65 m/s, a zadane przyspieszenie do 1,45 m/s². Są to ograniczenia regulatora. Podmuch lub bezwładność mogą spowodować przekroczenie ich przez rzeczywisty stan.
+
+Brak detekcji kończy podążanie od razu. Przy braku wiadomości ważność pomiaru wygasa po 0,8 s czasu symulacji od ekspozycji. Dron nie przeszukuje otoczenia po utracie celu. Przy zbyt wolnej inferencji wybierz `DETECTOR=vest`. Po zmianie rozdzielczości lub pozycji kamery zaktualizuj jej model w kodzie i przetestuj projekcję.

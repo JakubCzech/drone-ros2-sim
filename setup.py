@@ -1,9 +1,9 @@
 from setuptools import setup
 
-nodes = ['simulator', 'flight', 'camera', 'tracker', 'dashboard', 'smoke']
+nodes = ['simulator', 'flight', 'camera', 'tracker', 'dashboard', 'smoke', 'benchmark']
 setup(
     name='drone_lab',
-    version='0.1.0',
+    version='0.2.0',
     packages=['drone_lab'],
     package_data={'drone_lab': ['models/*.xml', 'index.html']},
     data_files=[

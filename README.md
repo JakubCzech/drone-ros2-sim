@@ -1,6 +1,6 @@
 # Drone ROS 2 Sim
 
-Laboratorium stabilizacji lotu i śledzenia jednej osoby w symulacji 3D. Dron startuje, osiąga 2,6 m i utrzymuje pozycję. Obraca się wokół osi pionowej, żeby utrzymać idącą postać w środku kadru. Co 12 s boczny podmuch sprawdza reakcję regulatora.
+Laboratorium stabilizacji lotu i śledzenia jednej osoby w symulacji 3D. Dron startuje i osiąga 2,6 m. Domyślnie utrzymuje pozycję i obraca się w kierunku idącej postaci. W trybie **FOLLOW** leci równolegle do niej, utrzymując zadany odstęp w osi X świata. Co 12 s boczny podmuch sprawdza reakcję regulatora.
 
 **ROS 2 Lyrical Luth LTS • MuJoCo 3.8.1 • Crazyflie 2.x • OpenCV DNN • Docker Compose**
 
@@ -14,15 +14,15 @@ Wymagany jest Docker z BuildKit i Compose v2 na kontenerach Linux. Weryfikowano 
 git clone https://github.com/JakubCzech/drone-ros2-sim.git
 cd drone-ros2-sim
 docker compose build simulator
-docker compose up -d
+FOLLOW_XY=true docker compose up -d
 docker compose ps
 ```
 
-Otwórz **[panel lotu](http://127.0.0.1:8080)**. Po rozruchu zobaczysz obraz RGB z ramką detekcji, błąd poziomy, wysokość, orientację, obroty i wykres odległości od punktu startu. Port jest dostępny tylko lokalnie. Podczas startu cel może być poza kadrem. Zegar symulacji rusza po połączeniu symulatora ze sterownikiem.
+Otwórz **[panel lotu](http://127.0.0.1:8080)**. Po rozruchu zobaczysz obraz RGB z ramką detekcji, błąd poziomy, wysokość, orientację, obroty i mapę. Strzałka oznacza drona, pomarańczowa kropka to szacowana pozycja postaci, a kratka odpowiada 1 m. Port jest dostępny tylko lokalnie. Podczas startu cel może być poza kadrem. Zegar symulacji rusza po połączeniu symulatora ze sterownikiem.
 
 ```bash
 ./lab ros2 node list
-./lab ros2 run drone_lab smoke
+./lab ros2 run drone_lab smoke --follow
 docker compose logs -f flight tracker
 # Ctrl+C kończy podgląd logów
 docker compose --profile record down
@@ -33,12 +33,25 @@ docker compose --profile record down
 Przy ograniczonym miejscu na dysku lub problemach z multicastem DDS uruchom pięć procesów przez ROS Launch. Zatrzymaj wcześniej drugi wariant. Oba używają tego samego portu i domeny ROS.
 
 ```bash
-docker compose -f compose.compact.yaml up -d --build
-./lab --compact ros2 run drone_lab smoke
+FOLLOW_XY=true docker compose -f compose.compact.yaml up -d --build
+./lab --compact ros2 run drone_lab smoke --follow
 docker compose -f compose.compact.yaml down
 ```
 
 Do kolejnych poleceń `./lab` dodaj `--compact` w tym wariancie. Przy poleceniach Compose używaj wtedy `-f compose.compact.yaml` i zmieniaj konfigurację całego serwisu `compact`.
+
+## Zmiana trybu w czasie lotu
+
+Parametry węzła `/flight` można zmieniać bez restartu. Wybierz odstęp w zakresie 3,5–5,0 m. Wartość podaj z kropką. Przy wyłączonym `tracking` dron utrzymuje pozycję i kurs.
+
+```bash
+./lab ros2 param set /flight follow_xy true
+./lab ros2 param set /flight distance 4.5
+./lab ros2 topic echo /flight/mode --once
+./lab ros2 param set /flight follow_xy false
+```
+
+W trybie **FOLLOW** regulator szacuje pozycję postaci z obrazu i pozy drona w chwili ekspozycji. Dwie kolejne zgodne obserwacje pozwalają rozpocząć ruch. Po utracie detekcji albo upływie 0,8 s bez świeżej klatki dron wyhamowuje i utrzymuje pozycję w pobliżu miejsca utraty. Mapa i wykres używają estymaty, więc do pomiaru rzeczywistego błędu użyj [testu porównawczego](docs/benchmark.md).
 
 ## Eksperymenty
 
@@ -47,18 +60,18 @@ Do kolejnych poleceń `./lab` dodaj `--compact` w tym wariancie. Przy poleceniac
 3. **Zawis bez śledzenia.** Uruchom od początku przez `docker compose down`, następnie `TRACKING=false docker compose up -d`. Porównaj błąd poziomy i wykres XY. W czasie 6,0–6,4 s każdego cyklu działa siła 0,032 N w kierunku +Y świata. Ustaw `GUST_N=0.0`, aby ją wyłączyć.
 4. **Rejestracja ROS 2.** W wariancie wielokontenerowym wykonaj `docker compose --profile record up -d recorder`, następnie `docker compose --profile record stop recorder`. Katalog `bags/` zawiera nagranie MCAP wraz z metadanymi. Surowe RGB przy 10 Hz zajmuje około 276 MB/min. Zatrzymaj nagrywanie po eksperymencie.
 
-Aby zachować ustawienia, skopiuj `.env.example` do `.env`. Po zmianie wykonaj `docker compose up -d`. Dla `HEIGHT_M` i `GUST_N` używaj liczb z kropką. Parametry dobrano dla wysokości 2,6 m i stałego pochylenia kamery −15°. Zmiana wysokości może usunąć cel z kadru.
+Aby zachować ustawienia, skopiuj `.env.example` do `.env` i zmień np. `FOLLOW_XY=true`, `DISTANCE_M=4.0` oraz `DETECTOR=yolox`. Po zmianie wykonaj `docker compose up -d`. Dla `HEIGHT_M` i `GUST_N` używaj liczb z kropką. Parametry dobrano dla wysokości 2,6 m i stałego pochylenia kamery −15°. Zmiana wysokości może usunąć cel z kadru.
 
 ## Architektura
 
 | Serwis | Zadanie | Główne wyjścia |
 |---|---|---|
 | simulator | Fizyka 6 DoF, model CF2X, dynamika napędów, podmuch | /clock, /drone/odom, /drone/imu |
-| flight | Kaskadowy regulator PD pozycji i orientacji, rozdział ciągu | /drone/motors |
+| flight | Regulator lotu, śledzenie XY i rozdział ciągu | /drone/motors, /flight/mode, /flight/estimate, /flight/distance |
 | camera | Renderowanie z pozycji drona, ruch postaci, parametry kamery | /camera/image_raw, /camera/camera_info |
 | tracker | Detekcja w RGB, błąd kątowy, obraz z ramką | /vision/target, /vision/overlay/compressed |
 | dashboard | Lokalny podgląd HTTP tylko do odczytu | /state, /frame.jpg |
-| recorder | Opcjonalny zapis ośmiu tematów, profil record | bags/ |
+| recorder | Opcjonalny zapis jedenastu tematów, profil record | bags/ |
 
 Model drona jest częścią fizyki MuJoCo w [cf2x.xml](drone_lab/models/cf2x.xml). Kamera odtwarza tę samą scenę dla pozy z odometrii. Detektor dostaje wyłącznie piksele. Własny detektor można dodać w [vision.py](drone_lab/vision.py) lub zastąpić cały serwis `tracker`. Opis sygnałów i założeń znajduje się w [dokumentacji modelu](docs/model.md).
 
@@ -75,4 +88,4 @@ Testy lokalne sprawdzają dynamikę, alokację ciągu, utratę celu, niepoprawne
 
 Jeśli czas nie płynie, sprawdź `docker compose logs simulator flight` oraz `./lab ros2 topic info /drone/motors -v`. W przypadku braku obrazu sprawdź `docker compose logs camera tracker`. Wariant kompaktowy omija transport między kontenerami.
 
-**Zakres** — eksperymenty w symulacji. Sterownik ma idealną odometrię, nie realizuje estymacji z IMU, omijania przeszkód ani lotu za osobą w osi XY. Nie podłączaj go do fizycznych napędów.
+**Zakres** — eksperymenty w symulacji. Sterownik korzysta z idealnej odometrii. Zakłada płaską nawierzchnię, znaną wysokość punktu na tułowiu oraz marsz jednej postaci wzdłuż osi Y. Nie realizuje omijania przeszkód ani estymacji pozy z IMU. Nie podłączaj go do fizycznych napędów.
