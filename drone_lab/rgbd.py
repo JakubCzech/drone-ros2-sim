@@ -39,6 +39,8 @@ class RGBD(Node):
         pair[msg.encoding] = msg
         if len(self.pairs) > 6:
             del self.pairs[min(self.pairs)]
+        if stamp < self.tracker.now - 2.:
+            self.tracker = ByteTracker(ttl=.9)
         if len(pair) != 2 or stamp <= self.tracker.now or stamp not in self.pairs:
             return
         del self.pairs[stamp]
@@ -52,7 +54,7 @@ class RGBD(Node):
         if self.yolo:
             boxes = self.yolo.detect(rgb)
         else:
-            box = vest(rgb)
+            box = vest(rgb, ratio=1.65)
             boxes = [(box, 1.)] if box else []
         tracks = self.tracker.update(boxes, stamp)
         frame = Picture.fromarray(rgb)

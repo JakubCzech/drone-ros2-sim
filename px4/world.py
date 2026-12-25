@@ -24,6 +24,8 @@ def model(name, xy, parts):
                 mat = ET.SubElement(part, 'material')
                 for k in ('ambient', 'diffuse'):
                     ET.SubElement(mat, k).text = color+' 1'
+                if color.startswith("1 "):
+                    ET.SubElement(mat, "emissive").text = ".55 .12 0 1"
 
 
 for name, x, coat in [('walker', 5.5, '1 .28 .01'), ('other', 7, '.03 .3 .6')]:
@@ -35,3 +37,17 @@ for name, x, coat in [('walker', 5.5, '1 .28 .01'), ('other', 7, '.03 .3 .6')]:
 model('post', '2.5 2.4', [('.6 .6 3.2', '0 1.6', '.15 .43 .42')])
 model('cart', '3 -3', [('.6 .8 2.5', '0 1.25', '.3 .4 .5')])
 root.write(Path('/tmp/default.sdf'))
+
+# Attach both sensors directly to the canonical link used by the stock IMU.
+library = Path('/opt/px4-gazebo/share/gz/models')
+base = ET.parse(library/'x500_base/model.sdf')
+model = base.find('model')
+model.set('name', 'x500_lab')
+for plugin in ET.parse(library/'x500/model.sdf').findall('model/plugin'):
+    model.append(plugin)
+link = model.find("link[@name='base_link']")
+for sensor in ET.parse('/code/px4/models/x500_lab/model.sdf').findall('model/link/sensor'):
+    link.append(sensor)
+target = Path('/tmp/lab_models/x500_lab')
+target.mkdir(parents=True, exist_ok=True)
+base.write(target/'model.sdf')

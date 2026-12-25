@@ -24,6 +24,14 @@ services:
       DETECTOR: "${DETECTOR:-vest}"
       TARGET_ID: "${TARGET_ID:-1}"
     command: ["/bin/bash", "/lab/src/drone_lab/px4/lab.sh"]
+  octomap:
+    profiles: [mapping]
+    build: {context: ., dockerfile: px4/Dockerfile.octomap}
+    init: true
+    network_mode: service:sitl
+    depends_on: [sitl]
+    environment: {FASTDDS_BUILTIN_TRANSPORTS: UDPv4}
+    command: ["ros2", "run", "octomap_server", "octomap_server_node", "--ros-args", "-r", "cloud_in:=/lidar/points", "-p", "frame_id:=px4_enu", "-p", "resolution:=0.15"]
 networks:
   simulation:
     internal: true

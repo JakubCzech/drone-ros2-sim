@@ -3,10 +3,11 @@ from math import dist, hypot, isfinite
 
 
 class Mission:
-    def __init__(self, dwell=12.):
+    def __init__(self, dwell=12., planned=False):
         if not 2 <= dwell <= 60:
             raise ValueError('dwell must be in [2,60]')
         self.dwell = dwell
+        self.planned = planned
         self.state = 'WAIT'
         self.since = 0.
         self.home = self.goal = None
@@ -56,13 +57,16 @@ class Mission:
         elif self.state == 'HOVER':
             if elapsed >= self.dwell:
                 self.change('RETURN', t)
-                self.goal = above
-            elif waypoint is not None:
+                self.goal = tuple(xyz) if self.planned else above
+        if self.state == 'RETURN' and t > self.since and dist(above, xyz) < .28:
+            self.change('LAND', t)
+            return None, 'land'
+        if self.state in ('HOVER', 'RETURN'):
+            if self.planned:
+                self.goal = (*xyz[:2], above[2])
+            if waypoint is not None:
                 if (all(map(isfinite, waypoint)) and dist(waypoint, xyz) <= 1.25
                         and hypot(waypoint[0]-x, waypoint[1]-y) <= 4.5
                         and 1.6 <= waypoint[2]-z <= 3.8):
                     self.goal = tuple(waypoint)
-        elif self.state == 'RETURN' and dist(above, xyz) < .28:
-            self.change('LAND', t)
-            return None, 'land'
         return self.goal, None

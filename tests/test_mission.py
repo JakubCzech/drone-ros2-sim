@@ -34,3 +34,13 @@ class Sortie(unittest.TestCase):
             p, ok, offboard = fault
             self.assertEqual(m.step(11, p, ok, True, offboard), (None, 'land'))
             self.assertEqual(m.state, 'ABORT')
+
+    def test_planner_loss_brakes_and_preserves_altitude(self):
+        m = self.fly()
+        m.planned = True
+        p = (1., 2.5, 2.45)
+        self.assertEqual(m.step(11, p, True, True, True)[0], (1., 2.5, 2.7))
+        m.step(15, p, True, True, True)
+        self.assertEqual(m.state, 'RETURN')
+        self.assertEqual(m.step(18, p, True, True, True)[0], (1., 2.5, 2.7))
+        self.assertEqual(m.step(46, p, True, True, True), (None, 'land'))

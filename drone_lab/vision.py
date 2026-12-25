@@ -5,10 +5,10 @@ import os
 import numpy as np
 
 
-def vest(rgb):
+def vest(rgb, ratio=2):
     """Saturated orange target in the controlled test scene."""
     r, g, b = rgb.astype(np.int16).transpose(2, 0, 1)
-    y, x = np.where((r > 110) & (r > 2*g) & (g > 2*b) & (g > 20))
+    y, x = np.where((r > 110) & (r > ratio*g) & (g > 2*b) & (g > 20))
     if len(x) < 70:
         return None
     return int(x.min()), int(y.min()), int(x.max()), int(y.max())

@@ -23,7 +23,7 @@ def topic(name, cls):
 class Sitl(Node):
     def __init__(self):
         super().__init__('sitl_mission')
-        self.m = Mission(float(os.getenv('DWELL_S', '18')))
+        self.m = Mission(float(os.getenv('DWELL_S', '18')), planned=True)
         self.status = self.local = self.next_point = None
         self.last_request = self.last_status = self.last_position = self.last_point = -10.
         self.create_subscription(VehicleStatus, topic('vehicle_status', VehicleStatus),
