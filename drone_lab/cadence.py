@@ -12,27 +12,43 @@ GAP = round(TIMEOUT / DT)
 
 
 class HeightRecovery:
-    """One notification after an actual interruption of FOLLOW by the height gate."""
+    """Notify the camera after consecutive valid estimates since a FOLLOW loss."""
 
-    def __init__(self):
+    def __init__(self, confirm_ticks=1):
+        if type(confirm_ticks) is not int or not 1 <= confirm_ticks < GAP:
+            raise ValueError(f'confirm_ticks must be an integer from 1 to {GAP-1}')
+        self.confirm_ticks = confirm_ticks
+        self.reset()
+
+    def reset(self):
         self.previous = self.blocked = None
         self.following = False
+        self.streak = 0
 
     def step(self, tick, mode, height_ok):
         if self.previous is not None:
             if tick == self.previous:
                 return False
             if tick < self.previous or tick-self.previous >= GAP:
-                self.__init__()
+                self.reset()
+            elif tick != self.previous+1:
+                self.streak = 0
         self.previous = tick
         if not height_ok and self.following:
             self.blocked = tick
         self.following = mode == 'FOLLOW'
-        if self.blocked is None or not height_ok:
+        if self.blocked is None:
             return False
-        age = tick-self.blocked
+        if self.following or tick-self.blocked >= GAP:
+            self.blocked = None
+            self.streak = 0
+            return False
+        self.streak = self.streak+1 if height_ok else 0
+        if self.streak < self.confirm_ticks:
+            return False
         self.blocked = None
-        return age < GAP and not self.following
+        self.streak = 0
+        return True
 
 
 class CaptureSchedule:

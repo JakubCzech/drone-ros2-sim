@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.6.0
+## Wersja 1.7.0
+
+W trybie `CAMERA_CADENCE=resume` można wybrać, ile kolejnych odczytów wysokości ma potwierdzić powrót powyżej progu. W 19 porównaniach osiem odczytów zmniejszyło liczbę przedwczesnych sygnałów dla kamery **z 4 do 1**, ale mediana powrotu do stabilnego FOLLOW wzrosła **ze 170 do 240 ms**. Dlatego pozostają domyślne `RESUME_CONFIRM_TICKS=1` i standardowa kamera 10 Hz.
+
+[Wyniki 213 lotów i dziennik badań](docs/v1.7/README.md) · [Jak czas zdjęcia zmienia ocenę pozycji](docs/v1.7/innovation.svg) · [Ustawienia w Compose](docs/experiments.md#reakcja-kamery-na-odblokowanie-wysokości)
+
+### Wersja 1.6.0
 
 Po przerwaniu FOLLOW przez blokadę wysokości `CAMERA_CADENCE=resume` przyspiesza zdjęcia na sygnał ze sterownika. W 23 przypadkach z takim przerwaniem przy sygnale po 10 ms mediana powrotu do stabilnego śledzenia spadła **z 240 do 180 ms** względem `feedback`. W dwóch próbach powrót trwał dłużej. Tryb działa eksperymentalnie przy 4 Hz. Domyślne 10 Hz pozostaje bez zmian.
 
@@ -44,6 +50,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Potwierdzenie wysokości przez 1, 4 lub 8 odczytów | `make benchmark-confirmation JOBS=4` |
 | Synchronizacja kamery z odblokowaniem wysokości, zmienne opóźnienia | `make benchmark-resume JOBS=4` |
 | Decyzja kamery na podstawie opóźnionych wyników detekcji | `make benchmark-feedback JOBS=4` |
 | Powrót do FOLLOW po utracie obrazu i ukryciu postaci | `make benchmark-recovery JOBS=4` |

@@ -10,6 +10,12 @@ import numpy as np
 @unittest.skipUnless(find_spec('rclpy'), 'Requires the ROS 2 environment')
 class ResumeROS(unittest.TestCase):
     def test_height_recovery_from_flight_to_camera(self):
+        self.check_recovery(1)
+
+    def test_camera_receives_timestamp_of_fourth_estimate(self):
+        self.check_recovery(4)
+
+    def check_recovery(self, window):
         import rclpy
         from builtin_interfaces.msg import Time
         from rclpy.executors import SingleThreadedExecutor
@@ -20,6 +26,8 @@ class ResumeROS(unittest.TestCase):
 
         root = '/test_' + uuid4().hex
         args = ['--ros-args', '-p', 'cadence:=resume', '-p', 'follow_xy:=true']
+        if window > 1:
+            args.extend(['-p', f'resume_confirm_ticks:={window}'])
         for topic in ('/camera/image_raw', '/camera/camera_info', '/vision/target', '/sim/truth',
                       '/flight/mode', '/flight/height_recovered', '/flight/estimate',
                       '/flight/distance', '/drone/motors', '/drone/odom'):
@@ -54,12 +62,14 @@ class ResumeROS(unittest.TestCase):
         self.assertEqual(flight.pilot.mode, 'FOLLOW')
         flight.control(state(511, 2.1))
         self.assertEqual(flight.pilot.mode, 'HOLD')
-        flight.control(state(520))
-        wait_for(lambda: camera.schedule.notice == 520)
-        camera.capture(state(521))
+        confirmed = 520+window-1
+        for tick in range(520, confirmed+1):
+            flight.control(state(tick))
+        wait_for(lambda: camera.schedule.notice == confirmed)
+        camera.capture(state(confirmed+1))
         self.assertEqual(camera.schedule.resume_status, 'pair')
-        self.assertEqual(camera.schedule.last_frame, 521)
+        self.assertEqual(camera.schedule.last_frame, confirmed+1)
         camera.capture(state(525))
-        self.assertEqual(camera.schedule.last_frame, 521)
-        camera.capture(state(531))
-        self.assertEqual(camera.schedule.last_frame, 531)
+        self.assertEqual(camera.schedule.last_frame, confirmed+1)
+        camera.capture(state(confirmed+11))
+        self.assertEqual(camera.schedule.last_frame, confirmed+11)

@@ -116,10 +116,13 @@ Wariant na żywo nie narzuca sztucznego opóźnienia detektora. Powtarzalne waru
 
 ### Reakcja kamery na odblokowanie wysokości
 
-Jeśli blokada wysokości przerwała FOLLOW na mniej niż 800 ms, węzeł lotu po ponownym przekroczeniu progu publikuje czas odblokowania w `/flight/height_recovered` (`builtin_interfaces/msg/Time`). Eksperymentalny tryb `CAMERA_CADENCE=resume` wykorzystuje sygnał młodszy niż 100 ms. Kamera przyspiesza dwa zdjęcia, a gdy od odblokowania już wykonała pierwsze, przyspiesza tylko drugie. Zachowuje co najmniej 100 ms odstępu. Potem wraca do 4 Hz od nowej chwili ekspozycji. Brak obrazu i trwająca już sekwencja odzyskiwania po awarii kamery mają pierwszeństwo.
+Gdy blokada wysokości przerywa FOLLOW, węzeł lotu czeka na `RESUME_CONFIRM_TICKS` kolejnych poprawnych estymat wysokości. Domyślna wartość 1 zachowuje działanie wersji 1.6. Przy 4 i kroku 10 ms potwierdzenie następuje najwcześniej 30 ms po pierwszym odblokowaniu. Dopuszczalne są liczby całkowite 1–79. Powtórne zejście poniżej progu lub luka w próbkach zeruje licznik, a duplikat go nie zwiększa. Wcześniejszy powrót FOLLOW albo upływ 800 ms od pierwotnego przerwania kończy oczekiwanie. Parametr dotyczy powiadomienia kamery. Sterownik lotu może odzyskać FOLLOW niezależnie.
+
+Temat `/flight/height_recovered` (`builtin_interfaces/msg/Time`) zawiera czas ostatniego odczytu wymaganego do potwierdzenia. Eksperymentalny tryb `CAMERA_CADENCE=resume` wykorzystuje sygnał młodszy niż 100 ms. Kamera przyspiesza dwa zdjęcia, a gdy od potwierdzenia już wykonała pierwsze, przyspiesza tylko drugie. Zachowuje co najmniej 100 ms odstępu. Potem wraca do 4 Hz od nowej chwili ekspozycji. Brak obrazu i trwająca już sekwencja odzyskiwania po awarii kamery mają pierwszeństwo.
 
 ```bash
-CAMERA_CADENCE=resume SCENARIO=baro_mid_up ESTIMATOR=ekf_guard SEED=714 GUST_N=0.028 \
+CAMERA_CADENCE=resume RESUME_CONFIRM_TICKS=4 SCENARIO=baro_mid_up \
+  ESTIMATOR=ekf_guard SEED=714 GUST_N=0.028 \
   FOLLOW_XY=true CONTROLLER=pid PID_SCALES=0.85,0.70,1.20 \
   docker compose -f compose.compact.yaml up --build -d
 ./lab --compact ros2 topic echo /flight/height_recovered
@@ -128,6 +131,8 @@ docker compose -f compose.compact.yaml down
 ```
 
 Sygnał jest jednorazowy. Jeśli subskrypcja zacznie się za późno lub w danym locie nie dojdzie do przerwania FOLLOW przez blokadę, temat może pozostać pusty. W pełnym Compose profil `record` rejestruje także ten temat. [Porównanie z wersją 1.5 i instrukcja odtwarzania](v1.6/README.md) obejmują opóźnione wiadomości i wyniki detekcji docierające w zmienionej kolejności.
+
+Polecenie `make benchmark-confirmation JOBS=4` odtwarza [porównanie 1, 4 i 8 odczytów](v1.7/README.md). Parametr `resume_confirm_ticks` węzła `flight` jest odczytywany przy uruchomieniu, zarówno w pełnym, jak i kompaktowym Compose.
 
 ### Regulatory translacji
 

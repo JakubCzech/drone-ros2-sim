@@ -11,6 +11,7 @@ services:
       RMW_IMPLEMENTATION: rmw_fastrtps_cpp
       SCENARIO: "${SCENARIO:-legacy}"
       CAMERA_CADENCE: "${CAMERA_CADENCE:-standard}"
+      RESUME_CONFIRM_TICKS: "${RESUME_CONFIRM_TICKS:-1}"
       ESTIMATOR: "${ESTIMATOR:-truth}"
       CONTROLLER: "${CONTROLLER:-pd}"
       PID_SCALES: "${PID_SCALES:-1.0,1.0,1.0}"

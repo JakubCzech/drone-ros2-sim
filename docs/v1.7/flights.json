@@ -1,0 +1,113 @@
+{
+  "1": {
+    "flights": 27,
+    "interrupted": 14,
+    "min_distance": 3.240036206739029,
+    "frames": 1314,
+    "signals": 14,
+    "early_signals": 2,
+    "relapses": 4,
+    "pairs": 14,
+    "singles": 0,
+    "late": 0,
+    "busy": 0,
+    "offline": 0,
+    "incomplete_pairs": 0,
+    "gate_breaches": 0,
+    "stale_results": 2,
+    "violation": 0,
+    "range_rmse": 0.33058866576510926,
+    "alt_rmse": 0.1375634161768015,
+    "follow_fraction": 0.9571428571428572,
+    "stable_s": {
+      "locks": 14,
+      "median": 0.16,
+      "matched": 14,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    },
+    "fresh_pair_s": {
+      "locks": 14,
+      "median": 0.33,
+      "matched": 14,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    }
+  },
+  "4": {
+    "flights": 27,
+    "interrupted": 14,
+    "min_distance": 3.244729302099668,
+    "frames": 1315,
+    "signals": 13,
+    "early_signals": 1,
+    "relapses": 4,
+    "pairs": 13,
+    "singles": 0,
+    "late": 0,
+    "busy": 0,
+    "offline": 0,
+    "incomplete_pairs": 0,
+    "gate_breaches": 0,
+    "stale_results": 2,
+    "violation": 0,
+    "range_rmse": 0.330965131393072,
+    "alt_rmse": 0.1375805883221484,
+    "follow_fraction": 0.9558201058201058,
+    "stable_s": {
+      "locks": 14,
+      "median": 0.185,
+      "matched": 14,
+      "faster": 2,
+      "slower": 10,
+      "mean_delta": 0.01785714285714285
+    },
+    "fresh_pair_s": {
+      "locks": 14,
+      "median": 0.4,
+      "matched": 14,
+      "faster": 4,
+      "slower": 10,
+      "mean_delta": 0.0035714285714285704
+    }
+  },
+  "8": {
+    "flights": 27,
+    "interrupted": 14,
+    "min_distance": 3.2376574155522766,
+    "frames": 1314,
+    "signals": 13,
+    "early_signals": 0,
+    "relapses": 4,
+    "pairs": 12,
+    "singles": 1,
+    "late": 0,
+    "busy": 0,
+    "offline": 0,
+    "incomplete_pairs": 0,
+    "gate_breaches": 0,
+    "stale_results": 2,
+    "violation": 0,
+    "range_rmse": 0.33651506025092787,
+    "alt_rmse": 0.1375261583984309,
+    "follow_fraction": 0.9533862433862433,
+    "stable_s": {
+      "locks": 14,
+      "median": 0.26,
+      "matched": 14,
+      "faster": 2,
+      "slower": 9,
+      "mean_delta": 0.0507142857142857
+    },
+    "fresh_pair_s": {
+      "locks": 14,
+      "median": 0.405,
+      "matched": 14,
+      "faster": 2,
+      "slower": 11,
+      "mean_delta": 0.026428571428571416
+    }
+  }
+}

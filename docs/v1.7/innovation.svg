@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="568" viewBox="0 0 1120 568" role="img" aria-labelledby="title desc">
+<title id="title">Dwie różne reakcje na późniejsze potwierdzenie wysokości</title>
+<desc id="desc">W próbie 1350 po czterech odczytach filtr przyjął pomiar i powrót do FOLLOW skrócił się o 540 ms. W próbie 1353 odrzucił pomiar, a powrót wydłużył się o 180 ms.</desc>
+<rect width="1120" height="568" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="44" font-size="27" font-weight="bold" fill="#122f43" text-anchor="start">Jak chwila wykonania zdjęcia wpływa na ocenę pomiaru pozycji?</text>
+<text x="32" y="77" font-size="18" font-weight="normal" fill="#496276" text-anchor="start">Filtr porównuje odległość od prognozy XY z progiem zależnym od czasu między zdjęciami.</text>
+<rect x="34.0" y="103" width="24.0" height="13" fill="#007663"/>
+<text x="68" y="116" font-size="16" font-weight="normal" fill="#122f43" text-anchor="start">Pomiar przyjęty</text>
+<rect x="255.0" y="103" width="24.0" height="13" fill="#AD401D"/>
+<text x="289" y="116" font-size="16" font-weight="normal" fill="#122f43" text-anchor="start">Pomiar odrzucony</text>
+<rect x="493.0" y="99" width="3.0" height="21" fill="#122f43"/>
+<text x="510" y="116" font-size="16" font-weight="normal" fill="#122f43" text-anchor="start">Próg odrzucenia</text>
+<text x="755" y="116" font-size="15" font-weight="bold" fill="#496276" text-anchor="start">Odchylenie / próg</text>
+<text x="981" y="116" font-size="15" font-weight="bold" fill="#496276" text-anchor="start">Do FOLLOW</text>
+<rect x="32.0" y="147" width="1054.0" height="1" fill="#D9E4EC"/>
+<text x="32" y="179" font-size="19" font-weight="bold" fill="#122f43" text-anchor="start">Próba 1350   ·   Dłuższy odstęp podnosi próg</text>
+<text x="33" y="225" font-size="17" font-weight="bold" fill="#122f43" text-anchor="start">1 odczyt</text>
+<text x="157" y="225" font-size="15" font-weight="normal" fill="#496276" text-anchor="start">7,90 s</text>
+<rect x="235.0" y="212" width="480.0" height="16" fill="#ECF2F5"/>
+<rect x="235.0" y="212" width="414.1" height="16" fill="#AD401D"/>
+<rect x="642.0" y="204" width="3.0" height="32" fill="#122f43"/>
+<text x="756" y="226" font-size="16" font-weight="bold" fill="#AD401D" text-anchor="start">1,3805 / 1,3615 m</text>
+<text x="981" y="227" font-size="21" font-weight="bold" fill="#122f43" text-anchor="start">780 ms</text>
+<text x="33" y="277" font-size="17" font-weight="bold" fill="#122f43" text-anchor="start">4 odczyty</text>
+<text x="157" y="277" font-size="15" font-weight="normal" fill="#496276" text-anchor="start">7,94 s</text>
+<rect x="235.0" y="264" width="480.0" height="16" fill="#ECF2F5"/>
+<rect x="235.0" y="264" width="413.2" height="16" fill="#007663"/>
+<rect x="656.8" y="256" width="3.0" height="32" fill="#122f43"/>
+<text x="756" y="278" font-size="16" font-weight="bold" fill="#007663" text-anchor="start">1,3774 / 1,4110 m</text>
+<text x="981" y="279" font-size="21" font-weight="bold" fill="#122f43" text-anchor="start">240 ms</text>
+<rect x="32.0" y="331" width="1054.0" height="1" fill="#D9E4EC"/>
+<text x="32" y="363" font-size="19" font-weight="bold" fill="#122f43" text-anchor="start">Próba 1353   ·   Inna para zdjęć zwiększa odchylenie</text>
+<text x="33" y="409" font-size="17" font-weight="bold" fill="#122f43" text-anchor="start">1 odczyt</text>
+<text x="157" y="409" font-size="15" font-weight="normal" fill="#496276" text-anchor="start">8,22 s</text>
+<rect x="235.0" y="396" width="480.0" height="16" fill="#ECF2F5"/>
+<rect x="235.0" y="396" width="30.3" height="16" fill="#007663"/>
+<rect x="538.0" y="388" width="3.0" height="32" fill="#122f43"/>
+<text x="756" y="410" font-size="16" font-weight="bold" fill="#007663" text-anchor="start">0,1011 / 1,0150 m</text>
+<text x="981" y="411" font-size="21" font-weight="bold" fill="#122f43" text-anchor="start">330 ms</text>
+<text x="33" y="461" font-size="17" font-weight="bold" fill="#122f43" text-anchor="start">4 odczyty</text>
+<text x="157" y="461" font-size="15" font-weight="normal" fill="#496276" text-anchor="start">8,22 s</text>
+<rect x="235.0" y="448" width="480.0" height="16" fill="#ECF2F5"/>
+<rect x="235.0" y="448" width="468.8" height="16" fill="#AD401D"/>
+<rect x="612.2" y="440" width="3.0" height="32" fill="#122f43"/>
+<text x="756" y="462" font-size="16" font-weight="bold" fill="#AD401D" text-anchor="start">1,5628 / 1,2625 m</text>
+<text x="981" y="463" font-size="21" font-weight="bold" fill="#122f43" text-anchor="start">510 ms</text>
+<rect x="32.0" y="505" width="1054.0" height="1" fill="#D9E4EC"/>
+<text x="32" y="540" font-size="15" font-weight="normal" fill="#496276" text-anchor="start">Czas przy liczbie odczytów oznacza moment oceny. Ostatnia kolumna mierzy powrót od pierwszego odblokowania.</text>
+</g></svg>

@@ -18,7 +18,7 @@ services:
               "-p", "scenario:=${SCENARIO:-legacy}", "-p", "estimator:=${ESTIMATOR:-truth}", "-p", "seed:=${SEED:-42}"]
   flight:
     <<: *node
-    command: ["ros2", "run", "drone_lab", "flight", "--ros-args", "-p", "tracking:=${TRACKING:-true}", "-p", "height:=${HEIGHT_M:-2.6}", "-p", "follow_xy:=${FOLLOW_XY:-false}", "-p", "distance:=${DISTANCE_M:-4.0}", "-p", "controller:=${CONTROLLER:-pd}", "-p", "pid_scales:=[${PID_SCALES:-1.0,1.0,1.0}]"]
+    command: ["ros2", "run", "drone_lab", "flight", "--ros-args", "-p", "tracking:=${TRACKING:-true}", "-p", "height:=${HEIGHT_M:-2.6}", "-p", "follow_xy:=${FOLLOW_XY:-false}", "-p", "distance:=${DISTANCE_M:-4.0}", "-p", "controller:=${CONTROLLER:-pd}", "-p", "pid_scales:=[${PID_SCALES:-1.0,1.0,1.0}]", "-p", "resume_confirm_ticks:=${RESUME_CONFIRM_TICKS:-1}"]
   camera:
     <<: *node
     command: ["ros2", "run", "drone_lab", "camera", "--ros-args", "-p", "scenario:=${SCENARIO:-legacy}", "-p", "cadence:=${CAMERA_CADENCE:-standard}"]

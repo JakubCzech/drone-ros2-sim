@@ -19,12 +19,12 @@ CONTROLLERS = ('pid', 'lqr', 'mpc')
 
 def simulate(camera, controller, scenario, seed, duration, estimator, *,
              gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20,
-             sampling='fixed', blackout=None, occlusion=None, notice_ticks=1):
+             sampling='fixed', blackout=None, occlusion=None, notice_ticks=1, confirm_ticks=1):
     if notice_ticks < 1:
         raise ValueError('A notice can only affect a later simulation tick')
     pilot = Pilot(controller=controller, follow_xy=True)
     schedule = CaptureSchedule(period, sampling)
-    gate = HeightRecovery()
+    gate = HeightRecovery(confirm_ticks)
     notices = {}
     s, nav = Simulation(), Navigation(estimator, seed)
     nav.sensors.noise = noise

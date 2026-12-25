@@ -1,0 +1,113 @@
+{
+  "1": {
+    "flights": 27,
+    "interrupted": 5,
+    "min_distance": 3.2716834526768332,
+    "frames": 1304,
+    "signals": 5,
+    "early_signals": 2,
+    "relapses": 3,
+    "pairs": 5,
+    "singles": 0,
+    "late": 0,
+    "busy": 0,
+    "offline": 0,
+    "incomplete_pairs": 0,
+    "gate_breaches": 0,
+    "stale_results": 2,
+    "violation": 0,
+    "range_rmse": 0.2868785725623241,
+    "alt_rmse": 0.13564361297146502,
+    "follow_fraction": 0.9743386243386243,
+    "stable_s": {
+      "locks": 5,
+      "median": 0.19,
+      "matched": 5,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    },
+    "fresh_pair_s": {
+      "locks": 5,
+      "median": 0.39,
+      "matched": 5,
+      "faster": 0,
+      "slower": 0,
+      "mean_delta": 0.0
+    }
+  },
+  "4": {
+    "flights": 27,
+    "interrupted": 5,
+    "min_distance": 3.2716834526768332,
+    "frames": 1303,
+    "signals": 5,
+    "early_signals": 2,
+    "relapses": 3,
+    "pairs": 4,
+    "singles": 1,
+    "late": 0,
+    "busy": 0,
+    "offline": 0,
+    "incomplete_pairs": 0,
+    "gate_breaches": 0,
+    "stale_results": 2,
+    "violation": 0,
+    "range_rmse": 0.28688930350259734,
+    "alt_rmse": 0.1356136331353807,
+    "follow_fraction": 0.9746560846560847,
+    "stable_s": {
+      "locks": 5,
+      "median": 0.19,
+      "matched": 5,
+      "faster": 2,
+      "slower": 1,
+      "mean_delta": -0.012000000000000005
+    },
+    "fresh_pair_s": {
+      "locks": 5,
+      "median": 0.37,
+      "matched": 5,
+      "faster": 2,
+      "slower": 1,
+      "mean_delta": -0.026000000000000002
+    }
+  },
+  "8": {
+    "flights": 27,
+    "interrupted": 5,
+    "min_distance": 3.2716834526768332,
+    "frames": 1305,
+    "signals": 5,
+    "early_signals": 1,
+    "relapses": 3,
+    "pairs": 5,
+    "singles": 0,
+    "late": 0,
+    "busy": 0,
+    "offline": 0,
+    "incomplete_pairs": 0,
+    "gate_breaches": 0,
+    "stale_results": 1,
+    "violation": 0,
+    "range_rmse": 0.293210590655881,
+    "alt_rmse": 0.13559803385500688,
+    "follow_fraction": 0.9754497354497355,
+    "stable_s": {
+      "locks": 5,
+      "median": 0.21,
+      "matched": 5,
+      "faster": 3,
+      "slower": 2,
+      "mean_delta": -0.041999999999999996
+    },
+    "fresh_pair_s": {
+      "locks": 5,
+      "median": 0.35,
+      "matched": 5,
+      "faster": 4,
+      "slower": 1,
+      "mean_delta": -0.026000000000000002
+    }
+  }
+}
