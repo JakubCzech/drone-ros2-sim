@@ -41,7 +41,9 @@ Jeden lot trwa domyślnie 16 s. Od 5. sekundy do końca liczymy pierwiastek śre
 | blackout | Przerwa w publikacji obrazu od 8 do 10 s w cyklu 18 s |
 | combined | Łączy wind, sensors i blackout |
 | wind_gps, wind_noise, wind_blackout, wind_sensors | Wiatr oraz kolejno przerwa GPS, potrójny szum, przerwa obrazu lub oba zakłócenia czujników |
-| baro_loss, baro_step | Warianty combined dla `ekf_baro`. Pierwszy wyłącza barometr równocześnie z GPS, drugi dodaje 0,40 m do wskazania od 6 do 11 s |
+| baro_loss, baro_step | Warianty combined dla `ekf_baro` i `ekf_guard`. Pierwszy wyłącza barometr równocześnie z GPS, drugi dodaje 0,40 m do wskazania od 6 do 11 s |
+| baro_early_up, baro_mid_up, baro_late_up | Wariant combined z dodaniem 0,40 m od 5,5, 6,5 lub 8 s do 11 s |
+| baro_early_down, baro_mid_down, baro_late_down | Te same chwile, przesunięcie −0,40 m |
 
 W raporcie `all` obejmuje pięć scenariuszy od nominal do combined. Przebiegi używają tego samego ziarna oraz harmonogramu zakłóceń. Klatki różnią się, bo obraz zależy od położenia drona. Siłę przykładamy do środka bryły, bez modelu turbulencji śmigieł. Przy `ESTIMATOR=truth` szum i zanik GPS widać w tematach sensorów, ale sterownik nadal używa idealnej pozy.
 
@@ -71,6 +73,19 @@ Bazowe odchylenia standardowe wynoszą 0,12 m/s², 0,005 rad/s, 0,006 rad i 5,5/
 `ESTIMATOR=ekf_imu` wyznacza szum procesu ze znanych odchyleń próbek IMU. `ESTIMATOR=ekf_baro` zachowuje bazowy szum procesu i rozszerza filtr o dryf nowego czujnika. Publikuje `sensor_msgs/msg/FluidPressure` na `/drone/baro` przy 20 Hz. Lokalny model liniowy ma ciśnienie 101325 Pa na poziomie podłoża. Żeby uzyskać odczyt wysokości w metrach, użyj `(101325 - fluid_pressure) / (1.225 * 9.81)`. Pole `variance` opisuje biały szum w Pa². Dryf jest osobnym stanem. Pomiar jest syntetyczny, a PX4 SITL pozostaje osobnym profilem.
 
 Raport CSV dla wariantów EKF zawiera błąd estymaty Z, odchylenie standardowe, innowacje GPS i barometru oraz decyzje o przyjęciu pomiarów. [Porównanie i definicje miar](v1.2/README.md) obejmują dodatkowe próby z utratą pomiarów oraz skokiem odczytu.
+
+### Wykrywanie przesunięcia barometru
+
+`ESTIMATOR=ekf_guard` dodaje do `ekf_baro` test sekwencji innowacji. Po alarmie nawigacja przełącza się na drugi EKF, prowadzony od startu bez barometru. Powrót prawidłowego wskazania nie cofa tej decyzji w trwającym locie. Uruchomienie nowej symulacji zeruje monitor.
+
+```bash
+ESTIMATOR=ekf_guard SCENARIO=baro_step SEED=605 CONTROLLER=pid FOLLOW_XY=true \
+  PID_SCALES=0.85,0.70,1.20 docker compose -f compose.compact.yaml up --build -d
+./lab --compact ros2 topic echo --once /drone/baro_status
+docker compose -f compose.compact.yaml down
+```
+
+Na `/drone/baro_status` publikowany jest `diagnostic_msgs/msg/DiagnosticArray` z czasem symulacji. Stan `monitoring` oznacza aktywny test, `isolated` oznacza przełączenie. `step_score` i `step_estimate_m` po przełączeniu zachowują wartości z chwili alarmu. Surowe odczyty pozostają dostępne na `/drone/baro`. Sam brak odczytu usuwa historię testu i nie wyzwala alarmu przesunięcia. [Opis algorytmu i pomiary](v1.3/README.md).
 
 ### Regulatory translacji
 

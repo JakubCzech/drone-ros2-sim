@@ -1,12 +1,14 @@
 """Single-file, offline report. All traces use the same time and value axes per panel."""
 from html import escape
 
-from .scenarios import NAMES
+from .scenarios import NAMES, STEP_CASES
 
 NAMES_PL = dict(zip(NAMES, ('Bazowy', 'Zmienny wiatr', 'Szum i przerwa GPS', 'Utrata obrazu', 'Łączony')))
 NAMES_PL.update(wind_gps='Wiatr i przerwa GPS', wind_noise='Wiatr i szum',
                 baro_loss='Łączony bez barometru podczas zaniku GPS', baro_step='Łączony ze skokiem barometru',
                 wind_blackout='Wiatr i utrata obrazu', wind_sensors='Wiatr, szum i przerwa GPS')
+NAMES_PL.update({name: f'Barometr {offset*100:+.0f} cm od {start:g} s'
+                 for name, (start, offset) in STEP_CASES.items()})
 COLORS = {'pid': '#b15316', 'lqr': '#097765', 'mpc': '#495aca'}
 FIELDS = [('distance_error_m', 'Błąd odległości XY'), ('altitude_error_m', 'Błąd wysokości'),
           ('position_error_m', 'Błąd pozycji z nawigacji'), ('lateral_error_m', 'Błąd poprzeczny Y')]

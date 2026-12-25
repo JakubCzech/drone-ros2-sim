@@ -2,7 +2,7 @@ SHELL := /bin/bash
 JOBS ?= 2
 RUN = docker compose --profile report run --rm --no-deps experiment
 LAB = docker compose -f compose.research.yaml
-.PHONY: build test config ci tune benchmark-full benchmark-replay benchmark-holdout benchmark-altitude benchmark-tracking inference research research-down
+.PHONY: build test config ci tune benchmark-full benchmark-replay benchmark-holdout benchmark-altitude benchmark-faults benchmark-tracking inference research research-down
 build:
 	docker compose build simulator
 
@@ -32,6 +32,9 @@ benchmark-holdout: build
 
 benchmark-altitude: build
 	$(RUN) ros2 run drone_lab altitude --out /reports/altitude --jobs $(JOBS)
+
+benchmark-faults: build
+	$(RUN) ros2 run drone_lab fault_eval --out /reports/faults --jobs $(JOBS)
 
 benchmark-tracking: build
 	$(RUN) ros2 run drone_lab tracking_eval --out /reports/tracking

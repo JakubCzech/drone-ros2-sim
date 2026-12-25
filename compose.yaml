@@ -34,7 +34,7 @@ services:
     profiles: [record]
     volumes: ["./bags:/bags"]
     working_dir: /bags
-    command: ["ros2", "bag", "record", "--topics", "/clock", "/sim/truth", "/drone/gps", "/drone/baro", "/drone/odom", "/drone/imu", "/drone/motors", "/camera/image_raw", "/camera/camera_info", "/vision/target", "/flight/mode", "/flight/distance", "/flight/estimate", "/vision/overlay/compressed"]
+    command: ["ros2", "bag", "record", "--topics", "/clock", "/sim/truth", "/drone/gps", "/drone/baro", "/drone/baro_status", "/drone/odom", "/drone/imu", "/drone/motors", "/camera/image_raw", "/camera/camera_info", "/vision/target", "/flight/mode", "/flight/distance", "/flight/estimate", "/vision/overlay/compressed"]
   experiment:
     <<: *node
     profiles: [report]

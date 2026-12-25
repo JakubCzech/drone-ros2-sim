@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.2.0
+## Wersja 1.3.0
+
+Opcjonalny `ESTIMATOR=ekf_guard` wykrywa przesunięcie wskazania barometru i przełącza symulację na równolegle działający filtr IMU/GPS. Detektor zareagował podczas 53 z 54 awarii. W 27 lotach kontrolnych nie zgłosił fałszywego alarmu. Przy skoku ±40 cm średni RMSE wysokości zmalał z **23,70 do 12,33 cm**, ale udział czasu FOLLOW spadł z 73,68% do 72,03%. Ustawienia domyślne pozostały bez zmian.
+
+[Wyniki 162 lotów i źródła](docs/v1.3/README.md) · [Przełączenie i przerwa w śledzeniu](docs/v1.3/switch.svg) · [Dane CSV](docs/v1.3/flights.csv)
+
+### Wersja 1.2.0
 
 Opcjonalny `ESTIMATOR=ekf_baro` łączy IMU i GPS z symulowanym barometrem. W 27 nowych próbach PID średni RMSE wysokości spadł z **9,41 do 6,68 cm**. Przy wymuszonym przesunięciu odczytu o 40 cm błąd wzrósł do 24,38 cm w osobnej serii. Ustawienia domyślne pozostały bez zmian.
 
@@ -20,6 +26,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Wykrywanie przesunięcia barometru, błędne alarmy i wpływ na lot | `make benchmark-faults JOBS=4` |
 | Porównanie estymatorów wysokości i próby z awarią czujnika | `make benchmark-altitude JOBS=4` |
 | Powtórzenie 216 przypadków z nastawami z 1.0.0 | `make benchmark-replay` |
 | 81 lotów z innymi ziarnami | `make benchmark-holdout` |
@@ -120,7 +127,7 @@ Aby zachować ustawienia, skopiuj `.env.example` do `.env` i zmień np. `FOLLOW_
 
 | Serwis | Zadanie | Główne wyjścia |
 |---|---|---|
-| simulator | Fizyka 6 DoF, CF2X, sensory, opcjonalny EKF | /clock, /drone/odom, /drone/imu, /drone/gps, /drone/baro (ekf_baro), /sim/truth |
+| simulator | Fizyka 6 DoF, CF2X, sensory, opcjonalny EKF | /clock, /drone/odom, /drone/imu, /drone/gps, /drone/baro (ekf_baro lub ekf_guard), /drone/baro_status (ekf_guard), /sim/truth |
 | flight | Regulator lotu, śledzenie XY i rozdział ciągu | /drone/motors, /flight/mode, /flight/estimate, /flight/distance |
 | camera | Renderowanie z pozycji drona, ruch postaci, parametry kamery | /camera/image_raw, /camera/camera_info |
 | tracker | Detekcja w RGB, błąd kątowy, obraz z ramką | /vision/target, /vision/overlay/compressed |

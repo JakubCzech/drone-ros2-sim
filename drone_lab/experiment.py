@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 from .control import DT, Pilot
-from .navigation import ESTIMATORS, Navigation
+from .navigation import BARO_MODES, ESTIMATORS, Navigation
 from .scenarios import EXPERIMENTS, NAMES, camera_off, wind
 from .scene import Simulation, Camera, W, H, FOCAL
 from .vision import vest, bearing, vertical_bearing
@@ -59,8 +59,11 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
                             gps_nis=ekf.gps_nis, gps_accepted=ekf.gps_accepted,
                             baro_m=nav.sample.baro, baro_innovation_m=ekf.baro_innovation,
                             baro_nis=ekf.baro_nis, baro_accepted=ekf.baro_accepted,
-                            baro_bias_m=ekf.baro_bias if estimator == 'ekf_baro' else None,
+                            baro_bias_m=ekf.baro_bias if ekf.mode in BARO_MODES else None,
                             rejected_total=ekf.rejected)
+            if nav.monitor is not None:
+                rows[-1].update(baro_alarm=nav.monitor.alarm, step_score=nav.monitor.score,
+                                step_estimate_m=nav.monitor.shift_m)
         s.advance(motors, force)
     return rows
 

@@ -1,0 +1,100 @@
+{
+  "clean": {
+    "ekf_baro": {
+      "flights": 27,
+      "violations": 0,
+      "min_distance": 3.4509282147201494,
+      "events": {
+        "clear": 27,
+        "false_alarm": 0,
+        "detected": 0,
+        "premature": 0,
+        "late": 0,
+        "miss": 0
+      },
+      "correct_sign": null,
+      "median_delay_s": null,
+      "alt_rmse": 0.06635153998562289,
+      "range_rmse": 0.2888845902548417,
+      "estimate_z_rmse": 0.0652798523092976,
+      "coverage_2sigma": 0.9721693121693121,
+      "follow_fraction": 0.7380952380952381
+    },
+    "ekf_guard": {
+      "flights": 27,
+      "violations": 0,
+      "min_distance": 3.4509282147201494,
+      "events": {
+        "clear": 27,
+        "false_alarm": 0,
+        "detected": 0,
+        "premature": 0,
+        "late": 0,
+        "miss": 0
+      },
+      "correct_sign": null,
+      "median_delay_s": null,
+      "alt_rmse": 0.06635153998562289,
+      "range_rmse": 0.2888845902548417,
+      "estimate_z_rmse": 0.0652798523092976,
+      "coverage_2sigma": 0.9721693121693121,
+      "follow_fraction": 0.7380952380952381
+    },
+    "alt_rmse_lower": 0,
+    "alt_rmse_equal": 27,
+    "alt_rmse_delta": 0.0,
+    "alt_rmse_delta_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "fault": {
+    "ekf_baro": {
+      "flights": 54,
+      "violations": 0,
+      "min_distance": 3.3100961382916734,
+      "events": {
+        "clear": 0,
+        "false_alarm": 0,
+        "detected": 0,
+        "premature": 0,
+        "late": 4,
+        "miss": 50
+      },
+      "correct_sign": null,
+      "median_delay_s": null,
+      "alt_rmse": 0.2370066929184737,
+      "range_rmse": 0.5708827460489215,
+      "estimate_z_rmse": 0.20460054522806093,
+      "coverage_2sigma": 0.4682804232804233,
+      "follow_fraction": 0.7367724867724867
+    },
+    "ekf_guard": {
+      "flights": 54,
+      "violations": 0,
+      "min_distance": 3.3538372100570553,
+      "events": {
+        "clear": 0,
+        "false_alarm": 0,
+        "detected": 53,
+        "premature": 0,
+        "late": 1,
+        "miss": 0
+      },
+      "correct_sign": 53,
+      "median_delay_s": 0.45,
+      "alt_rmse": 0.12329125209486576,
+      "range_rmse": 0.44843251528326494,
+      "estimate_z_rmse": 0.11696895305848222,
+      "coverage_2sigma": 0.8933597883597884,
+      "follow_fraction": 0.7202910052910053
+    },
+    "alt_rmse_lower": 53,
+    "alt_rmse_equal": 0,
+    "alt_rmse_delta": -0.11371544082360793,
+    "alt_rmse_delta_ci95": [
+      -0.1366084051552094,
+      -0.09149023534576556
+    ]
+  }
+}

@@ -4,6 +4,7 @@ from time import monotonic
 
 import numpy as np
 from builtin_interfaces.msg import Time
+from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rosgraph_msgs.msg import Clock
@@ -11,7 +12,7 @@ from sensor_msgs.msg import FluidPressure, Imu, JointState, NavSatFix, NavSatSta
 from std_msgs.msg import Header
 
 from .control import ROTORS, DT, G, rotation
-from .navigation import Navigation, GPS_STD, ANGLE_STD, ACC_STD, GYRO_STD, BARO_STD
+from .navigation import Navigation, GPS_STD, ANGLE_STD, ACC_STD, GYRO_STD, BARO_MODES, BARO_STD
 from .ros import run, set_pose, vector
 from .scenarios import check, wind
 from .scene import Simulation
@@ -42,8 +43,10 @@ class Simulator(Node):
         self.truth = self.create_publisher(Odometry, '/sim/truth', 1)
         self.imu = self.create_publisher(Imu, '/drone/imu', 1)
         self.gps = self.create_publisher(NavSatFix, '/drone/gps', 1)
-        if self.nav.estimator == 'ekf_baro':
+        if self.nav.estimator in BARO_MODES:
             self.baro = self.create_publisher(FluidPressure, '/drone/baro', 1)
+        if self.nav.monitor is not None:
+            self.guard = self.create_publisher(DiagnosticArray, '/drone/baro_status', 1)
         self.create_subscription(JointState, '/drone/motors', self.motors, 1)
         self.pending = None
         self.last_sent = -1.
@@ -85,6 +88,16 @@ class Simulator(Node):
                   orientation_covariance=covariance(ANGLE_STD*sample.scale))
         imu.orientation.w, imu.orientation.x, imu.orientation.y, imu.orientation.z = map(float, sample.orientation)
         self.imu.publish(imu)
+        monitor = self.nav.monitor
+        if monitor is not None:
+            status = DiagnosticStatus(
+                name='simulated barometer', hardware_id='cf2x_sim',
+                level=DiagnosticStatus.WARN if monitor.alarm else DiagnosticStatus.OK,
+                message='isolated' if monitor.alarm else 'monitoring',
+                values=[KeyValue(key='step_score', value=str(monitor.score)),
+                        KeyValue(key='threshold', value=str(monitor.THRESHOLD)),
+                        KeyValue(key='step_estimate_m', value=str(monitor.shift_m))])
+            self.guard.publish(DiagnosticArray(header=hdr, status=[status]))
         if sample.baro is not None:
             # Local linear pressure model near the simulated floor, in Pa.
             pa_per_m = 1.225 * G
