@@ -9,6 +9,10 @@ services:
       ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-42}"
       LP_NUM_THREADS: "2"
       RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      SCENARIO: "${SCENARIO:-legacy}"
+      ESTIMATOR: "${ESTIMATOR:-truth}"
+      CONTROLLER: "${CONTROLLER:-pd}"
+      SEED: "${SEED:-42}"
       DETECTOR: "${DETECTOR:-vest}"
       TRACKING: "${TRACKING:-true}"
       FOLLOW_XY: "${FOLLOW_XY:-false}"

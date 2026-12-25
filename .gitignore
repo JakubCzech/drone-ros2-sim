@@ -9,3 +9,4 @@ bags/
 *.mcap
 *.db3
 .pytest_cache/
+reports/

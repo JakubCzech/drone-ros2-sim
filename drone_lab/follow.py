@@ -75,14 +75,20 @@ class Follower:
         self.velocity = limit(self.velocity + .115*innovation/max(.10, dt), 1.55)
         self.last, self.locked = stamp, True
 
-    def acceleration(self, now, xy, speed):
+    def reference(self, now, xy, speed):
         if self.last is not None and now - self.last >= TIMEOUT:
             self.stop(xy, speed)
         if not self.locked:
-            return 3.*(self.hold - xy) - 2.8*speed
+            return self.hold, np.zeros(2)
         self.goal = self.estimate + self.velocity * min(now - self.last, .45)
         reference = np.clip(self.goal - [self.distance, 0.], MIN_XY, MAX_XY)
-        desired = limit(self.velocity + 1.25*(reference - xy), 1.65)
+        return reference, self.velocity
+
+    def acceleration(self, now, xy, speed):
+        reference, velocity = self.reference(now, xy, speed)
+        if not self.locked:
+            return 3.*(reference - xy) - 2.8*speed
+        desired = limit(velocity + 1.25*(reference - xy), 1.65)
         # Slow down near the edges even when the target is moving farther away.
         desired = np.clip(desired, np.minimum(0., 1.8*(MIN_XY - xy)),
                           np.maximum(0., 1.8*(MAX_XY - xy)))

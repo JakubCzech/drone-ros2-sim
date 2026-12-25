@@ -1,0 +1,82 @@
+# Porównanie regulatorów i estymacja stanu
+
+## Uruchomienie
+
+Z katalogu głównego zbuduj obraz i uruchom serię 15 lotów. Aktywny serwer ROS ani fizyczny dron nie są potrzebne. Opcjonalny serwis generuje własne klatki RGB, integruje ten sam model MuJoCo i wywołuje te same klasy sterowania i nawigacji co węzły ROS.
+
+```bash
+docker compose build simulator
+docker compose --profile report run --rm experiment
+```
+
+Otwórz lokalny plik `reports/index.html`. Przyciski zmieniają scenariusz, a pola wyboru ukrywają wybrane krzywe. Obok powstają `summary.csv`, `summary.json` i pliki CSV z przebiegami w 100 Hz. Kolejny przebieg nadpisuje pliki o tych samych nazwach. Dla oddzielnego eksperymentu wybierz osobny katalog.
+
+```bash
+docker compose --profile report run --rm experiment \
+  ros2 run drone_lab experiment --scenario combined --duration 24 \
+  --seed 123 --estimator truth --out /reports/truth-123
+```
+
+Można pobrać [przykładowy raport HTML](results/index.html) oraz [dane JSON](results/summary.json). Każdy punkt poniżej pochodzi z jednego lotu. Warto powtórzyć serię z kilkoma ziarnami, zanim wybierzesz nastawy.
+
+![Wyniki scenariusza łączonego](results/combined.png)
+
+### Jak czytać wyniki
+
+Jeden lot trwa domyślnie 16 s. Od 5. sekundy do końca liczymy pierwiastek średniej kwadratów błędu (RMSE). Próbki obejmują też chwile po utracie detekcji. Obraz w raporcie jest renderowany przy 5 Hz, pomiar z kamizelki dociera po 100 ms czasu symulacji. Regulator dostaje dwie kolejne obserwacje przed przejściem do FOLLOW. Pozycja postaci ze sceny służy wyłącznie do generowania obrazu i oceny wyników.
+
+- Wysokość jest mierzona względem 2,6 m. Odległość XY to poziomy dystans od postaci względem 4 m. Oś Y mierzy różnicę położeń wzdłuż pasa.
+- Nawigacja 3D mierzy normę różnicy między estymatą pozycji a pozycją rzeczywistą w symulatorze. W wariancie `truth` wynosi zero z definicji.
+- Czas FOLLOW to odsetek próbek z aktywnym podążaniem. Nie jest miarą poprawności detekcji.
+- Ruch w osi Y może być opóźniony nawet przy małym błędzie dystansu. W próbie łączonej dla PID te dwie miary wynoszą odpowiednio ok. 1,48 m i 0,29 m. Porównuj je razem.
+
+### Scenariusze
+
+| SCENARIO | Co zmienia się w symulacji |
+|---|---|
+| legacy | Domyślny podmuch z wcześniejszej wersji przez 0,4 s od 6. sekundy każdego cyklu 12 s |
+| nominal | Brak wiatru, standardowe odchylenia pomiarów |
+| wind | Zmienna siła boczna od 5 s i przeciwne podmuchy od 6 i 11 s w cyklu 12 s |
+| sensors | Potrójny szum od 5 do 11 s i brak GPS od 6 do 7,5 s w cyklu 18 s |
+| blackout | Przerwa w publikacji obrazu od 8 do 10 s w cyklu 18 s |
+| combined | Łączy wind, sensors i blackout |
+
+W raporcie `all` obejmuje pięć scenariuszy od nominal do combined. Przebiegi używają tego samego ziarna oraz harmonogramu zakłóceń. Klatki różnią się, bo obraz zależy od położenia drona. Siłę przykładamy do środka bryły, bez modelu turbulencji śmigieł. Przy `ESTIMATOR=truth` szum i zanik GPS widać w tematach sensorów, ale sterownik nadal używa idealnej pozy.
+
+## Tryb na żywo
+
+```bash
+FOLLOW_XY=true ESTIMATOR=ekf CONTROLLER=mpc SCENARIO=combined SEED=42 \
+  docker compose -f compose.compact.yaml up -d --build
+./lab --compact ros2 topic echo --once /drone/gps
+./lab --compact ros2 topic echo --once /drone/odom
+./lab --compact ros2 topic echo --once /sim/truth
+docker compose -f compose.compact.yaml down
+```
+
+Parametry startowe można też ustawić w `.env`. Po zmianie scenariusza uruchom ponownie całość od początku, aby zsynchronizować kamerę i fizykę. Wykres dystansu w panelu jest estymatą z obrazu. Do oceny użyj plików z raportu. W trybie na żywo opóźnienia i częstość obrazów zależą od CPU i DDS. Wyniki nie muszą pokrywać się z deterministycznym przebiegiem.
+
+### Filtr EKF
+
+[Moduł nawigacji](../drone_lab/navigation.py) generuje syntetyczne pomiary 100 Hz z akcelerometru, żyroskopu i orientacji jak w IMU z AHRS. GPS daje lokalną pozycję ENU w 10 Hz. Ten sam pomiar jest przeliczany na NavSatFix względem umownego początku 52°N, 16°E, 0 m. Lokalne przybliżenie jest przeznaczone dla krótkich odległości.
+
+W wariancie `ekf` symulator wewnętrznie przetwarza dokładnie te próbki, które publikuje. Nie subskrybuje zewnętrznych sensorów. Model propaguje pozycję, prędkość, kwaternion i bias akcelerometru. Filtr operuje na 12-wymiarowym błędzie z prawostronną perturbacją orientacji. Używa jakobianu obrotu przyspieszenia, korekcji orientacji i GPS, bramki innowacji 25 oraz aktualizacji kowariancji Josepha. Orientacja jest osobnym zaszumionym pomiarem. Sam akcelerometr i żyroskop bez odniesienia do kursu nie wystarczą do odtworzenia tego eksperymentu.
+
+Bazowe odchylenia standardowe wynoszą 0,12 m/s², 0,005 rad/s, 0,006 rad i 5,5/5,5/9 cm dla GPS. To model precyzyjnego pozycjonowania według założeń eksperymentu. Nie odwzorowuje typowego konsumenckiego GPS. Zakładamy znaną pozę początkową. Odtworzenie tej samej komendy w trybie lockstep nie generuje drugiego pomiaru ani drugiej korekcji.
+
+### Regulatory translacji
+
+[Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.
+
+- `pd` zachowuje dotychczasowe sterowanie. Służy jako tryb zgodności.
+- `pid` wykorzystuje błąd pozycji, prędkości i ograniczoną całkę z blokowaniem narastania przy nasyceniu.
+- `lqr` wylicza wzmocnienia dla dyskretnego podwójnego integratora z krokiem 10 ms przez iteracje równania Riccatiego. Koszt pozycji i prędkości wynosi 25 i 4 w XY oraz 81 i 7 w Z, a koszt sterowania 1.
+- `mpc` optymalizuje 16 kroków po 80 ms, stosuje ograniczenia przyspieszenia i koszt zmian komendy. Wykonuje 14 iteracji gradientu z projekcją dla każdej osi. Rozwiązanie z poprzedniej chwili stanowi punkt startowy. To przybliżenie liniowe, bez gwarancji osiągnięcia optimum w każdym kroku.
+
+W trybie FOLLOW nowe regulatory ograniczają prognozowaną na 0,3 s prędkość do 1,65 m/s oraz zadaną normę przyspieszenia do 1,45 m/s². Siły zewnętrzne, opóźnienie napędów i hamowanie po utracie detekcji mogą zwiększyć rzeczywistą prędkość. Ograniczenia nie zastępują unikania przeszkód.
+
+## Kontrola powtarzalności
+
+Wyniki dołączone w katalogu `docs/results` powstały w MuJoCo 3.8.1 przy programowym renderowaniu EGL na CPU. Dla każdej próby zapisano 1600 próbek, z czego 1100 weszło do obliczeń. Osobno powtórzono trzy loty scenariusza łączonego z tym samym ziarnem w kontenerze ROS 2. Różnice RMSE odległości między środowiskami były poniżej 0,001 m dla wszystkich trzech regulatorów. Wersje bibliotek i rasteryzacja mogą wpływać na położenie krawędzi w obrazie. Powtarzalność zakłóceń nie gwarantuje identycznego przebiegu bit po bicie.
+
+W wariancie łączonym śledzenie było aktywne przez 931 z 1100 ocenianych kroków. W 149 krokach sterownik utrzymywał pozycję, a przez 20 kolejnych potwierdzał detekcję. W tych warunkach PID uzyskał najniższy RMSE odległości, a MPC najniższy RMSE wysokości. Rezultat zależy od nastaw i scenariusza.

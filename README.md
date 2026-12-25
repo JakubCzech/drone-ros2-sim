@@ -6,6 +6,17 @@ Laboratorium stabilizacji lotu i śledzenia jednej osoby w symulacji 3D. Dron st
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
+## Wersja 0.3.0
+
+| Cel | Jak uruchomić |
+|---|---|
+| Podążanie za postacią w MuJoCo | [Pierwszy lot](#pierwszy-lot) |
+| MPC z EKF, wiatrem i utratą obrazu | [Konfiguracja prób](docs/experiments.md) |
+| Porównanie PID, LQR i MPC | `docker compose build simulator`, potem `docker compose --profile report run --rm experiment` |
+| X500 z autopilotem PX4 w Gazebo Harmonic | [Start, zawis, lądowanie i telemetria ROS 2](docs/px4.md) |
+
+Przykładowe wyniki 15 lotów są w [raporcie HTML](docs/results/index.html) i [JSON](docs/results/summary.json). Pobierz plik HTML i otwórz go w przeglądarce. Raport działa offline.
+
 ## Pierwszy lot
 
 Wymagany jest Docker z BuildKit i Compose v2 na kontenerach Linux. Weryfikowano architekturę x86-64. Renderowanie używa Mesa EGL na CPU. Host nie potrzebuje ROS, serwera X ani karty NVIDIA. Pierwsza budowa pobiera obraz ROS, biblioteki i wagi YOLOX z kontrolą SHA-256.
@@ -66,14 +77,15 @@ Aby zachować ustawienia, skopiuj `.env.example` do `.env` i zmień np. `FOLLOW_
 
 | Serwis | Zadanie | Główne wyjścia |
 |---|---|---|
-| simulator | Fizyka 6 DoF, model CF2X, dynamika napędów, podmuch | /clock, /drone/odom, /drone/imu |
+| simulator | Fizyka 6 DoF, CF2X, sensory, opcjonalny EKF | /clock, /drone/odom, /drone/imu, /drone/gps, /sim/truth |
 | flight | Regulator lotu, śledzenie XY i rozdział ciągu | /drone/motors, /flight/mode, /flight/estimate, /flight/distance |
 | camera | Renderowanie z pozycji drona, ruch postaci, parametry kamery | /camera/image_raw, /camera/camera_info |
 | tracker | Detekcja w RGB, błąd kątowy, obraz z ramką | /vision/target, /vision/overlay/compressed |
 | dashboard | Lokalny podgląd HTTP tylko do odczytu | /state, /frame.jpg |
-| recorder | Opcjonalny zapis jedenastu tematów, profil record | bags/ |
+| recorder | Opcjonalny zapis trzynastu tematów, profil record | bags/ |
+| experiment | Porównanie regulatorów, profil report | reports/ |
 
-Model drona jest częścią fizyki MuJoCo w [cf2x.xml](drone_lab/models/cf2x.xml). Kamera odtwarza tę samą scenę dla pozy z odometrii. Detektor dostaje wyłącznie piksele. Własny detektor można dodać w [vision.py](drone_lab/vision.py) lub zastąpić cały serwis `tracker`. Opis sygnałów i założeń znajduje się w [dokumentacji modelu](docs/model.md).
+Model drona jest częścią fizyki MuJoCo w [cf2x.xml](drone_lab/models/cf2x.xml). Kamera odtwarza scenę dla rzeczywistej pozy z /sim/truth, także przy aktywnym EKF. Detektor dostaje wyłącznie piksele. Własny detektor można dodać w [vision.py](drone_lab/vision.py) lub zastąpić cały serwis `tracker`. Opis sygnałów i założeń znajduje się w [dokumentacji modelu](docs/model.md).
 
 ### Testy i diagnostyka
 
@@ -84,8 +96,8 @@ Model drona jest częścią fizyki MuJoCo w [cf2x.xml](drone_lab/models/cf2x.xml
 ./lab ros2 topic echo /vision/target --once
 ```
 
-Testy lokalne sprawdzają dynamikę, alokację ciągu, utratę celu, niepoprawne komendy oraz oba detektory na renderach. Test integracyjny wymaga działającej symulacji z ustawieniami domyślnymi i widoczną postacią. Po zmianie kodu przebuduj obraz i odtwórz usługi przez `docker compose build simulator && docker compose up -d --force-recreate`.
+Testy lokalne sprawdzają dynamikę, alokację ciągu, utratę celu, niepoprawne komendy oraz oba detektory na renderach. Test integracyjny wymaga działającej symulacji z ustawieniami domyślnymi, idealną odometrią i widoczną postacią. Do oceny EKF i scenariuszy z zakłóceniami użyj raportu zamiast progów testu domyślnego. Po zmianie kodu przebuduj obraz i odtwórz usługi przez `docker compose build simulator && docker compose up -d --force-recreate`.
 
 Jeśli czas nie płynie, sprawdź `docker compose logs simulator flight` oraz `./lab ros2 topic info /drone/motors -v`. W przypadku braku obrazu sprawdź `docker compose logs camera tracker`. Wariant kompaktowy omija transport między kontenerami.
 
-**Zakres** — eksperymenty w symulacji. Sterownik korzysta z idealnej odometrii. Zakłada płaską nawierzchnię, znaną wysokość punktu na tułowiu oraz marsz jednej postaci wzdłuż osi Y. Nie realizuje omijania przeszkód ani estymacji pozy z IMU. Nie podłączaj go do fizycznych napędów.
+**Zakres** — eksperymenty w symulacji. Sterownik korzysta z idealnej odometrii lub estymaty EKF. Zakłada płaską nawierzchnię, znaną wysokość punktu na tułowiu oraz marsz jednej postaci wzdłuż osi Y. Nie realizuje omijania przeszkód. Nie podłączaj go do fizycznych napędów.

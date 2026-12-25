@@ -1,0 +1,109 @@
+"""Paired, deterministic MuJoCo trials, including real RGB rendering and sensor fusion."""
+import argparse
+from collections import deque
+import csv
+from pathlib import Path
+import json
+
+import numpy as np
+
+from .control import DT, Pilot
+from .navigation import Navigation
+from .scenarios import NAMES, camera_off, wind
+from .scene import Simulation, Camera, W, H, FOCAL
+from .vision import vest, bearing, vertical_bearing
+
+CONTROLLERS = ('pid', 'lqr', 'mpc')
+
+
+def simulate(camera, controller, scenario, seed, duration, estimator):
+    pilot = Pilot(controller=controller, follow_xy=True)
+    s, nav = Simulation(), Navigation(estimator, seed)
+    queue, rows = deque(), []
+    for tick in range(round(duration/DT)):
+        t, d = s.time, s.data
+        xyz = d.qpos[:3]
+        if tick % 20 == 0 and not camera_off(scenario, t):
+            box = vest(camera.image(t, xyz, d.qpos[3:]))
+            observation = ((bearing(box, W, FOCAL), True, vertical_bearing(box, H, FOCAL, 'vest'))
+                           if box else (0., False, 0.))
+            queue.append((tick+10, t, observation))
+        while queue and queue[0][0] <= tick:
+            _, stamp, angles = queue.popleft()
+            pilot.observe(stamp, *angles)
+        state = nav.read(s, scenario)
+        motors = pilot.step(t, *state)
+        if not np.isfinite(motors).all() or not np.isfinite(xyz).all():
+            raise RuntimeError(f'Non-finite state at {t}s')
+        # Ground truth is for evaluation and rendering only in EKF mode.
+        actor = np.array([5., 3.1*np.sin(.42*t)])
+        lateral = xyz[1]-actor[1]
+        force = wind(scenario, t)
+        rows.append(dict(time_s=t, x_m=xyz[0], y_m=xyz[1], z_m=xyz[2],
+                         altitude_error_m=xyz[2]-pilot.height,
+                         distance_error_m=np.linalg.norm(xyz[:2]-actor)-4.,
+                         lateral_error_m=lateral, position_error_m=np.linalg.norm(xyz-state[0]),
+                         speed_m_s=np.linalg.norm(d.qvel[:2]), force_n=force, mode=pilot.mode,
+                         gps_fix=int(nav.sample.gps is not None), camera_on=int(not camera_off(scenario, t))))
+        s.advance(motors, force)
+    return rows
+
+
+def metrics(rows):
+    test = [r for r in rows if r['time_s'] >= 5.]
+    def rms(key):
+        return float(np.sqrt(np.mean([r[key]**2 for r in test])))
+    return dict(alt_rmse=rms('altitude_error_m'), range_rmse=rms('distance_error_m'),
+                lateral_rmse=rms('lateral_error_m'), nav_rmse=rms('position_error_m'),
+                peak_speed=max(r['speed_m_s'] for r in test),
+                follow_fraction=sum(r['mode']=='FOLLOW' for r in test)/len(test))
+
+
+def write_csv(path, rows):
+    with path.open('w', newline='', encoding='utf-8') as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def suite(out, names=NAMES, duration=16., seed=42, estimator='ekf'):
+    from .report import document
+    out.mkdir(exist_ok=True, parents=True)
+    results, traces = [], {}
+    cam = Camera()
+    try:
+        for name in names:
+            traces[name] = {}
+            for algorithm in CONTROLLERS:
+                rows = simulate(cam, algorithm, name, seed, duration, estimator)
+                result = dict(scenario=name, controller=algorithm, seed=seed, estimator=estimator,
+                              duration_s=duration, **metrics(rows))
+                results.append(result)
+                traces[name][algorithm] = rows[::5]
+                write_csv(out / f'{name}-{algorithm}.csv', rows)
+                print(f"{name:10s} {algorithm:3s} z={result['alt_rmse']:.3f} m "
+                      f"range={result['range_rmse']:.3f} m follow={result['follow_fraction']:.1%}",
+                      flush=True)
+    finally:
+        cam.close()
+    write_csv(out/'summary.csv', results)
+    (out/'summary.json').write_text(json.dumps(results, indent=2, allow_nan=False)+'\n')
+    (out/'index.html').write_text(document(results, traces), encoding='utf-8')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=Path('reports'))
+    parser.add_argument('--duration', type=float, default=16.)
+    parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--scenario', choices=[*NAMES, 'all'], default='all')
+    parser.add_argument('--estimator', choices=['truth', 'ekf'], default='ekf')
+    args = parser.parse_args()
+    if not np.isfinite(args.duration) or args.duration < 12. or args.seed < 0:
+        parser.error('Choose at least 12 seconds and a non-negative seed')
+    suite(args.out, NAMES if args.scenario == 'all' else [args.scenario],
+          args.duration, args.seed, args.estimator)
+
+
+if __name__ == '__main__':
+    main()

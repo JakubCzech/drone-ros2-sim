@@ -1,16 +1,32 @@
-"""Lockstep simulation: only advance when the current state's motor reply arrives."""
+"""Fixed-step dynamics, synthetic sensors and selectable navigation feedback."""
+from math import degrees, cos, radians
 from time import monotonic
 
+import numpy as np
 from builtin_interfaces.msg import Time
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rosgraph_msgs.msg import Clock
-from sensor_msgs.msg import Imu, JointState
+from sensor_msgs.msg import Imu, JointState, NavSatFix, NavSatStatus
 from std_msgs.msg import Header
 
 from .control import ROTORS, DT, rotation
+from .navigation import Navigation, GPS_STD, ANGLE_STD, ACC_STD, GYRO_STD
 from .ros import run, set_pose, vector
+from .scenarios import check, wind
 from .scene import Simulation
+
+
+def covariance(sigma):
+    return np.diag(np.broadcast_to(sigma, 3)**2).flatten().tolist()
+
+
+def odometry(stamp, position, quat, velocity, rates):
+    msg = Odometry(header=Header(stamp=stamp, frame_id='world'), child_frame_id='base_link')
+    set_pose(msg.pose.pose, position, quat)
+    msg.twist.twist.linear = vector(rotation(quat).T @ velocity)
+    msg.twist.twist.angular = vector(rates)
+    return msg
 
 
 class Simulator(Node):
@@ -18,9 +34,14 @@ class Simulator(Node):
         super().__init__('simulator')
         self.sim = Simulation()
         self.gust = float(self.declare_parameter('gust_newtons', .032).value)
+        self.scenario = check(self.declare_parameter('scenario', 'legacy').value)
+        self.nav = Navigation(self.declare_parameter('estimator', 'truth').value,
+                              self.declare_parameter('seed', 42).value)
         self.clock_pub = self.create_publisher(Clock, '/clock', 1)
         self.odom = self.create_publisher(Odometry, '/drone/odom', 1)
+        self.truth = self.create_publisher(Odometry, '/sim/truth', 1)
         self.imu = self.create_publisher(Imu, '/drone/imu', 1)
+        self.gps = self.create_publisher(NavSatFix, '/drone/gps', 1)
         self.create_subscription(JointState, '/drone/motors', self.motors, 1)
         self.pending = None
         self.last_sent = -1.
@@ -34,9 +55,8 @@ class Simulator(Node):
     def tick(self):
         s, d = self.sim, self.sim.data
         if self.pending is not None:
-            force = self.gust if 6.0 <= s.time % 12 < 6.4 else 0.
             try:
-                s.advance(self.pending, force)
+                s.advance(self.pending, wind(self.scenario, s.time, self.gust))
             except ValueError as exc:
                 self.get_logger().error(str(exc), throttle_duration_sec=2.)
             self.pending = None
@@ -44,20 +64,33 @@ class Simulator(Node):
             return
 
         self.last_sent = monotonic()
-        # Use a single state timestamp for sensor readings and the control reply.
         sec, ns = divmod(s.tick * round(DT * 1e9), 10**9)
         self.stamp = Time(sec=sec, nanosec=ns)
         self.clock_pub.publish(Clock(clock=self.stamp))
-        state = Odometry(header=Header(stamp=self.stamp, frame_id='world'),
-                         child_frame_id='base_link')
-        set_pose(state.pose.pose, d.qpos[:3], d.qpos[3:])
-        state.twist.twist.linear = vector(rotation(d.qpos[3:]).T @ d.qvel[:3])
-        state.twist.twist.angular = vector(d.qvel[3:])
+        self.truth.publish(odometry(self.stamp, d.qpos[:3], d.qpos[3:], d.qvel[:3], d.qvel[3:]))
+        state = odometry(self.stamp, *self.nav.read(s, self.scenario))
+        if self.nav.estimator == 'ekf':
+            p = self.nav.filter.P
+            axes = [0, 1, 2, 6, 7, 8]
+            state.pose.covariance = p[np.ix_(axes, axes)].flatten().tolist()
         self.odom.publish(state)
-        self.imu.publish(Imu(header=Header(stamp=self.stamp, frame_id='base_link'),
-                             orientation=state.pose.pose.orientation,
-                             angular_velocity=vector(d.sensor('gyro').data),
-                             linear_acceleration=vector(d.sensor('accel').data)))
+        sample = self.nav.sample
+        hdr = Header(stamp=self.stamp, frame_id='base_link')
+        imu = Imu(header=hdr, angular_velocity=vector(sample.gyro),
+                  linear_acceleration=vector(sample.accel),
+                  angular_velocity_covariance=covariance(GYRO_STD*sample.scale),
+                  linear_acceleration_covariance=covariance(ACC_STD*sample.scale),
+                  orientation_covariance=covariance(ANGLE_STD*sample.scale))
+        imu.orientation.w, imu.orientation.x, imu.orientation.y, imu.orientation.z = map(float, sample.orientation)
+        self.imu.publish(imu)
+        if sample.gps is not None:
+            east, north, up = sample.gps
+            self.gps.publish(NavSatFix(
+                header=hdr, status=NavSatStatus(status=0, service=1),
+                latitude=52. + degrees(north/6378137.),
+                longitude=16. + degrees(east/(6378137.*cos(radians(52.)))),
+                altitude=float(up), position_covariance=covariance(GPS_STD*sample.scale),
+                position_covariance_type=NavSatFix.COVARIANCE_TYPE_DIAGONAL_KNOWN))
 
 
 def main():

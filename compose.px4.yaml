@@ -1,0 +1,25 @@
+name: drone-lab-px4
+services:
+  px4:
+    image: ${PX4_IMAGE:-px4io/px4-sitl-gazebo:v1.18.0}
+    init: true
+    environment:
+      HEADLESS: "1"
+      PX4_SIM_MODEL: gz_x500
+      PX4_GZ_WORLD: default
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      GZ_IP: 127.0.0.1
+    entrypoint: ["/opt/px4-gazebo/bin/px4"]
+    command: ["-d"]
+    stop_grace_period: 15s
+  telemetry:
+    build: .
+    image: drone-lab:lyrical
+    init: true
+    network_mode: service:px4
+    depends_on: [px4]
+    working_dir: /lab
+    environment:
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-42}"
+      FASTDDS_BUILTIN_TRANSPORTS: UDPv4
+    command: ["ros2", "run", "drone_lab", "px4_telemetry"]

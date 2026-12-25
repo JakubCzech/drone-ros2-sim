@@ -20,7 +20,7 @@ class Flight(Node):
             floating_point_range=[FloatingPointRange(
                 from_value=MIN_DISTANCE, to_value=MAX_DISTANCE, step=0.)]))
         height = self.declare_parameter('height', 2.6, ParameterDescriptor(read_only=True))
-        self.pilot = Pilot(height.value)
+        self.pilot = Pilot(height.value, controller=self.declare_parameter('controller', 'pd').value)
         self.motors = self.create_publisher(JointState, '/drone/motors', 1)
         self.mode = self.create_publisher(String, '/flight/mode', 1)
         self.goal = self.create_publisher(PointStamped, '/flight/estimate', 1)

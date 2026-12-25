@@ -3,12 +3,14 @@
 ## Założenia
 
 - [ROS 2 Lyrical Luth](https://docs.ros.org/en/lyrical/Releases.html), Ubuntu 26.04, Python 3.14. Obraz bazowy `ros:lyrical-ros-base`.
-- Model inspirowany [Bitcraze Crazyflie 2.x](https://www.bitcraze.io/products/crazyflie-2-1/) z parametrami [CF2X](https://github.com/utiasDSL/gym-pybullet-drones/blob/main/gym_pybullet_drones/assets/cf2x.urdf). Geometria MJCF jest uproszczona. Nie uwzględnia masy kamery, baterii rozładowującej się w czasie, szumu, turbulencji od śmigieł ani deformacji ramy.
+- Model inspirowany [Bitcraze Crazyflie 2.x](https://www.bitcraze.io/products/crazyflie-2-1/) z parametrami [CF2X](https://github.com/utiasDSL/gym-pybullet-drones/blob/main/gym_pybullet_drones/assets/cf2x.urdf). Geometria MJCF jest uproszczona. Nie uwzględnia masy kamery, baterii rozładowującej się w czasie, turbulencji od śmigieł ani deformacji ramy.
 - Masa 27 g, odległość środka od wirnika 39,7 mm, bezwładność diagonalna [1,4, 1,4, 2,17] × 10⁻⁵ kg·m². Ciąg pojedynczego wirnika F = 3,16 × 10⁻¹⁰ × RPM² N. Limit 0,149 N. Moment reakcyjny ±0,02512658 × F N·m. Przyjęta stała czasowa obrotów 18 ms.
 - [MuJoCo](https://mujoco.readthedocs.io/) integruje ruch bryły metodą RK4 z krokiem 2 ms. Co pięć kroków wysyłany jest stan. Symulator czeka na komendę z identycznym znacznikiem czasu i ponawia stan po 50 ms bez odpowiedzi. Pauza sterownika zamraża czas fizyki. Dla drona fizycznego wymagany jest odrębny mechanizm awaryjny.
 - [Sterownik](../drone_lab/control.py) działa w czasie symulacji z częstotliwością 100 Hz. Regulator pozycji wyznacza ciąg i pochylenia, a regulator orientacji wyznacza momenty. Odwrotna macierz alokacji wylicza cztery ciągi. Model wykorzystuje prędkości wirników w rad/s. Przy obciążeniu CPU czas symulacji może płynąć wolniej niż rzeczywisty.
-- Kamera otworkowa ma rozdzielczość 480 × 320, pionowe pole widzenia 55°, pochylenie −15° i nominalnie 10 klatek/s. Postać jest kinematyczna i nie oddziałuje z dronem. Brak kontaktu z postacią i idealna odometria ograniczają realizm eksperymentu.
+- Kamera otworkowa ma rozdzielczość 480 × 320, pionowe pole widzenia 55°, pochylenie −15° i nominalnie 10 klatek/s. Postać jest kinematyczna i nie oddziałuje z dronem. Kamera korzysta z rzeczywistej pozy symulatora. W scenariuszach blackout i combined przez 2 s nie publikuje klatek.
 - Wagi [YOLOX-S z OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/object_detection_yolox) są pobierane podczas budowy, weryfikowane i przechowywane w obrazie. Wnioskowanie jest lokalne. Patrz [licencja modelu](https://github.com/opencv/opencv_zoo/blob/main/models/object_detection_yolox/LICENSE).
+
+[Opis regulatorów, szumów i EKF](experiments.md) zawiera parametry wariantów. Interfejsy odrębnego symulatora opisano w [instrukcji PX4](px4.md).
 
 ## Konwencje ROS
 
@@ -17,8 +19,10 @@ Układ świata ma oś Z w górę. Dron startuje wzdłuż +X. Układ bryły ma os
 | Temat | Typ | Znaczenie |
 |---|---|---|
 | /clock | rosgraph_msgs/Clock | Czas symulacji |
-| /drone/odom | nav_msgs/Odometry | Poza w world, prędkości w base_link |
-| /drone/imu | sensor_msgs/Imu | Orientacja, żyroskop i akcelerometr w środku bryły |
+| /drone/odom | nav_msgs/Odometry | Poza w world, prędkości w base_link, źródło truth lub ekf |
+| /sim/truth | nav_msgs/Odometry | Rzeczywisty stan symulatora do renderowania i oceny |
+| /drone/gps | sensor_msgs/NavSatFix | Syntetyczny pomiar GPS 10 Hz, może zanikać |
+| /drone/imu | sensor_msgs/Imu | Zaszumiona orientacja, żyroskop i akcelerometr w środku bryły |
 | /drone/motors | sensor_msgs/JointState | Pole velocity w rad/s, kolejność fl, rl, rr, fr. Dodatnie wartości oznaczają moduły prędkości |
 | /camera/image_raw | sensor_msgs/Image | rgb8, reliable, kolejka 2 |
 | /camera/camera_info | sensor_msgs/CameraInfo | Parametry wewnętrzne, bez dystorsji, best effort |

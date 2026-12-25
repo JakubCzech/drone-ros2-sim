@@ -14,13 +14,14 @@ services:
   simulator:
     <<: *node
     build: .
-    command: ["ros2", "run", "drone_lab", "simulator", "--ros-args", "-p", "gust_newtons:=${GUST_N:-0.032}"]
+    command: ["ros2", "run", "drone_lab", "simulator", "--ros-args", "-p", "gust_newtons:=${GUST_N:-0.032}",
+              "-p", "scenario:=${SCENARIO:-legacy}", "-p", "estimator:=${ESTIMATOR:-truth}", "-p", "seed:=${SEED:-42}"]
   flight:
     <<: *node
-    command: ["ros2", "run", "drone_lab", "flight", "--ros-args", "-p", "tracking:=${TRACKING:-true}", "-p", "height:=${HEIGHT_M:-2.6}", "-p", "follow_xy:=${FOLLOW_XY:-false}", "-p", "distance:=${DISTANCE_M:-4.0}"]
+    command: ["ros2", "run", "drone_lab", "flight", "--ros-args", "-p", "tracking:=${TRACKING:-true}", "-p", "height:=${HEIGHT_M:-2.6}", "-p", "follow_xy:=${FOLLOW_XY:-false}", "-p", "distance:=${DISTANCE_M:-4.0}", "-p", "controller:=${CONTROLLER:-pd}"]
   camera:
     <<: *node
-    command: ["ros2", "run", "drone_lab", "camera"]
+    command: ["ros2", "run", "drone_lab", "camera", "--ros-args", "-p", "scenario:=${SCENARIO:-legacy}"]
   tracker:
     <<: *node
     command: ["ros2", "run", "drone_lab", "tracker", "--ros-args", "-p", "detector:=${DETECTOR:-vest}"]
@@ -33,4 +34,9 @@ services:
     profiles: [record]
     volumes: ["./bags:/bags"]
     working_dir: /bags
-    command: ["ros2", "bag", "record", "--topics", "/clock", "/drone/odom", "/drone/imu", "/drone/motors", "/camera/image_raw", "/camera/camera_info", "/vision/target", "/flight/mode", "/flight/distance", "/flight/estimate", "/vision/overlay/compressed"]
+    command: ["ros2", "bag", "record", "--topics", "/clock", "/sim/truth", "/drone/gps", "/drone/odom", "/drone/imu", "/drone/motors", "/camera/image_raw", "/camera/camera_info", "/vision/target", "/flight/mode", "/flight/distance", "/flight/estimate", "/vision/overlay/compressed"]
+  experiment:
+    <<: *node
+    profiles: [report]
+    volumes: ["./reports:/reports"]
+    command: ["ros2", "run", "drone_lab", "experiment", "--out", "/reports", "--seed", "${SEED:-42}"]

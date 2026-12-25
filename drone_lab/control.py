@@ -4,7 +4,8 @@ from math import atan2, cos, sin, sqrt
 
 import numpy as np
 
-from .follow import Follower, TIMEOUT, locate
+from .follow import Follower, TIMEOUT, limit, locate
+from .regulators import Controller
 
 MASS = 0.027
 G = 9.81
@@ -41,7 +42,8 @@ def euler(r):
 
 
 class Pilot:
-    def __init__(self, height=2.6, tracking=True, follow_xy=False, distance=4.):
+    def __init__(self, height=2.6, tracking=True, follow_xy=False, distance=4., controller='pd'):
+        self.regulator = Controller(controller, DT)
         self.height = height
         self.tracking = tracking
         self.observed_at = None
@@ -68,7 +70,7 @@ class Pilot:
         if self.previous == t:
             return self.command
         if self.previous is not None and t < self.previous:
-            self.__init__(self.height, self.tracking, self.follow_xy, self.follower.distance)
+            self.__init__(self.height, self.tracking, self.follow_xy, self.follower.distance, self.regulator.name)
         self.previous = t
         r = rotation(quat)
         roll, pitch, yaw = euler(r)
@@ -99,7 +101,23 @@ class Pilot:
                 self.processed_at = self.observed_at
         else:
             follow.stop(xy, speed)
-        ax, ay = follow.acceleration(t, xy, speed)
+        if self.regulator.name == 'pd':
+            ax, ay = follow.acceleration(t, xy, speed)
+        else:
+            point, feed = follow.reference(t, xy, speed)
+            if (self.mode == 'FOLLOW') != follow.locked:
+                self.regulator.reset_xy()
+            error = np.array([*(point - xy), altitude-position[2]])
+            dv = np.array([*(feed - speed), -velocity[2]])
+            acceleration = self.regulator.command(error, dv, follow.locked)
+            lateral = acceleration[:2]
+            if follow.locked:
+                # A common velocity envelope reduces overshoot as the target turns.
+                preview = .30
+                bounded = limit(speed + preview*lateral, 1.65)
+                lateral = (bounded - speed)/preview
+            ax, ay = limit(lateral, 1.45 if follow.locked else 2.4)
+            az = acceleration[2]
         if follow.locked:
             dx, dy = follow.goal - xy
             delta = atan2(dy, dx) - yaw

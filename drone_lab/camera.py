@@ -5,6 +5,7 @@ from sensor_msgs.msg import Image, CameraInfo
 from std_msgs.msg import Header
 
 from .ros import raw_image, run, seconds, unpack
+from .scenarios import camera_off, check
 from .scene import Camera, FOCAL, W, H
 
 
@@ -12,18 +13,21 @@ class CameraNode(Node):
     def __init__(self):
         super().__init__('camera')
         self.camera = Camera()
+        self.scenario = check(self.declare_parameter('scenario', 'legacy').value)
         self.last = None
         self.declare_parameter('hidden', False)
         qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.frames = self.create_publisher(Image, '/camera/image_raw', 2)
         self.info = self.create_publisher(CameraInfo, '/camera/camera_info', qos)
-        self.create_subscription(Odometry, '/drone/odom', self.capture, qos)
+        self.create_subscription(Odometry, '/sim/truth', self.capture, qos)
 
     def capture(self, msg):
         t = seconds(msg)
         if self.last is not None and 0 <= t - self.last < .099:
             return
         self.last = t
+        if camera_off(self.scenario, t):
+            return
         pos, q, _, _ = unpack(msg)
         rgb = self.camera.image(t, pos, q, self.get_parameter('hidden').value)
         hdr = Header(stamp=msg.header.stamp, frame_id='camera_optical')
