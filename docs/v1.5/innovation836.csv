@@ -1,0 +1,9 @@
+sampling,received_s,exposure_s,point_valid,innovation_m,gate_m,was_locked,locked
+feedback,10.24,10.0,True,,,False,False
+feedback,10.34,10.1,True,0.3245908429107978,1.0149999999999995,False,True
+feedback,10.74,10.5,True,1.041736081736093,1.5100000000000007,True,True
+feedback,10.99,10.75,True,0.11918725460266992,1.2625,True,True
+feedback,11.24,11.0,True,0.14144579605370305,1.2625,True,True
+feedback,11.49,11.25,True,0.1442558964973886,1.2625,True,True
+feedback,11.74,11.5,True,0.21032662336501978,1.2625,True,True
+feedback,11.99,11.75,True,0.32750648795780435,1.2625,True,True

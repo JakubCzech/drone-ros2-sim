@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="498" viewBox="0 0 1100 498" role="img" aria-labelledby="title desc">
+<title id="title">Dwie decyzje kamery przy chwilowym zniknięciu postaci</title>
+<desc id="desc">Przy 140 ms opóźnienia wynik drugiej klatki dociera w 240 ms, więc kamera zachowuje trzecią klatkę. Przy 150 ms wynik dociera po decyzji, co wydłuża powrót do FOLLOW z 640 do 900 ms.</desc>
+<rect width="1100" height="498" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34" y="45" text-anchor="start" fill="#132F45" font-size="27" font-weight="bold">Dlaczego 10 ms opóźnienia wydłuża powrót o 260 ms?</text>
+<text x="34" y="77" text-anchor="start" fill="#435F74" font-size="18" font-weight="normal">Pierwsza klatka zawiera postać. Druga jest pusta. Kamera wybiera, czy zrobić zdjęcie po 250 ms.</text>
+<text x="34" y="130" text-anchor="start" fill="#435F74" font-size="16" font-weight="bold">Opóźnienie</text>
+<text x="779" y="130" text-anchor="start" fill="#435F74" font-size="16" font-weight="bold">Klatka po 250 ms</text>
+<text x="967" y="130" text-anchor="start" fill="#435F74" font-size="16" font-weight="bold">FOLLOW</text>
+<text x="210" y="130" text-anchor="middle" fill="#435F74" font-size="15" font-weight="normal">0 ms</text>
+<path d="M210 143 L210 402" stroke="#E3EBF0" stroke-width="1"/>
+<text x="310" y="130" text-anchor="middle" fill="#435F74" font-size="15" font-weight="normal">50 ms</text>
+<path d="M310 143 L310 402" stroke="#E3EBF0" stroke-width="1"/>
+<text x="410" y="130" text-anchor="middle" fill="#435F74" font-size="15" font-weight="normal">100 ms</text>
+<path d="M410 143 L410 402" stroke="#E3EBF0" stroke-width="1"/>
+<text x="510" y="130" text-anchor="middle" fill="#435F74" font-size="15" font-weight="normal">150 ms</text>
+<path d="M510 143 L510 402" stroke="#E3EBF0" stroke-width="1"/>
+<text x="610" y="130" text-anchor="middle" fill="#435F74" font-size="15" font-weight="normal">200 ms</text>
+<path d="M610 143 L610 402" stroke="#E3EBF0" stroke-width="1"/>
+<text x="710" y="130" text-anchor="middle" fill="#132F45" font-size="15" font-weight="bold">250 ms</text>
+<path d="M710 143 L710 402" stroke="#E3EBF0" stroke-width="1"/>
+<path d="M34 143 L1066 143" stroke="#BCCDD6" stroke-width="1"/>
+<path d="M34 273 L1066 273" stroke="#D7E2EA" stroke-width="1"/>
+<path d="M34 403 L1066 403" stroke="#BCCDD6" stroke-width="1"/>
+<path d="M710 144 V402" stroke="#172D40" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="34" y="214" text-anchor="start" fill="#132F45" font-size="24" font-weight="bold">140 ms</text>
+<path d="M210 194 L490 194" stroke="#006F5B" stroke-width="4"/>
+<circle cx="210" cy="194" r="6" fill="white" stroke="#006F5B" stroke-width="3"/>
+<circle cx="490" cy="194" r="7" fill="#006F5B"/>
+<text x="222" y="181" text-anchor="start" fill="#006F5B" font-size="16" font-weight="bold">Wykryto</text>
+<text x="490" y="181" text-anchor="end" fill="#006F5B" font-size="16" font-weight="bold">140 ms</text>
+<path d="M410 244 L690 244" stroke="#A03E12" stroke-width="4"/>
+<circle cx="410" cy="244" r="6" fill="white" stroke="#A03E12" stroke-width="3"/>
+<circle cx="690" cy="244" r="7" fill="#A03E12"/>
+<text x="422" y="231" text-anchor="start" fill="#A03E12" font-size="16" font-weight="bold">Brak postaci</text>
+<text x="690" y="231" text-anchor="end" fill="#A03E12" font-size="16" font-weight="bold">240 ms</text>
+<text x="779" y="200" text-anchor="start" fill="#132F45" font-size="18" font-weight="bold">Zachowana</text>
+<text x="779" y="228" text-anchor="start" fill="#435F74" font-size="15" font-weight="normal">Wynik już znany</text>
+<text x="967" y="214" text-anchor="start" fill="#006F5B" font-size="21" font-weight="bold">640 ms</text>
+<text x="34" y="344" text-anchor="start" fill="#132F45" font-size="24" font-weight="bold">150 ms</text>
+<path d="M210 324 L510 324" stroke="#006F5B" stroke-width="4"/>
+<circle cx="210" cy="324" r="6" fill="white" stroke="#006F5B" stroke-width="3"/>
+<circle cx="510" cy="324" r="7" fill="#006F5B"/>
+<text x="222" y="311" text-anchor="start" fill="#006F5B" font-size="16" font-weight="bold">Wykryto</text>
+<text x="510" y="311" text-anchor="end" fill="#006F5B" font-size="16" font-weight="bold">150 ms</text>
+<path d="M410 374 L710 374" stroke="#A03E12" stroke-width="4"/>
+<circle cx="410" cy="374" r="6" fill="white" stroke="#A03E12" stroke-width="3"/>
+<circle cx="710" cy="374" r="7" fill="#A03E12"/>
+<text x="422" y="361" text-anchor="start" fill="#A03E12" font-size="16" font-weight="bold">Brak postaci</text>
+<text x="710" y="361" text-anchor="end" fill="#A03E12" font-size="16" font-weight="bold">250 ms</text>
+<text x="779" y="330" text-anchor="start" fill="#132F45" font-size="18" font-weight="bold">Pominięta</text>
+<text x="779" y="358" text-anchor="start" fill="#435F74" font-size="15" font-weight="normal">Wynik za późno</text>
+<text x="967" y="344" text-anchor="start" fill="#A03E12" font-size="21" font-weight="bold">900 ms</text>
+<circle cx="40" cy="438" r="6" fill="white" stroke="#435F74" stroke-width="3"/><circle cx="190" cy="438" r="7" fill="#435F74"/>
+<text x="59" y="444" text-anchor="start" fill="#435F74" font-size="16" font-weight="normal">Ekspozycja</text>
+<text x="209" y="444" text-anchor="start" fill="#435F74" font-size="16" font-weight="normal">Odbiór wyniku</text>
+<text x="402" y="444" text-anchor="start" fill="#435F74" font-size="16" font-weight="normal">W tym samym kroku symulator najpierw decyduje, potem odbiera wynik.</text>
+<text x="34" y="478" text-anchor="start" fill="#435F74" font-size="15" font-weight="normal">MuJoCo  ·  CF2X  ·  tryb feedback  ·  mediana z trzech ziaren  ·  czas od wznowienia obrazu do stabilnego FOLLOW</text>
+</g></svg>

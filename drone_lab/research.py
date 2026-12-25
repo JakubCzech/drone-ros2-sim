@@ -54,9 +54,9 @@ def flight(job):
                 **case, **m, min_distance=closest, violation=violation, score=score)
 
 
-def run_batch(pool, jobs, out):
+def run_batch(pool, jobs, out, run=flight):
     rows = []
-    for i, row in enumerate(pool.map(flight, jobs), 1):
+    for i, row in enumerate(pool.map(run, jobs), 1):
         rows.append(row)
         if i % 12 == 0 or i == len(jobs):
             print(f'{out.name} {i}/{len(jobs)}', flush=True)

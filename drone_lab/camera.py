@@ -1,3 +1,6 @@
+from math import isfinite
+
+from geometry_msgs.msg import Vector3Stamped
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
@@ -21,11 +24,23 @@ class CameraNode(Node):
         qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.frames = self.create_publisher(Image, '/camera/image_raw', 2)
         self.info = self.create_publisher(CameraInfo, '/camera/camera_info', qos)
+        if self.schedule.policy == 'feedback':
+            self.create_subscription(Vector3Stamped, '/vision/target', self.observe, 2)
         self.create_subscription(Odometry, '/sim/truth', self.capture, qos)
+
+    def observe(self, msg):
+        v = msg.vector
+        if (msg.header.frame_id == 'camera_optical' and
+                msg.header.stamp.nanosec % round(DT*1e9) == 0 and
+                all(map(isfinite, (v.x, v.y, v.z)))):
+            self.schedule.observe(round(seconds(msg)/DT), v.z > .5)
 
     def capture(self, msg):
         t = seconds(msg)
-        if not self.schedule.capture(round(t/DT), not camera_off(self.scenario, t)):
+        capture = self.schedule.capture(round(t/DT), not camera_off(self.scenario, t))
+        if self.schedule.decision:
+            self.get_logger().info(f'RGB at {t:.2f}s: {self.schedule.decision}, capture={capture}')
+        if not capture:
             return
         pos, q, _, _ = unpack(msg)
         rgb = self.camera.image(t, pos, q, self.get_parameter('hidden').value)

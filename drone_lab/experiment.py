@@ -42,6 +42,8 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
             queue.append((tick+delay_ticks, t, observation))
         while queue and queue[0][0] <= tick:
             _, stamp, angles = queue.popleft()
+            # Capture precedes delivery, including at the exact decision deadline.
+            schedule.observe(round(stamp/DT), angles[1])
             pilot.observe(stamp, *angles)
         state = nav.read(s, scenario)
         motors = pilot.step(t, *state)
@@ -59,6 +61,8 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
                          gps_fix=int(nav.sample.gps is not None), camera_on=int(not offline),
                          captured=int(captured), observed_at_s=pilot.observed_at,
                          height_ok=pilot.height_ok, visible=bool(pilot.following)))
+        if sampling == 'feedback':
+            rows[-1]['cadence_decision'] = schedule.decision
         ekf = nav.filter
         if ekf is not None:
             rows[-1].update(estimate_error_z_m=state[0][2]-xyz[2],

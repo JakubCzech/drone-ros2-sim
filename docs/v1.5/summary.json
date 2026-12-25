@@ -1,0 +1,144 @@
+{
+  "fixed": {
+    "flights": 108,
+    "recovered": 108,
+    "median_recovery_s": 0.62,
+    "max_recovery_s": 0.99,
+    "frames": 4320,
+    "violations": 0,
+    "gate_breaches": 0,
+    "min_distance": 3.1965007241281946,
+    "range_rmse": 0.4076595668695199,
+    "alt_rmse": 0.16072538630379454,
+    "follow_fraction": 0.653531746031746,
+    "hidden_0ms": {
+      "recovered": 27,
+      "median_s": 0.37
+    },
+    "hidden_80ms": {
+      "recovered": 27,
+      "median_s": 0.62
+    },
+    "hidden_200ms": {
+      "recovered": 27,
+      "median_s": 0.62
+    },
+    "hidden_360ms": {
+      "recovered": 27,
+      "median_s": 0.87
+    },
+    "feedback_vs_this": {
+      "matched": 108,
+      "faster": 52,
+      "slower": 1,
+      "mean_delta_s": -0.09398148148148149,
+      "worse_range": 10
+    }
+  },
+  "pair": {
+    "flights": 108,
+    "recovered": 108,
+    "median_recovery_s": 0.79,
+    "max_recovery_s": 0.99,
+    "frames": 4320,
+    "violations": 0,
+    "gate_breaches": 0,
+    "min_distance": 3.1965007241281946,
+    "range_rmse": 0.40819150627616957,
+    "alt_rmse": 0.16071183607925627,
+    "follow_fraction": 0.6492063492063492,
+    "hidden_0ms": {
+      "recovered": 27,
+      "median_s": 0.22
+    },
+    "hidden_80ms": {
+      "recovered": 27,
+      "median_s": 0.62
+    },
+    "hidden_200ms": {
+      "recovered": 27,
+      "median_s": 0.87
+    },
+    "hidden_360ms": {
+      "recovered": 27,
+      "median_s": 0.87
+    },
+    "feedback_vs_this": {
+      "matched": 108,
+      "faster": 54,
+      "slower": 0,
+      "mean_delta_s": -0.125,
+      "worse_range": 15
+    }
+  },
+  "burst": {
+    "flights": 108,
+    "recovered": 108,
+    "median_recovery_s": 0.54,
+    "max_recovery_s": 0.99,
+    "frames": 4428,
+    "violations": 0,
+    "gate_breaches": 0,
+    "min_distance": 3.1965007241281946,
+    "range_rmse": 0.4003096152961033,
+    "alt_rmse": 0.160700340751657,
+    "follow_fraction": 0.6673941798941799,
+    "hidden_0ms": {
+      "recovered": 27,
+      "median_s": 0.22
+    },
+    "hidden_80ms": {
+      "recovered": 27,
+      "median_s": 0.37
+    },
+    "hidden_200ms": {
+      "recovered": 27,
+      "median_s": 0.62
+    },
+    "hidden_360ms": {
+      "recovered": 27,
+      "median_s": 0.87
+    },
+    "feedback_vs_this": {
+      "matched": 108,
+      "faster": 0,
+      "slower": 1,
+      "mean_delta_s": 0.0023148148148148147,
+      "worse_range": 16
+    }
+  },
+  "feedback": {
+    "flights": 108,
+    "recovered": 108,
+    "median_recovery_s": 0.54,
+    "max_recovery_s": 0.99,
+    "frames": 4401,
+    "violations": 0,
+    "gate_breaches": 0,
+    "min_distance": 3.1965007241281946,
+    "range_rmse": 0.40089330554497205,
+    "alt_rmse": 0.1607016467903138,
+    "follow_fraction": 0.667063492063492,
+    "decisions": {
+      "both_positive": 18,
+      "first_negative": 81,
+      "first_only": 9
+    },
+    "hidden_0ms": {
+      "recovered": 27,
+      "median_s": 0.22
+    },
+    "hidden_80ms": {
+      "recovered": 27,
+      "median_s": 0.37
+    },
+    "hidden_200ms": {
+      "recovered": 27,
+      "median_s": 0.62
+    },
+    "hidden_360ms": {
+      "recovered": 27,
+      "median_s": 0.87
+    }
+  }
+}

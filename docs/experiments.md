@@ -96,9 +96,12 @@ W MuJoCo parametr `CAMERA_CADENCE` wybiera sposób pobierania klatek. Domyślny 
 | `fixed` | 0, 250, 500, 750 |
 | `pair` | 0, 100, 500, 750 |
 | `burst` | 0, 100, 250, 500, 750 |
+| `feedback` | 0, 100, opcjonalnie 250, 500, 750 |
+
+W trybie `feedback` kamera odbiera z `/vision/target` wyniki dla dwóch pierwszych ekspozycji. Pomija klatkę po 250 ms, jeśli pierwsza detekcja jest dodatnia i nie odebrano ujemnego wyniku drugiej. Gdy brakuje pierwszej odpowiedzi, wykonuje zdjęcie. W dzienniku kamery pole `capture` pokazuje decyzję podjętą w terminie. Sterownik nadal niezależnie wymaga dwóch obserwacji i prawidłowej wysokości. Wariant jest eksperymentalny. Jeśli postać znika na drugiej klatce, powrót może trwać dłużej niż przy równych odstępach.
 
 ```bash
-CAMERA_CADENCE=pair SCENARIO=baro_mid_up ESTIMATOR=ekf_guard SEED=714 \
+CAMERA_CADENCE=feedback SCENARIO=baro_mid_up ESTIMATOR=ekf_guard SEED=836 \
   FOLLOW_XY=true CONTROLLER=pid PID_SCALES=0.85,0.70,1.20 \
   docker compose -f compose.compact.yaml up --build -d
 ./lab --compact ros2 topic echo /camera/image_raw --field header.stamp
@@ -106,7 +109,9 @@ CAMERA_CADENCE=pair SCENARIO=baro_mid_up ESTIMATOR=ekf_guard SEED=714 \
 docker compose -f compose.compact.yaml down
 ```
 
-Panel i węzły na żywo zależą od obciążenia procesora i DDS. Znaczniki kolejnych obrazów pokazują odstępy lepiej niż średnia częstotliwość. Przerwa w dostawie obrazu różni się od braku postaci na odebranych klatkach. Harmonogram reaguje na pierwszą sytuację. [Porównanie wariantów i próby z niewidoczną postacią](v1.4/README.md) można powtórzyć przez `make benchmark-recovery JOBS=4`. Standardowa seria `experiment` nadal pracuje przy 5 Hz.
+Panel i węzły na żywo zależą od obciążenia procesora i DDS. Znaczniki kolejnych obrazów pokazują odstępy lepiej niż średnia częstotliwość. Jeśli węzeł przegapi termin decyzji, pobiera spóźnioną klatkę bez próby odtwarzania pominiętych ekspozycji. Przerwa w dostawie obrazu uruchamia zmianę harmonogramu. Sam brak postaci na kolejnych klatkach jej nie uruchamia.
+
+Wariant na żywo nie narzuca sztucznego opóźnienia detektora. Powtarzalne warunki z [porównania czterech harmonogramów](v1.5/README.md) odtwarza `make benchmark-feedback JOBS=4`, a [wcześniejsze trzy harmonogramy](v1.4/README.md) odtwarza `make benchmark-recovery JOBS=4`. Standardowa seria `experiment` nadal pracuje przy 5 Hz.
 
 ### Regulatory translacji
 

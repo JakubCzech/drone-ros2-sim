@@ -61,21 +61,30 @@ def recovery(trace, end):
                 confirmation_s=None if lock is None else round(lock-ready, 2))
 
 
-def flight(job, *, trace_dir=None, hide_s=0.):
+def flight(job, *, trace_dir=None, hide_s=0., hide_after_s=0., delay_ticks=None):
     seed, scenario, sampling, gap = job
     case = dict(research.conditions(seed), scenario=scenario)
-    occlusion = (gap[1], gap[1]+hide_s) if hide_s else None
+    if delay_ticks is not None:
+        case['delay_ticks'] = delay_ticks
+    start = gap[1]+hide_after_s
+    occlusion = (start, start+hide_s) if hide_s else None
     trace = simulate(research.worker_camera(), 'pid', duration=12., estimator='ekf_guard',
                      gains=research.BASELINE_PID, period=25, blackout=gap, sampling=sampling,
                      occlusion=occlusion, **case)
     if trace_dir is not None:
         write_csv(trace_dir/f'{scenario}-{sampling}-{gap[0]:g}.csv', trace)
-    return dict(**case, sampling=sampling, off_s=gap[0], on_s=gap[1],
-                frames=sum(r['captured'] for r in trace),
-                height_blocked_s=round(DT*sum(not r['height_ok'] for r in trace if r['time_s'] >= 5.), 2),
-                gate_breaches=sum(not r['height_ok'] and r['mode']=='FOLLOW' for r in trace),
-                alarm_s=next((r['time_s'] for r in trace if r['baro_alarm']), None),
-                **recovery(trace, gap[1]), **diagnostics(trace))
+    result = dict(**case, sampling=sampling, off_s=gap[0], on_s=gap[1],
+                  frames=sum(r['captured'] for r in trace),
+                  height_blocked_s=round(DT*sum(not r['height_ok'] for r in trace if r['time_s'] >= 5.), 2),
+                  gate_breaches=sum(not r['height_ok'] and r['mode']=='FOLLOW' for r in trace),
+                  alarm_s=next((r['time_s'] for r in trace if r['baro_alarm']), None),
+                  **recovery(trace, gap[1]), **diagnostics(trace))
+    if sampling == 'feedback':
+        decisions = [r['cadence_decision'] for r in trace if r['cadence_decision']]
+        if len(decisions) != 1:
+            raise ValueError(f'Expected one feedback decision for {job}, got {decisions}')
+        result['decision'] = decisions[0]
+    return result
 
 
 def occlusion_flight(job):
