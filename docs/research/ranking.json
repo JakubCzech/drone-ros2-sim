@@ -1,0 +1,32 @@
+[
+  {
+    "controller": "mpc",
+    "flights": 72,
+    "violations": 0,
+    "score": 1.3347798989562802,
+    "range_rmse": 0.4426234282420272,
+    "lateral_rmse": 1.668547849933186,
+    "alt_rmse": 0.07308295108477497,
+    "follow_fraction": 0.8690476190476191
+  },
+  {
+    "controller": "lqr",
+    "flights": 72,
+    "violations": 0,
+    "score": 1.3818437126816314,
+    "range_rmse": 0.4474942684521446,
+    "lateral_rmse": 1.803116805359873,
+    "alt_rmse": 0.06723588485229262,
+    "follow_fraction": 0.8689484126984127
+  },
+  {
+    "controller": "pid",
+    "flights": 72,
+    "violations": 1,
+    "score": 1.0877310642345484,
+    "range_rmse": 0.269953137992529,
+    "lateral_rmse": 1.147376537821614,
+    "alt_rmse": 0.07059421111224244,
+    "follow_fraction": 0.86875
+  }
+]

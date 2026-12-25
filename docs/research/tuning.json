@@ -1,0 +1,15 @@
+{
+  "candidate": [
+    0.85,
+    0.7,
+    1.2
+  ],
+  "baseline_score": 1.268361523780646,
+  "candidate_score": 0.9300605310647349,
+  "accepted": true,
+  "selected": [
+    0.85,
+    0.7,
+    1.2
+  ]
+}

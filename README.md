@@ -1,12 +1,35 @@
 # Drone ROS 2 Sim
 
-Laboratorium stabilizacji lotu i śledzenia jednej osoby w symulacji 3D. Dron startuje i osiąga 2,6 m. Domyślnie utrzymuje pozycję i obraca się w kierunku idącej postaci. W trybie **FOLLOW** leci równolegle do niej, utrzymując zadany odstęp w osi X świata. Co 12 s boczny podmuch sprawdza reakcję regulatora.
+Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D. W domyślnym wariancie MuJoCo dron startuje i osiąga 2,6 m. Domyślnie utrzymuje pozycję i obraca się w kierunku idącej postaci. W trybie **FOLLOW** leci równolegle do niej, utrzymując zadany odstęp w osi X świata. Co 12 s boczny podmuch sprawdza reakcję regulatora.
 
 **ROS 2 Lyrical Luth LTS • MuJoCo 3.8.1 • Crazyflie 2.x • OpenCV DNN • Docker Compose**
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 0.3.0
+## Wersja 1.0.0
+
+Dwa warianty służą do różnych eksperymentów. MuJoCo pozwala porównać regulatory w tych samych warunkach. X500 w Gazebo korzysta z autopilota PX4 SITL, RGB-D i LiDAR-u. [Instrukcja profilu badawczego i opis testów](docs/research.md).
+
+| Cel | Jak uruchomić |
+|---|---|
+| X500 z automatycznym startem, śledzeniem, powrotem i lądowaniem w symulacji | `DWELL_S=25 make research`, potem [panel](http://127.0.0.1:8080) i `make research-down` |
+| Testy i sześć lotów regresyjnych | `make ci` |
+| Dobór mnożników PID | `make tune` |
+| Pełny eksperyment na CPU | `make benchmark-full JOBS=3` |
+
+### Wyniki z MuJoCo
+
+W serii 216 lotów każdy regulator przeszedł te same 72 przypadki. Mniejsza liczba lotów z naruszeniem ma pierwszeństwo przed średnią karą. [Pobierz raport HTML](docs/research/index.html) i otwórz go lokalnie. Dane są też dostępne w [CSV](docs/research/flights.csv) i [JSON](docs/research/ranking.json).
+
+| Regulator | Naruszenia | RMSE wysokości [m] | RMSE odstępu [m] |
+|---|---:|---:|---:|
+| MPC | 0 | 0,073 | 0,443 |
+| LQR | 0 | 0,067 | 0,447 |
+| PID po strojeniu | 1 | 0,071 | 0,270 |
+
+W próbie 316 PID zmniejszył odstęp poziomy do 2,775 m przy limicie 3 m. [Strojenie](docs/research/tuning.json) obejmowało wcześniej 24 loty treningowe i 8 walidacyjnych. Wartość accepted odnosi się do walidacji. Mnożniki pozostają eksperymentalne. Nie zmieniono domyślnego regulatora.
+
+### Pozostałe profile
 
 | Cel | Jak uruchomić |
 |---|---|

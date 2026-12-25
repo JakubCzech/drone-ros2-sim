@@ -1,5 +1,6 @@
 """Paired CPU MuJoCo flights, rendered RGB observations and EKF navigation."""
 import argparse
+import csv
 import atexit
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
@@ -39,7 +40,7 @@ def flight(job):
                      gains=gains, period=25, **case)
     m = metrics(trace)
     closest = min(r['distance_error_m']+4 for r in trace)
-    violation = closest < 3 or any(not 1.8 < r['z_m'] < 3.4 for r in trace[500:])
+    violation = bool(closest < 3 or any(not 1.8 < r['z_m'] < 3.4 for r in trace[500:]))
     score = (m['range_rmse'] + .4*m['lateral_rmse'] + 2*m['alt_rmse']
              + .6*(1-m['follow_fraction']) + 10*int(violation))
     return dict(controller=controller, kp=gains[0], ki=gains[1], kd=gains[2],
@@ -85,29 +86,47 @@ def campaign(pool, out, gains, count=72):
     jobs = [(name, gains if name == 'pid' else DEFAULT, seed)
             for seed in range(300, 300+count) for name in CONTROLLERS]
     rows = run_batch(pool, jobs, out/'flights.csv')
-    summary = []
-    for name in CONTROLLERS:
-        selected = [r for r in rows if r['controller'] == name]
-        stats = {k: mean(r[k] for r in selected)
-                 for k in ('score', 'range_rmse', 'lateral_rmse', 'alt_rmse', 'follow_fraction')}
-        summary.append(dict(controller=name, flights=len(selected),
-                            violations=sum(r['violation'] for r in selected), **stats))
-    summary.sort(key=lambda r: (r['violations'], r['score']))
-    save(out/'ranking.json', summary)
+    summary = summarize(out, count)
     if count == 2:
         from .regression import gate
         gate(rows)
+    return summary
+
+
+def summarize(out, count=72):
+    # Rebuild from durable results, including the case of interrupted report generation.
+    with (out/'flights.csv').open() as f:
+        rows = list(csv.DictReader(f))
+    expected = {(seed, name) for seed in range(300, 300+count) for name in CONTROLLERS}
+    if (len(rows) != len(expected)
+            or {(int(r['seed']), r['controller']) for r in rows} != expected
+            or any(r['violation'] not in ('True', 'False') for r in rows)):
+        raise ValueError('Invalid or incomplete flight table')
+    summary = []
+    for name in CONTROLLERS:
+        selected = [r for r in rows if r['controller'] == name]
+        stats = {k: mean(float(r[k]) for r in selected)
+                 for k in ('score', 'range_rmse', 'lateral_rmse', 'alt_rmse', 'follow_fraction')}
+        summary.append(dict(controller=name, flights=len(selected),
+                            violations=sum(r['violation'] == 'True' for r in selected), **stats))
+    summary.sort(key=lambda r: (r['violations'], r['score']))
+    save(out/'ranking.json', summary)
+    from .ranking import build
+    build(out)
     print(summary, flush=True)
     return summary
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['tune', 'full', 'smoke'])
+    parser.add_argument('mode', choices=['tune', 'full', 'smoke', 'report'])
     parser.add_argument('--out', type=Path, default=Path('reports/research'))
     parser.add_argument('--jobs', type=int, default=2, choices=range(1, 9))
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
+    if args.mode == 'report':
+        summarize(args.out)
+        return
     with ProcessPoolExecutor(args.jobs, mp_context=get_context('spawn'),
                              initializer=init_worker) as pool:
         if args.mode == 'smoke':

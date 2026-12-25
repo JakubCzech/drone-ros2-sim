@@ -46,3 +46,16 @@ class Research(unittest.TestCase):
         for failure in (dict(violation=True), dict(min_distance=2.8), dict(score=float('nan'))):
             with self.assertRaises(ValueError):
                 gate([dict(rows[0], **failure), *rows[1:]])
+
+    def test_rank_from_raw_results_preserves_violations(self):
+        from drone_lab.research import summarize
+        from drone_lab.experiment import write_csv
+        rows = [dict(seed=300, controller=c, score=1., alt_rmse=.02, range_rmse=.1, lateral_rmse=.2,
+                     follow_fraction=.9, violation=np.bool_(c == 'pid')) for c in ('pid','mpc','lqr')]
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            write_csv(out/'flights.csv', rows)
+            self.assertEqual(summarize(out, 1)[-1]['violations'], 1)
+            self.assertTrue((out/'index.html').exists())
+            with self.assertRaises(ValueError):
+                summarize(out)

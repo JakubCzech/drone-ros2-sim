@@ -1,0 +1,13 @@
+{
+  "cpu": {
+    "available": true,
+    "frames": 12,
+    "detections": 12,
+    "median_ms": 440.371103999496,
+    "p95_ms": 585.6030598471988
+  },
+  "cuda": {
+    "available": false,
+    "reason": "OpenCV DNN CUDA unavailable"
+  }
+}

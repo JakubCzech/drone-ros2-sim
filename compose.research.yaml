@@ -11,7 +11,6 @@ services:
       DWELL_S: "${DWELL_S:-18}"
     volumes: [".:/code:ro"]
     networks: [simulation]
-    ports: ["127.0.0.1:${LAB_PORT:-8080}:8080"]
     stop_grace_period: 12s
   lab:
     image: drone-lab:lyrical
@@ -25,6 +24,16 @@ services:
       DETECTOR: "${DETECTOR:-vest}"
       TARGET_ID: "${TARGET_ID:-1}"
     command: ["/bin/bash", "/lab/src/drone_lab/px4/lab.sh"]
+  panel:
+    image: alpine/socat@sha256:9377a8c05fe81402d2f68885eb417d485c02c1456b9ca6b8b60ce09064252908
+    init: true
+    command: ["TCP4-LISTEN:8080,fork,reuseaddr", "TCP4:sitl:8080"]
+    ports: ["127.0.0.1:${LAB_PORT:-8080}:8080"]
+    networks: [frontend, simulation]
+    depends_on: [lab]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
   octomap:
     profiles: [mapping]
     build: {context: ., dockerfile: px4/Dockerfile.octomap}
@@ -34,5 +43,6 @@ services:
     environment: {FASTDDS_BUILTIN_TRANSPORTS: UDPv4}
     command: ["ros2", "run", "octomap_server", "octomap_server_node", "--ros-args", "-r", "cloud_in:=/lidar/points", "-p", "frame_id:=px4_enu", "-p", "resolution:=0.15"]
 networks:
+  frontend: {}
   simulation:
     internal: true

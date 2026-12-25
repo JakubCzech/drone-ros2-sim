@@ -1,6 +1,6 @@
 # PX4 SITL, Gazebo Harmonic i telemetria ROS 2
 
-Ten wariant służy do prób startu, zawisu i lądowania z autopilotem PX4. Własne regulatory, kamera z postacią i testy śledzenia pozostają w oddzielnym środowisku MuJoCo. Porównanie regulatorów na Crazyflie nie stanowi testu X500.
+Ten wariant służy do prób startu, zawisu i lądowania z autopilotem PX4. Do autonomicznego lotu z kamerą, LiDAR-em i planerem A* służy [osobny profil badawczy X500](research.md). Porównanie regulatorów na Crazyflie nie stanowi testu X500.
 
 ## Uruchomienie
 

@@ -1,0 +1,9 @@
+PRIME ENU=0.00,-0.00,-0.03 armed=False
+ASCEND ENU=-0.02,-0.01,-0.01 armed=True
+HOVER ENU=0.01,-0.01,2.35 armed=True
+ERROR [vehicle_imu] 0 - gyro 1310988 timestamp error timestamp_sample: 34008000, previous timestamp_sample: 34008000
+ERROR [vehicle_imu] 0 - accel 1310988 timestamp error timestamp_sample: 34008000, previous timestamp_sample: 34008000
+RETURN ENU=0.25,-1.66,2.50 armed=True
+LAND ENU=-0.01,-0.23,2.42 armed=True
+INFO  [commander] Disarmed by landing
+DONE ENU=0.02,0.21,0.11 armed=False
