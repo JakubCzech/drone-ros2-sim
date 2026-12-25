@@ -32,9 +32,14 @@ footer{padding:18px 2px;color:#91acb9;font-size:13px}
 #values small,.motor small{font-size:11px}
 .row + .row{margin-top:8px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}section{padding:16px}main{margin:20px auto}}
+h2{font-size:23px;margin:6px 0}
+button{color:#c6dce8;padding:9px 13px;border-radius:7px;background:#1a2c39;border:1px solid #3a5263;cursor:pointer}
+button:hover,button:focus{border-color:#69ecc7}
+#twin{display:block;width:100%;height:clamp(280px,44vw,420px);border-radius:8px;margin:14px 0;background:#0c1821;touch-action:none;cursor:grab}
+#twin:active{cursor:grabbing}
 </style>
 <main>
-<header><div><small>MuJoCo &nbsp; / &nbsp; ROS 2 Lyrical</small><h1>Lot próbny · Crazyflie 2.x</h1></div>
+<header><div><small id="source">MuJoCo &nbsp; / &nbsp; ROS 2 Lyrical</small><h1 id="model">Lot próbny · Crazyflie 2.x</h1></div>
 <span id="status" class="tag">Łączenie…</span></header>
 <div class="grid">
 <section>
@@ -70,22 +75,39 @@ footer{padding:18px 2px;color:#91acb9;font-size:13px}
 </svg>
 <div class="row"><small>Dystans XY · szac. / zad.</small><b id="range">—</b></div>
 <div class="row"><small>Prędkość XY</small><b id="speed">—</b></div>
-<hr>
+<div id="rotors"><hr>
 <div class="row"><small>Wirniki</small><small>obr./min</small></div>
-<div id="motors"></div>
+<div id="motors"></div></div>
 </section>
 </div>
-<footer>Symulacja 3D · Kamera RGB 480 × 320 · Wskaźniki odnoszą się do czasu symulacji.</footer>
+<section style="margin-top:16px">
+<div class="row"><div><small>Cyfrowy bliźniak · ENU</small><h2>Lot w przestrzeni</h2></div>
+<div class="row"><button id="freeze">Zatrzymaj widok</button><button id="reset">Resetuj widok</button><button id="export">Pobierz CSV</button></div></div>
+<canvas id="twin" tabindex="0" aria-label="Widok 3D lotu. Strzałki obracają widok, klawisze plus i minus zmieniają skalę."></canvas>
+<div class="row"><small><span style="color:#69ecc7">● Lot</span>　<span style="color:#ff985f">● Estymata celu</span>　<span id="lidar" hidden>● LiDAR　<span style="color:#79b9ff">● Plan</span></span></small>
+<small id="twinStatus">Przeciągnij, aby obrócić</small></div>
+</section>
+<footer>Symulacja 3D · Kamera RGB 480 × 320 · Widok 3D korzysta z odometrii. Symbol drona jest powiększony.</footer>
 </main>
 <script>
 const el = id => document.getElementById(id);
+/* twin.js */
 let samples=[], loading=false, following=false;
 const modes={HOLD:'Zawis',FOLLOW:'Podążanie',ACQUIRE:'Potwierdzanie',YAW:'Obrót'};
 function plot(d){
   const px=x=>90+x*30, py=y=>122-y*30;
-  const tracked=d.running && d.mode==='FOLLOW' && Math.abs(d.t-d.estimated_at)<.35;
+  const tracked=hasTarget(d);
+  twinUpdate(d);
+  if(d.px4){
+    el('model').textContent='Lot próbny · X500';
+    el('source').textContent='Gazebo / PX4 SITL / ROS 2 Lyrical';
+    el('rotors').hidden=true;
+    el('lidar').hidden=false;
+    el('time').textContent=d.mode||'Start';
+    el('status').textContent=d.running?'● Telemetria':'Pauza';
+  }
   const range=tracked?Math.hypot(d.tx-d.x,d.ty-d.y):null;
-  el('mode').textContent=d.running?(modes[d.mode]||'—'):'Pauza';
+  el('mode').textContent=d.running?(modes[d.mode]||(d.mode==='HOVER'?d.guidance:d.mode)||'—'):'Pauza';
   el('speed').textContent=d.speed.toFixed(2)+' m/s';
   el('range').textContent=(tracked?range.toFixed(2):'—')+' / '+(d.distance?.toFixed(1)||'—')+' m';
   el('estimate').setAttribute('visibility',tracked?'visible':'hidden');
@@ -119,7 +141,7 @@ async function refresh(){
  try {
   const d=await (await fetch('/state',{signal:AbortSignal.timeout(1800)})).json();
   el('status').textContent=d.running?'● W locie':'Pauza symulacji';
-  const ok=d.live && d.visible && d.t-d.exposure<.8;
+  const ok=d.live && d.visible && Math.abs(d.t-d.exposure)<.8;
   el('lock').textContent=!d.live?'Brak obrazu':ok?'Wykryto cel':'Brak celu';
   el('rgb').style.opacity=d.live?1:.18;
   if(d.live && !loading){

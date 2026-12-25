@@ -3,9 +3,9 @@ from setuptools import setup
 nodes = ['simulator', 'flight', 'camera', 'tracker', 'dashboard', 'smoke', 'benchmark', 'px4_telemetry', 'experiment', 'rgbd', 'inference', 'guidance', 'research']
 setup(
     name='drone_lab',
-    version='0.7.0',
+    version='0.8.0',
     packages=['drone_lab'],
-    package_data={'drone_lab': ['models/*.xml', 'index.html']},
+    package_data={'drone_lab': ['models/*.xml', 'index.html', 'twin.js']},
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/drone_lab']),
         ('share/drone_lab', ['package.xml']),

@@ -11,6 +11,7 @@ services:
       DWELL_S: "${DWELL_S:-18}"
     volumes: [".:/code:ro"]
     networks: [simulation]
+    ports: ["127.0.0.1:${LAB_PORT:-8080}:8080"]
     stop_grace_period: 12s
   lab:
     image: drone-lab:lyrical
