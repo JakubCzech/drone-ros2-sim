@@ -4,7 +4,7 @@ from math import atan2, cos, sin, sqrt
 
 import numpy as np
 
-from .follow import Follower, TIMEOUT, brake_at_edge, limit, locate
+from .follow import Follower, brake_at_edge, fresh, limit, locate
 from .regulators import Controller
 
 MASS = 0.027
@@ -79,7 +79,7 @@ class Pilot:
         self.poses.append((t, yaw, position.copy(), r))
         self.height_ok = bool(position[2] > self.height * .85)
         visible = (self.tracking and self.observed_at is not None and
-                   0 <= t - self.observed_at < TIMEOUT and self.bearing is not None
+                   fresh(t, self.observed_at) and self.bearing is not None
                    and self.height_ok)
         if visible:
             # Positive image x is right. Positive ROS yaw is left.

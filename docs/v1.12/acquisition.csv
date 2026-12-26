@@ -1,0 +1,13 @@
+series,seed,scenario,version,tick,observed_tick,age_ms,height_ok,visible,mode,yaw_ref_rad
+single,1751,baro_mid_up,1.11,1149,1070,790,True,True,ACQUIRE,-0.16333908299811478
+single,1751,baro_mid_up,1.11,1150,1070,800,True,True,ACQUIRE,-0.16333908299811478
+single,1751,baro_mid_up,1.11,1151,1070,810,True,False,HOLD,-0.1618032024221363
+single,1751,baro_mid_up,1.12,1149,1070,790,True,True,ACQUIRE,-0.16333908299811478
+single,1751,baro_mid_up,1.12,1150,1070,800,True,False,HOLD,-0.1615017892275681
+single,1751,baro_mid_up,1.12,1151,1070,810,True,False,HOLD,-0.1615017892275681
+burst,1751,baro_mid_up,1.11,1149,1070,790,True,True,ACQUIRE,-0.16333908299811478
+burst,1751,baro_mid_up,1.11,1150,1070,800,True,True,ACQUIRE,-0.16333908299811478
+burst,1751,baro_mid_up,1.11,1151,1070,810,True,False,HOLD,-0.1618032024221363
+burst,1751,baro_mid_up,1.12,1149,1070,790,True,True,ACQUIRE,-0.16333908299811478
+burst,1751,baro_mid_up,1.12,1150,1070,800,True,False,HOLD,-0.1615017892275681
+burst,1751,baro_mid_up,1.12,1151,1070,810,True,False,HOLD,-0.1615017892275681

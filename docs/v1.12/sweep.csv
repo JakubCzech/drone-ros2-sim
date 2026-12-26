@@ -1,0 +1,7 @@
+source,gap_ticks,cases,baseline_errors,current_errors
+simulation,79,360000,0,0
+simulation,80,360000,193042,0
+simulation,81,360000,0,0
+ros,79,360000,0,0
+ros,80,360000,193143,0
+ros,81,360000,0,0

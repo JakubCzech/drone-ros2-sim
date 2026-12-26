@@ -1,17 +1,30 @@
 """Monocular target localization and horizontal guidance for the MJCF test lane."""
-from math import cos, sin, radians, sqrt, tan
+from math import cos, isfinite, sin, radians, sqrt, tan
 
 import numpy as np
 
 MOUNT = np.array([.021, 0., -.006])
 PITCH = radians(15)
 MARKER_Z = 1.16
-TIMEOUT = .8
+NS_PER_SECOND = 1_000_000_000
+TIMEOUT_NS = 800_000_000
+TIMEOUT = TIMEOUT_NS / NS_PER_SECOND
 MIN_DISTANCE, MAX_DISTANCE = 3.5, 5.
 MIN_XY, MAX_XY = np.array([-1.5, -3.8]), np.array([2., 3.8])
 LANE_RESERVE = .20  # m, allowance for pose error near the forward geofence
 BRAKE = 1.2  # m/s², below the 1.45 m/s² tracking limit
 RESPONSE = .25  # s, nominal attitude and braking response
+
+
+def fresh(now, stamp):
+    """The CF2X simulation clock starts at zero. Accept ages in [0, 800 ms).
+
+    Round each absolute simulation stamp to ROS nanoseconds before subtraction.
+    For example 11.60 - 10.80 in binary floating point is just below 0.8.
+    """
+    if not (isfinite(now) and isfinite(stamp) and 0. <= stamp <= now):
+        return False
+    return round(now*NS_PER_SECOND) - round(stamp*NS_PER_SECOND) < TIMEOUT_NS
 
 
 def forward_limit(x):
@@ -80,15 +93,15 @@ class Follower:
         self.locked = False
 
     def update(self, now, stamp, point, xy, speed):
-        if point is None or not 0 <= now - stamp < TIMEOUT:
+        if point is None or not fresh(now, stamp):
             self.stop(xy, speed)
             return
-        if self.last is not None and stamp - self.last >= TIMEOUT:
+        if self.last is not None and stamp <= self.last:
+            return
+        if self.last is not None and not fresh(stamp, self.last):
             self.stop(xy, speed)
         if self.last is None:
             self.last, self.estimate = stamp, point.copy()
-            return
-        if stamp <= self.last:
             return
         dt = stamp - self.last
         prediction = self.estimate + dt*self.velocity
@@ -102,7 +115,7 @@ class Follower:
         self.last, self.locked = stamp, True
 
     def reference(self, now, xy, speed):
-        if self.last is not None and now - self.last >= TIMEOUT:
+        if self.last is not None and not fresh(now, self.last):
             self.stop(xy, speed)
         if not self.locked:
             return self.hold, np.zeros(2)

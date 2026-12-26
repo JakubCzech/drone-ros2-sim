@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.11.0
+## Wersja 1.12.0
+
+Sterownik CF2X liczy wiek pomiaru kamery w całkowitych nanosekundach. W 234 powtórzonych lotach **wszystkie 305 wygaśnięć FOLLOW nastąpiło po 800 ms**. Poprzednio 41 z nich spóźniło się o jeden krok sterownika (10 ms). Najmniejszy odstęp w serii wyniósł 3,161 m. W pojedynczych lotach zmalał nawet o 9,4 mm. Próg ważności i nastawy regulatora pozostają bez zmian.
+
+[Porównanie z 1.11 i źródła](docs/v1.12/README.md) · [Przykład z próby 1747](docs/v1.12/deadline.svg) · [Odtwarzanie w Compose](docs/experiments.md#ważność-pomiaru-w-follow)
+
+### Wersja 1.11.0
 
 Po powrocie obrazu monitor może chwilę poczekać na wynik już wykonanego zdjęcia. W 54 lotach z kompletem wyników oczekiwanie do 130 ms zmniejszyło liczbę fałszywych alarmów **z 7 do 0**. Przy zaniku obrazu zachowało 250 ms wyprzedzenia. Po utracie jednego wyniku mediana wyprzedzenia kolejnej przerwy spadła do 120 ms. Po zasłonięciu postaci monitor stracił oba trafienia metody bazowej. Wariant pozostaje w eksperymencie offline.
 
@@ -74,6 +80,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Dokładność limitu 800 ms i porównanie z 234 lotami z wersji 1.11 | `make benchmark-deadline JOBS=4` |
 | Opóźniony wynik kamery, utrata wiadomości i zasłonięcie postaci | `make benchmark-expiry JOBS=4` |
 | Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |
 | Prędkość postaci po korekcie pozycji i reakcja regulatora | `make benchmark-velocity JOBS=4` |

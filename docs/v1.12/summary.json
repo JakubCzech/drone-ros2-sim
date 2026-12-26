@@ -1,0 +1,175 @@
+{
+  "flights": 234,
+  "timeouts": 305,
+  "stale_ticks": 0,
+  "gate_breaches": 0,
+  "violations": 0,
+  "changed_frame_counts": 0,
+  "baseline": {
+    "ages_ms": {
+      "800": 264,
+      "810": 41
+    },
+    "follow_ticks": 218756,
+    "follow_fraction": 0.8903378103378103,
+    "min_distance_m": 3.1596748741395153,
+    "mean_range_rmse": 0.32117521128825055,
+    "mean_alt_rmse": 0.12169682582552568
+  },
+  "current": {
+    "ages_ms": {
+      "800": 305
+    },
+    "follow_ticks": 218715,
+    "follow_fraction": 0.8901709401709402,
+    "min_distance_m": 3.161285671287752,
+    "mean_range_rmse": 0.32103968638274194,
+    "mean_alt_rmse": 0.12169759798392374
+  },
+  "series": {
+    "burst": {
+      "flights": 54,
+      "timeouts": 100,
+      "stale_ticks": 0,
+      "gate_breaches": 0,
+      "violations": 0,
+      "changed_frame_counts": 0,
+      "baseline": {
+        "ages_ms": {
+          "800": 87,
+          "810": 13
+        },
+        "follow_ticks": 49254,
+        "follow_fraction": 0.8686772486772486,
+        "min_distance_m": 3.1596748741395153,
+        "mean_range_rmse": 0.3283467859291384,
+        "mean_alt_rmse": 0.12555200786797352
+      },
+      "current": {
+        "ages_ms": {
+          "800": 100
+        },
+        "follow_ticks": 49241,
+        "follow_fraction": 0.8684479717813051,
+        "min_distance_m": 3.161285671287752,
+        "mean_range_rmse": 0.3281369753484104,
+        "mean_alt_rmse": 0.12555288012905985
+      }
+    },
+    "hidden": {
+      "flights": 54,
+      "timeouts": 54,
+      "stale_ticks": 0,
+      "gate_breaches": 0,
+      "violations": 0,
+      "changed_frame_counts": 0,
+      "baseline": {
+        "ages_ms": {
+          "800": 46,
+          "810": 8
+        },
+        "follow_ticks": 49078,
+        "follow_fraction": 0.865573192239859,
+        "min_distance_m": 3.1596748741395153,
+        "mean_range_rmse": 0.32667857639055425,
+        "mean_alt_rmse": 0.12557537066473684
+      },
+      "current": {
+        "ages_ms": {
+          "800": 54
+        },
+        "follow_ticks": 49070,
+        "follow_fraction": 0.8654320987654321,
+        "min_distance_m": 3.161285671287752,
+        "mean_range_rmse": 0.32652963754266745,
+        "mean_alt_rmse": 0.12557625997282784
+      }
+    },
+    "normal": {
+      "flights": 54,
+      "timeouts": 54,
+      "stale_ticks": 0,
+      "gate_breaches": 0,
+      "violations": 0,
+      "changed_frame_counts": 0,
+      "baseline": {
+        "ages_ms": {
+          "800": 46,
+          "810": 8
+        },
+        "follow_ticks": 51999,
+        "follow_fraction": 0.9170899470899471,
+        "min_distance_m": 3.1596748741395153,
+        "mean_range_rmse": 0.3245685352191476,
+        "mean_alt_rmse": 0.12555484315524393
+      },
+      "current": {
+        "ages_ms": {
+          "800": 54
+        },
+        "follow_ticks": 51991,
+        "follow_fraction": 0.9169488536155203,
+        "min_distance_m": 3.161285671287752,
+        "mean_range_rmse": 0.32454987840771504,
+        "mean_alt_rmse": 0.12555567561270023
+      }
+    },
+    "reference": {
+      "flights": 18,
+      "timeouts": 18,
+      "stale_ticks": 0,
+      "gate_breaches": 0,
+      "violations": 0,
+      "changed_frame_counts": 0,
+      "baseline": {
+        "ages_ms": {
+          "800": 18
+        },
+        "follow_ticks": 17468,
+        "follow_fraction": 0.9242328042328043,
+        "min_distance_m": 3.491091456868873,
+        "mean_range_rmse": 0.25984231846966976,
+        "mean_alt_rmse": 0.07533785282525234
+      },
+      "current": {
+        "ages_ms": {
+          "800": 18
+        },
+        "follow_ticks": 17468,
+        "follow_fraction": 0.9242328042328043,
+        "min_distance_m": 3.491091456868873,
+        "mean_range_rmse": 0.25984231846966976,
+        "mean_alt_rmse": 0.07533785282525234
+      }
+    },
+    "single": {
+      "flights": 54,
+      "timeouts": 79,
+      "stale_ticks": 0,
+      "gate_breaches": 0,
+      "violations": 0,
+      "changed_frame_counts": 0,
+      "baseline": {
+        "ages_ms": {
+          "800": 67,
+          "810": 12
+        },
+        "follow_ticks": 50957,
+        "follow_fraction": 0.8987125220458554,
+        "min_distance_m": 3.1596748741395153,
+        "mean_range_rmse": 0.32555124522035556,
+        "mean_alt_rmse": 0.12555807261423957
+      },
+      "current": {
+        "ages_ms": {
+          "800": 79
+        },
+        "follow_ticks": 50945,
+        "follow_fraction": 0.8985008818342152,
+        "min_distance_m": 3.161285671287752,
+        "mean_range_rmse": 0.3253413768698656,
+        "mean_alt_rmse": 0.12555882460733084
+      }
+    }
+  }
+}

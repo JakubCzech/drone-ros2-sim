@@ -1,0 +1,3 @@
+seed,scenario,frames,different_boxes,first_tick,local_box,recorded_box,local_min_m,recorded_min_m,first_only_min_m,replay_min_m,same_follow_trace,replay_violation,gate_breaches
+1746,baro_mid_down,58,19,800,"[246, 208, 274, 245]","[246, 207, 274, 245]",3.743645772618771,3.7408234958888493,3.740823495957729,3.740823495957729,True,False,0
+1762,baro_mid_up,58,20,750,"[232, 124, 252, 159]","[232, 124, 253, 159]",3.7017304991475677,3.706100522875174,3.7061005231212794,3.7061005231212794,True,False,0

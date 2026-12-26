@@ -11,7 +11,7 @@ from . import research
 from .altitude import diagnostics
 from .control import DT
 from .experiment import simulate, write_csv
-from .follow import TIMEOUT
+from .follow import fresh
 from .freshness import CAPS, AgeAlarm
 from .risk_eval import DOWN, END, HORIZON, START, UP, aggregate, match, tick
 from .switch_eval import paired_interval
@@ -67,7 +67,7 @@ def flight(job):
                 reason = 'height'
             elif i in rejected:
                 reason = 'innovation'
-            elif r['time_s']-trace[i-1]['accepted_at_s'] >= TIMEOUT:
+            elif not fresh(r['time_s'], trace[i-1]['accepted_at_s']):
                 reason = 'timeout'
             else:
                 reason = 'observation'

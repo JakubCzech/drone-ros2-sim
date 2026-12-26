@@ -188,6 +188,21 @@ docker compose --profile report run --rm --no-deps experiment \
 
 Opcja `--series` wybiera powtórkę z 1.10 (`reference`), zwykłe dostarczanie wyników (`normal`), utratę jednego wyniku (`single`), dwóch kolejnych (`burst`) albo zasłonięcie postaci na jednej klatce (`hidden`). W `reports/expiry/` znajdziesz loty, alarmy i przerwy w CSV. Jednostka pól `*_tick` to 10 ms. W JSON wyniki z `blackout` i `recovery` są częścią `full`. [Wyniki, źródła i opis progów](v1.11/README.md).
 
+### Ważność pomiaru w FOLLOW
+
+Sterownik CF2X porównuje wiek przyjętej ekspozycji z limitem 800 ms. Wersja 1.12 używa do tego całkowitych nanosekund. Ponowne uruchomienie starszych eksperymentów korzysta z aktualnego sterownika. Wyniki z wersji 1.11 pozostają w repo jako punkt odniesienia.
+
+```bash
+make benchmark-deadline JOBS=4
+# Po zbudowaniu obrazu można powtórzyć tylko serię z dwiema utratami wyniku
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.11:/baseline:ro" experiment \
+  ros2 run drone_lab deadline_eval --baseline /baseline --series burst \
+  --out /reports/deadline-burst --jobs 2
+```
+
+Pełny test odtwarza 234 loty i porównuje je z zapisami w `docs/v1.11/`, zamontowanymi tylko do odczytu. W `reports/deadline/` znajdziesz przypisanie wygaśnięć do ekspozycji (`timeouts.csv`), miary lotu (`flights.csv`), test arytmetyki czasu (`sweep.csv`) i zestawienie (`summary.json`). Krok trwa 10 ms. Program zgłosi błąd m.in. przy braku pary, przekroczeniu limitu wieku w FOLLOW lub naruszeniu kontrolowanych granic lotu. [Wyniki i dziennik badań](v1.12/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

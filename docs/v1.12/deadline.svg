@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="540" viewBox="0 0 1140 540" role="img" aria-labelledby="title desc">
+<title id="title">Kiedy sterownik przestał używać pomiaru?</title>
+<desc id="desc">W 234 lotach poprzedni sterownik opóźnił 41 z 305 wygaśnięć do 810 ms. Aktualny zakończył wszystkie po 800 ms. Poniżej przebieg próby 1747.</desc>
+<rect width="1140" height="540" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="38.00" y="48" fill="#143448" font-size="31" font-weight="bold" text-anchor="start">Kiedy sterownik przestał używać pomiaru?</text>
+<text x="39.00" y="82" fill="#496072" font-size="19" font-weight="normal" text-anchor="start">234 loty w MuJoCo   /   305 wygaśnięć FOLLOW</text>
+<rect x="670.00" y="66" width="17.00" height="17" rx="3" fill="#006c61"/>
+<text x="697.00" y="81" fill="#006c61" font-size="18" font-weight="bold" text-anchor="start">Po 800 ms</text>
+<rect x="870.00" y="66" width="17.00" height="17" rx="3" fill="#a84313"/>
+<text x="897.00" y="81" fill="#a84313" font-size="18" font-weight="bold" text-anchor="start">Po 810 ms</text>
+<text x="40.00" y="141" fill="#143448" font-size="20" font-weight="bold" text-anchor="start">Wersja 1.11</text>
+<rect x="211.00" y="111" width="768.63" height="45" rx="0" fill="#006c61"/>
+<text x="595.31" y="141" fill="white" font-size="22" font-weight="bold" text-anchor="middle">264</text>
+<rect x="979.63" y="111" width="119.37" height="45" rx="0" fill="#a84313"/>
+<text x="1039.31" y="141" fill="white" font-size="22" font-weight="bold" text-anchor="middle">41</text>
+<text x="40.00" y="201" fill="#143448" font-size="20" font-weight="bold" text-anchor="start">Wersja 1.12</text>
+<rect x="211.00" y="171" width="888.00" height="45" rx="0" fill="#006c61"/>
+<text x="655.00" y="201" fill="white" font-size="22" font-weight="bold" text-anchor="middle">305</text>
+<rect x="39.00" y="244" width="1060.00" height="2" rx="0" fill="#d8e3e8"/>
+<text x="39.00" y="288" fill="#143448" font-size="23" font-weight="bold" text-anchor="start">Próba 1747   /   Utrata dwóch kolejnych wyników</text>
+<text x="39.00" y="320" fill="#496072" font-size="18" font-weight="normal" text-anchor="start">Ostatnia przyjęta ekspozycja w 10,80 s. Każda kolumna to kolejny krok sterownika.</text>
+<text x="39.00" y="361" fill="#496072" font-size="17" font-weight="normal" text-anchor="start">Wiek pomiaru</text>
+<text x="39.00" y="405" fill="#143448" font-size="20" font-weight="bold" text-anchor="start">Wersja 1.11</text>
+<text x="297.00" y="361" fill="#496072" font-size="18" font-weight="normal" text-anchor="middle">780 ms</text>
+<rect x="211.00" y="377" width="172.00" height="43" rx="5" fill="#d9f3eb"/>
+<text x="297.00" y="405" fill="#006c61" font-size="17" font-weight="bold" text-anchor="middle">FOLLOW</text>
+<text x="476.00" y="361" fill="#496072" font-size="18" font-weight="normal" text-anchor="middle">790 ms</text>
+<rect x="390.00" y="377" width="172.00" height="43" rx="5" fill="#d9f3eb"/>
+<text x="476.00" y="405" fill="#006c61" font-size="17" font-weight="bold" text-anchor="middle">FOLLOW</text>
+<text x="655.00" y="361" fill="#143448" font-size="18" font-weight="bold" text-anchor="middle">800 ms</text>
+<rect x="569.00" y="377" width="172.00" height="43" rx="5" fill="#ffe3d6"/>
+<text x="655.00" y="405" fill="#a84313" font-size="17" font-weight="bold" text-anchor="middle">FOLLOW</text>
+<text x="834.00" y="361" fill="#496072" font-size="18" font-weight="normal" text-anchor="middle">810 ms</text>
+<rect x="748.00" y="377" width="172.00" height="43" rx="5" fill="#e8eef1"/>
+<text x="834.00" y="405" fill="#496072" font-size="17" font-weight="normal" text-anchor="middle">poza FOLLOW</text>
+<text x="1013.00" y="361" fill="#496072" font-size="18" font-weight="normal" text-anchor="middle">820 ms</text>
+<rect x="927.00" y="377" width="172.00" height="43" rx="5" fill="#e8eef1"/>
+<text x="1013.00" y="405" fill="#496072" font-size="17" font-weight="normal" text-anchor="middle">poza FOLLOW</text>
+<text x="39.00" y="456" fill="#143448" font-size="20" font-weight="bold" text-anchor="start">Wersja 1.12</text>
+<rect x="211.00" y="428" width="172.00" height="43" rx="5" fill="#d9f3eb"/>
+<text x="297.00" y="456" fill="#006c61" font-size="17" font-weight="bold" text-anchor="middle">FOLLOW</text>
+<rect x="390.00" y="428" width="172.00" height="43" rx="5" fill="#d9f3eb"/>
+<text x="476.00" y="456" fill="#006c61" font-size="17" font-weight="bold" text-anchor="middle">FOLLOW</text>
+<rect x="569.00" y="428" width="172.00" height="43" rx="5" fill="#e8eef1"/>
+<text x="655.00" y="456" fill="#496072" font-size="17" font-weight="normal" text-anchor="middle">poza FOLLOW</text>
+<rect x="748.00" y="428" width="172.00" height="43" rx="5" fill="#e8eef1"/>
+<text x="834.00" y="456" fill="#496072" font-size="17" font-weight="normal" text-anchor="middle">poza FOLLOW</text>
+<rect x="927.00" y="428" width="172.00" height="43" rx="5" fill="#e8eef1"/>
+<text x="1013.00" y="456" fill="#496072" font-size="17" font-weight="normal" text-anchor="middle">poza FOLLOW</text>
+<text x="39.00" y="510" fill="#143448" font-size="18" font-weight="normal" text-anchor="start">W 11,60 s upłynęło 800 ms. Poprzedni sterownik utrzymał śledzenie jeszcze przez 10 ms.</text>
+</g>
+</svg>

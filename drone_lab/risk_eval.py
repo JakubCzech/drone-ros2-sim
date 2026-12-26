@@ -13,7 +13,7 @@ from . import research
 from .altitude import diagnostics
 from .control import DT
 from .experiment import simulate, write_csv
-from .follow import TIMEOUT, innovation_limit
+from .follow import fresh, innovation_limit
 from .loss_warning import (AGE_LIMIT, HORIZON, INPUTS, LEAD, METHODS, History,
                            Warning, fit, score, threshold)
 from .switch_eval import paired_interval
@@ -72,7 +72,7 @@ def collect(job):
                 reason = 'height'
             elif e and e['rejected']:
                 reason = 'innovation'
-            elif r['time_s']-last >= TIMEOUT:
+            elif not fresh(r['time_s'], last):
                 reason = 'timeout'
             else:
                 reason = 'observation'

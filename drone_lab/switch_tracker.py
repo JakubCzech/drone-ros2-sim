@@ -2,7 +2,7 @@
 import numpy as np
 
 from .control import rotation
-from .follow import Follower, TIMEOUT, innovation_limit, locate
+from .follow import Follower, fresh, innovation_limit, locate
 
 POLICIES = ('baseline', 'pending', 'aligned', 'on_reject')
 
@@ -28,16 +28,16 @@ class SwitchTracker(Follower):
             self.switch = now
         if captured and self.switch is None and backup is not None:
             self.poses[now] = backup.p.copy(), rotation(backup.q)
-        while self.poses and now - next(iter(self.poses)) >= TIMEOUT:
+        while self.poses and not fresh(now, next(iter(self.poses))):
             del self.poses[next(iter(self.poses))]
 
     def update(self, now, stamp, point, xy, speed):
         previous = self.last
         paired = (point is not None and previous is not None
-                  and 0 <= now-stamp < TIMEOUT and 0 < stamp-previous < TIMEOUT)
+                  and fresh(now, stamp) and stamp > previous and fresh(stamp, previous))
         raw = point
         other = None
-        if (point is not None and stamp in self.poses and 0 <= now-stamp < TIMEOUT
+        if (point is not None and stamp in self.poses and fresh(now, stamp)
                 and None not in self.angles):
             other = locate(*self.poses[stamp], *self.angles)
             if other is not None and not np.isfinite(other).all():
@@ -52,7 +52,7 @@ class SwitchTracker(Follower):
         shift = None
         if (paired and self.switch is not None
                 and self.anchor is not None and previous == self.anchor[0]
-                and now-previous < TIMEOUT):
+                and fresh(now, previous)):
             adjust = self.policy == 'aligned'
             if self.policy == 'on_reject' and previous < self.switch <= stamp:
                 dt = stamp-previous

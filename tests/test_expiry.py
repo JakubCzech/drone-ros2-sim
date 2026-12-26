@@ -159,8 +159,6 @@ class Replay(unittest.TestCase):
         self.assertIsNone(report['target_delay_ticks'])
         self.assertTrue(samples[1120][1] and samples[1145][1])
         self.assertFalse(any(stamp in (1120, 1145) for stamp, _ in samples))
-        # The existing controller compares elapsed floating-point seconds.
-        # 11.60 - 10.80 can fall just below .8, expiring on the next tick.
         self.assertEqual(losses[max(losses)], 'timeout')
-        self.assertIn(max(losses)-1080, (80, 81))
+        self.assertEqual(max(losses)-1080, 80)
         self.assertIn(1148, replay(samples, 'pending130'))
