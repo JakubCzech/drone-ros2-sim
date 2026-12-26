@@ -60,10 +60,21 @@ class Pilot:
         self.mode = 'HOLD'
 
     def observe(self, t, bearing, visible, vertical=None):
-        if self.observed_at is None or t >= self.observed_at:
+        # The CF2X camera has one final result per exposure. A replay is
+        # harmless. Conflicting reports invalidate that exposure in either
+        # order, even if a third message repeats the original detection.
+        if not np.isfinite(t) or t < 0 or (self.observed_at is not None and t < self.observed_at):
+            return
+        angle = float(bearing) if visible and np.isfinite(bearing) else None
+        if angle is None:
+            vertical = None
+        if t == self.observed_at:
+            if self.bearing != angle or self.vertical != vertical:
+                self.bearing = self.vertical = None
+        else:
             self.observed_at = t
             self.vertical = vertical
-            self.bearing = float(bearing) if visible and np.isfinite(bearing) else None
+            self.bearing = angle
 
     def step(self, t, position, quat, velocity, rates):
         # A repeated state (e.g. lost motor packet) must not advance the controller.

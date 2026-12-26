@@ -203,6 +203,22 @@ docker compose --profile report run --rm --no-deps \
 
 Pełny test odtwarza 234 loty i porównuje je z zapisami w `docs/v1.11/`, zamontowanymi tylko do odczytu. W `reports/deadline/` znajdziesz przypisanie wygaśnięć do ekspozycji (`timeouts.csv`), miary lotu (`flights.csv`), test arytmetyki czasu (`sweep.csv`) i zestawienie (`summary.json`). Krok trwa 10 ms. Program zgłosi błąd m.in. przy braku pary, przekroczeniu limitu wieku w FOLLOW lub naruszeniu kontrolowanych granic lotu. [Wyniki i dziennik badań](v1.12/README.md).
 
+### Kolejność wyników kamery
+
+Test obejmuje 270 lotów CF2X z syntetyczną postacią. Sterownik otrzymuje wynik 10 ms przed wygaśnięciem poprzedniego pomiaru, dokładnie w tej chwili lub 10 ms później. Osobne warianty obejmują duplikat, opóźnioną starszą wiadomość i dwie kolejności sprzecznych wyników. Wersja 1.12 służy za punkt odniesienia w eksperymencie offline.
+
+```bash
+make benchmark-delivery JOBS=4
+# Po zbudowaniu obrazu można ograniczyć porównanie do 30 lotów
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab delivery_eval --seed 1800 --out /reports/delivery-1800 --jobs 3
+# Oddzielna próba z lokalnymi wiadomościami ROS 2 na izolowanych tematach
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.13:/probe:ro" experiment python /probe/queue_probe.py
+```
+
+W `reports/delivery/` znajdziesz wyniki pojedynczych lotów (`flights.csv`), porównania kolejności (`orders.csv`), grupy według czasu i rodzaju dostawy (`groups.csv`) oraz podsumowanie (`summary.json`). Pole `recovery_ms` ma wartość 0 przy braku przerwy. Mediana w grupie obejmuje wyłącznie przerwy zakończone powrotem. Test kolejki wypisuje JSON. Pole `both` liczy odebrane pary, a `visible` pary zakończone dodatnim wynikiem. [Metoda, ograniczenia i źródła](v1.13/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

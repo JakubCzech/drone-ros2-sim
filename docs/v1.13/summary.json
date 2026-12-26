@@ -1,0 +1,33 @@
+{
+  "flights": 270,
+  "violations": 0,
+  "gate_breaches": 0,
+  "last": {
+    "pairs": 27,
+    "order_sensitive": 27,
+    "conflict_visible": 27,
+    "flights": 54,
+    "interruptions": 36,
+    "incomplete": 0,
+    "median_recovery_ms": 300.0,
+    "mean_outside_ms": 160,
+    "max_delta_a_mps2": 3.666385443117215,
+    "min_distance_m": 3.3628331571715884,
+    "mean_range_rmse_m": 0.26553285298199586,
+    "mean_alt_rmse_m": 0.0697563381932159
+  },
+  "guard": {
+    "pairs": 27,
+    "order_sensitive": 0,
+    "conflict_visible": 0,
+    "flights": 54,
+    "interruptions": 54,
+    "incomplete": 0,
+    "median_recovery_ms": 300.0,
+    "mean_outside_ms": 303.3333333333333,
+    "max_delta_a_mps2": 3.666385443117215,
+    "min_distance_m": 3.529388965050928,
+    "mean_range_rmse_m": 0.2612310472179832,
+    "mean_alt_rmse_m": 0.06976145024277415
+  }
+}

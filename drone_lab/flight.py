@@ -34,7 +34,8 @@ class Flight(Node):
         self.goal = self.create_publisher(PointStamped, '/flight/estimate', 1)
         self.distance = self.create_publisher(Float64, '/flight/distance', 1)
         self.create_subscription(Odometry, '/drone/odom', self.control, 1)
-        self.create_subscription(Vector3Stamped, '/vision/target', self.observe, 1)
+        # Keep both reports if a conflicting pair arrives before the next spin.
+        self.create_subscription(Vector3Stamped, '/vision/target', self.observe, 2)
 
     def observe(self, msg):
         self.pilot.observe(seconds(msg), msg.vector.x, msg.vector.z > .5, msg.vector.y)

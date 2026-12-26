@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="550" viewBox="0 0 1160 550" role="img" aria-labelledby="title desc">
+<title id="title">Jak długo sterownik pozostawał poza FOLLOW?</title>
+<desc id="desc">W wersji 1.12 czas zależał od kolejności dwóch sprzecznych wyników. W 1.13 odrzucenie spornej klatki daje 310, 300 i 300 milisekund przerwy dla obu kolejności.</desc>
+<rect width="1160" height="550" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="39" y="47" font-size="30" fill="#123247" font-weight="bold" text-anchor="start">Jak długo sterownik pozostawał poza FOLLOW?</text>
+<text x="40" y="81" font-size="19" fill="#405d70" font-weight="normal" text-anchor="start">Dwa sprzeczne wyniki dla jednego zdjęcia. Każdy słupek pokazuje średnią z 9 lotów.</text>
+<text x="333" y="131" font-size="22" fill="#a04718" font-weight="bold" text-anchor="start">Wersja 1.12</text>
+<text x="333" y="159" font-size="17" fill="#405d70" font-weight="normal" text-anchor="start">Wpływ kolejności w 27 z 27 par</text>
+<text x="757" y="131" font-size="22" fill="#066b5e" font-weight="bold" text-anchor="start">Wersja 1.13</text>
+<text x="757" y="159" font-size="17" fill="#405d70" font-weight="normal" text-anchor="start">Wpływ kolejności w 0 z 27 par</text>
+<text x="40" y="132" font-size="18" fill="#123247" font-weight="bold" text-anchor="start">Odbiór względem</text>
+<text x="40" y="158" font-size="18" fill="#123247" font-weight="bold" text-anchor="start">terminu 800 ms</text>
+<rect x="39" y="176" width="1080" height="2" rx="3" fill="#dbe4ea"/>
+<text x="41" y="232" font-size="18" fill="#123247" font-weight="bold" text-anchor="start">10 ms przed terminem</text>
+<rect x="333" y="197" width="270" height="23" rx="3" fill="#edf2f5"/>
+<text x="618" y="215" font-size="17" fill="#a04718" font-weight="bold" text-anchor="start">0 ms</text>
+<rect x="333" y="229" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="333" y="229" width="270" height="23" rx="3" fill="#517282"/>
+<text x="618" y="247" font-size="17" fill="#425c6f" font-weight="bold" text-anchor="start">310 ms</text>
+<rect x="757" y="197" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="757" y="197" width="270" height="23" rx="3" fill="#066b5e"/>
+<text x="1042" y="215" font-size="17" fill="#066b5e" font-weight="bold" text-anchor="start">310 ms</text>
+<rect x="757" y="229" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="757" y="229" width="270" height="23" rx="3" fill="#517282"/>
+<text x="1042" y="247" font-size="17" fill="#425c6f" font-weight="bold" text-anchor="start">310 ms</text>
+<rect x="40" y="269" width="1077" height="1" rx="3" fill="#e1e8ed"/>
+<text x="41" y="323" font-size="18" fill="#123247" font-weight="bold" text-anchor="start">Dokładnie w terminie</text>
+<rect x="333" y="288" width="270" height="23" rx="3" fill="#edf2f5"/>
+<text x="618" y="306" font-size="17" fill="#a04718" font-weight="bold" text-anchor="start">0 ms</text>
+<rect x="333" y="320" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="333" y="320" width="261" height="23" rx="3" fill="#517282"/>
+<text x="618" y="338" font-size="17" fill="#425c6f" font-weight="bold" text-anchor="start">300 ms</text>
+<rect x="757" y="288" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="757" y="288" width="261" height="23" rx="3" fill="#066b5e"/>
+<text x="1042" y="306" font-size="17" fill="#066b5e" font-weight="bold" text-anchor="start">300 ms</text>
+<rect x="757" y="320" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="757" y="320" width="261" height="23" rx="3" fill="#517282"/>
+<text x="1042" y="338" font-size="17" fill="#425c6f" font-weight="bold" text-anchor="start">300 ms</text>
+<rect x="40" y="360" width="1077" height="1" rx="3" fill="#e1e8ed"/>
+<text x="41" y="414" font-size="18" fill="#123247" font-weight="bold" text-anchor="start">10 ms po terminie</text>
+<rect x="333" y="379" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="333" y="379" width="44" height="23" rx="3" fill="#a04718"/>
+<text x="618" y="397" font-size="17" fill="#a04718" font-weight="bold" text-anchor="start">50 ms</text>
+<rect x="333" y="411" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="333" y="411" width="261" height="23" rx="3" fill="#517282"/>
+<text x="618" y="429" font-size="17" fill="#425c6f" font-weight="bold" text-anchor="start">300 ms</text>
+<rect x="757" y="379" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="757" y="379" width="261" height="23" rx="3" fill="#066b5e"/>
+<text x="1042" y="397" font-size="17" fill="#066b5e" font-weight="bold" text-anchor="start">300 ms</text>
+<rect x="757" y="411" width="270" height="23" rx="3" fill="#edf2f5"/>
+<rect x="757" y="411" width="261" height="23" rx="3" fill="#517282"/>
+<text x="1042" y="429" font-size="17" fill="#425c6f" font-weight="bold" text-anchor="start">300 ms</text>
+<rect x="40" y="459" width="1078" height="2" rx="3" fill="#dbe4ea"/>
+<text x="40" y="494" font-size="17" fill="#123247" font-weight="bold" text-anchor="start">Górny słupek</text>
+<text x="205" y="494" font-size="17" fill="#405d70" font-weight="normal" text-anchor="start">Ostatnia wiadomość potwierdzała wykrycie postaci.</text>
+<text x="40" y="524" font-size="17" fill="#123247" font-weight="bold" text-anchor="start">Dolny słupek</text>
+<text x="205" y="524" font-size="17" fill="#405d70" font-weight="normal" text-anchor="start">Ostatnia wiadomość zgłaszała brak postaci.</text>
+</g>
+</svg>

@@ -2,7 +2,7 @@ SHELL := /bin/bash
 JOBS ?= 2
 RUN = docker compose --profile report run --rm --no-deps experiment
 LAB = docker compose -f compose.research.yaml
-.PHONY: build test config ci tune benchmark-full benchmark-replay benchmark-holdout benchmark-altitude benchmark-faults benchmark-recovery benchmark-feedback benchmark-resume benchmark-confirmation benchmark-switch benchmark-velocity benchmark-risk benchmark-expiry benchmark-deadline benchmark-tracking inference research research-down
+.PHONY: build test config ci tune benchmark-full benchmark-replay benchmark-holdout benchmark-altitude benchmark-faults benchmark-recovery benchmark-feedback benchmark-resume benchmark-confirmation benchmark-switch benchmark-velocity benchmark-risk benchmark-expiry benchmark-deadline benchmark-delivery benchmark-tracking inference research research-down
 build:
 	docker compose build simulator
 
@@ -62,6 +62,9 @@ benchmark-expiry: build
 
 benchmark-deadline: build
 	docker compose --profile report run --rm --no-deps -v "$(CURDIR)/docs/v1.11:/baseline:ro" experiment ros2 run drone_lab deadline_eval --baseline /baseline --out /reports/deadline --jobs $(JOBS)
+
+benchmark-delivery: build
+	$(RUN) ros2 run drone_lab delivery_eval --out /reports/delivery --jobs $(JOBS)
 
 benchmark-tracking: build
 	$(RUN) ros2 run drone_lab tracking_eval --out /reports/tracking
