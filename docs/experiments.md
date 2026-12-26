@@ -160,6 +160,21 @@ docker compose --profile report run --rm --no-deps experiment \
 
 Wyniki trafiają do `reports/velocity/`. Opcja `--series` przyjmuje `reference`, `control`, `up` albo `down`. W seriach `up` i `down` program uruchamia dodatkowe loty tylko dla ziaren, w których wystąpiła korekta. W raportach JSON pole `screened` oznacza liczbę lotów bazowych, `corrected` liczbę przypadków porównywanych w czterech wariantach, a `flights` faktyczną liczbę symulacji. [Raport i definicje miar](v1.9/README.md).
 
+### Ostrzeżenia przed utratą FOLLOW
+
+Eksperyment generuje 292 loty MuJoCo. Porównuje wiek pomiaru, prostą prognozę wysokości i cztery modele regresji logistycznej na tych samych przebiegach. Ostrzeżenia powstają przy odtwarzaniu, bez wpływu na sterowanie. Domyślne ustawienia ROS 2 pozostają bez zmian.
+
+```bash
+make benchmark-risk JOBS=4
+# Po zbudowaniu obrazu można odtworzyć tylko cztery próby z wersji 1.9
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.10:/diag:ro" experiment \
+  ros2 run drone_lab risk_eval --reference-model /diag/models.json \
+  --out /reports/risk-reference --jobs 2
+```
+
+Pełny eksperyment zapisuje współczynniki i progi w `reports/risk/models.json`. Dla każdej serii powstaje plik CSV z lotami i JSON z podsumowaniem. W plikach `*-alerts.csv` są alarmy, a w `*-losses.csv` przerwy z wyprzedzeniem w milisekundach. Jednostka pól `*_tick` wynosi 10 ms. Zakres `post` mieści się w `full`, więc nie sumuj tych wierszy. [Raport, ograniczenia i definicje miar](v1.10/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

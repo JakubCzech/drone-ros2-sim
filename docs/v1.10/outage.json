@@ -1,0 +1,234 @@
+{
+  "flights": 18,
+  "min_distance": 3.491091456868873,
+  "violations": 0,
+  "gate_breaches": 0,
+  "corrections": 4,
+  "clear_flights": 0,
+  "full": {
+    "age": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 8,
+      "false_flights": 8,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "forecast": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 9,
+      "false_flights": 9,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "visual": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 10,
+      "false_flights": 8,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "height": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 10,
+      "false_flights": 9,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "joint": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 9,
+      "false_flights": 8,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "backup": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 9,
+      "false_flights": 8,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "clear_flights_warned": 0
+    }
+  },
+  "post": {
+    "age": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 4,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 4,
+          "hits": 4
+        }
+      }
+    },
+    "forecast": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 4,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 4,
+          "hits": 4
+        }
+      }
+    },
+    "visual": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 4,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 4,
+          "hits": 4
+        }
+      }
+    },
+    "height": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 4,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 4,
+          "hits": 4
+        }
+      }
+    },
+    "joint": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 4,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 4,
+          "hits": 4
+        }
+      }
+    },
+    "backup": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 4,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 4,
+          "hits": 4
+        }
+      }
+    }
+  }
+}

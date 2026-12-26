@@ -82,8 +82,17 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
         if record_guidance:
             follow = pilot.follower
             rows[-1].update(command_xy=pilot.command_xy,
+                            height_margin_m=float(state[0][2] - pilot.height*.85),
+                            estimated_vz_mps=float(state[2][2]),
+                            accepted_at_s=follow.last if follow.locked else None,
                             target_xy=follow.goal.copy() if follow.locked else None,
                             target_velocity=follow.velocity.copy() if follow.locked else None)
+            if nav.monitor is not None:
+                # After handover the IMU/GPS filter becomes the active filter.
+                imu_gps = nav.backup if nav.backup is not None else nav.filter
+                rows[-1].update(imu_margin_m=float(imu_gps.p[2] - pilot.height*.85),
+                                imu_vz_mps=float(imu_gps.v[2]),
+                                imu_sigma_m=float(np.sqrt(imu_gps.P[2, 2])))
         if sampling in FEEDBACK_MODES:
             rows[-1]['cadence_decision'] = schedule.decision
             recovered = gate.step(tick, pilot.mode, pilot.height_ok)
@@ -118,9 +127,9 @@ def metrics(rows):
                 follow_fraction=sum(r['mode']=='FOLLOW' for r in test)/len(test))
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, fields=None):
     with path.open('w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator='\n')
+        writer = csv.DictWriter(f, fieldnames=fields or rows[0].keys(), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 

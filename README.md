@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.9.0
+## Wersja 1.10.0
+
+Monitor offline ostrzega o ryzyku utraty FOLLOW na podstawie pomiarów kamery i nawigacji. W 108 lotach testowych model z zapasowym filtrem IMU/GPS przewidział **12 z 29 przerw** z medianą wyprzedzenia 200 ms. Prosta prognoza wysokości uzyskała tyle samo trafień. Model zmniejszył liczbę fałszywych alarmów **z 18 do 9**. Wszystkie trafienia dotyczyły blokady wysokości. Nadal nie udało się ostrzec przed odrzuceniem pomiaru pozycji postaci. Sterowanie i progi bezpieczeństwa pozostają bez zmian.
+
+[Wyniki 292 lotów i dziennik badań](docs/v1.10/README.md) · [Trafienia i fałszywe alarmy](docs/v1.10/warning.svg) · [Odtwarzanie w Compose](docs/experiments.md#ostrzeżenia-przed-utratą-follow)
+
+### Wersja 1.9.0
 
 Po korekcie pozycji syntetycznej postaci porównaliśmy cztery sposoby aktualizacji jej prędkości w filtrze. Przy błędzie barometru +40 cm usunięcie składowej prędkości w kierunku korekty zmniejszyło średni RMSE odstępu w pierwszej sekundzie **z 27,46 do 24,32 cm** w ośmiu próbach. Przy −40 cm poprawa wyniosła poniżej 1 mm, a w jednej próbie pojawiła się dodatkowa przerwa w śledzeniu trwająca 590 ms. Nowe warianty pozostają w symulacji offline.
 
@@ -62,6 +68,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |
 | Prędkość postaci po korekcie pozycji i reakcja regulatora | `make benchmark-velocity JOBS=4` |
 | Korekta pozycji po przełączeniu EKF, 4 warianty | `make benchmark-switch JOBS=4` |
 | Potwierdzenie wysokości przez 1, 4 lub 8 odczytów | `make benchmark-confirmation JOBS=4` |

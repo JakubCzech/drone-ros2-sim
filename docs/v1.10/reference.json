@@ -1,0 +1,282 @@
+{
+  "flights": 4,
+  "min_distance": 3.536136399598141,
+  "violations": 0,
+  "gate_breaches": 0,
+  "corrections": 4,
+  "clear_flights": 1,
+  "full": {
+    "age": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 0,
+      "missed": 4,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 2,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "forecast": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 0,
+      "missed": 4,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 2,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "visual": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 0,
+      "missed": 4,
+      "false": 1,
+      "false_flights": 1,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 2,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      },
+      "clear_flights_warned": 1
+    },
+    "height": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 0,
+      "missed": 4,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 2,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      },
+      "clear_flights_warned": 0
+    },
+    "joint": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 0,
+      "missed": 4,
+      "false": 1,
+      "false_flights": 1,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 2,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      },
+      "clear_flights_warned": 1
+    },
+    "backup": {
+      "flights": 4,
+      "losses": 4,
+      "hits": 0,
+      "missed": 4,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 2,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      },
+      "clear_flights_warned": 0
+    }
+  },
+  "post": {
+    "age": {
+      "flights": 4,
+      "losses": 3,
+      "hits": 0,
+      "missed": 3,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 1,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      }
+    },
+    "forecast": {
+      "flights": 4,
+      "losses": 3,
+      "hits": 0,
+      "missed": 3,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 1,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      }
+    },
+    "visual": {
+      "flights": 4,
+      "losses": 3,
+      "hits": 0,
+      "missed": 3,
+      "false": 1,
+      "false_flights": 1,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 1,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      }
+    },
+    "height": {
+      "flights": 4,
+      "losses": 3,
+      "hits": 0,
+      "missed": 3,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 1,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      }
+    },
+    "joint": {
+      "flights": 4,
+      "losses": 3,
+      "hits": 0,
+      "missed": 3,
+      "false": 1,
+      "false_flights": 1,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 1,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      }
+    },
+    "backup": {
+      "flights": 4,
+      "losses": 3,
+      "hits": 0,
+      "missed": 3,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {
+        "height": {
+          "events": 1,
+          "hits": 0
+        },
+        "innovation": {
+          "events": 2,
+          "hits": 0
+        }
+      }
+    }
+  }
+}

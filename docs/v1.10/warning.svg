@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="626" viewBox="0 0 1136 626" role="img" aria-labelledby="title desc">
+<title id="title">Czy można ostrzec przed utratą FOLLOW?</title>
+<desc id="desc">W 108 lotach kontrolujemy trafienia i fałszywe alarmy. Model z zapasowym filtrem przewidział 12 z 29 przerw. Liczba jego fałszywych alarmów wyniosła 9.</desc>
+<rect width="1136" height="626" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.00" y="42" font-size="29" font-weight="bold" fill="#102c40" text-anchor="start">Czy można ostrzec przed utratą FOLLOW?</text>
+<text x="36.00" y="78" font-size="18" font-weight="normal" fill="#476073" text-anchor="start">108 lotów z obrazem RGB  •  29 przerw w śledzeniu  •  wymagane wyprzedzenie od 100 do 500 ms</text>
+<rect x="32.00" y="104" width="1072.00" height="51" fill="#edf4f8" rx="0"/>
+<text x="48.00" y="136" font-size="17" font-weight="bold" fill="#102c40" text-anchor="start">Metoda</text>
+<text x="357.00" y="136" font-size="17" font-weight="bold" fill="#006e76" text-anchor="start">Trafne ostrzeżenia</text>
+<text x="733.00" y="136" font-size="17" font-weight="bold" fill="#ad4318" text-anchor="start">Fałszywe alarmy</text>
+<text x="48.00" y="190" font-size="17" font-weight="normal" fill="#102c40" text-anchor="start">Wiek pomiaru</text>
+<rect x="357.00" y="176" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<text x="686.00" y="190" font-size="19" font-weight="bold" fill="#006e76" text-anchor="end">0</text>
+<rect x="733.00" y="176" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<text x="1062.00" y="190" font-size="19" font-weight="bold" fill="#ad4318" text-anchor="end">0</text>
+<rect x="32.00" y="211" width="1072.00" height="50" fill="#f6f9fb" rx="0"/>
+<text x="48.00" y="242" font-size="17" font-weight="normal" fill="#102c40" text-anchor="start">Historia pomiarów XY</text>
+<rect x="357.00" y="228" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="357.00" y="228" width="19.59" height="16" fill="#006e76" rx="3"/>
+<text x="686.00" y="242" font-size="19" font-weight="bold" fill="#006e76" text-anchor="end">2</text>
+<rect x="733.00" y="228" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="733.00" y="228" width="156.69" height="16" fill="#ad4318" rx="3"/>
+<text x="1062.00" y="242" font-size="19" font-weight="bold" fill="#ad4318" text-anchor="end">16</text>
+<text x="48.00" y="294" font-size="17" font-weight="normal" fill="#102c40" text-anchor="start">Aktywny EKF</text>
+<rect x="357.00" y="280" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<text x="686.00" y="294" font-size="19" font-weight="bold" fill="#006e76" text-anchor="end">0</text>
+<rect x="733.00" y="280" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="733.00" y="280" width="68.55" height="16" fill="#ad4318" rx="3"/>
+<text x="1062.00" y="294" font-size="19" font-weight="bold" fill="#ad4318" text-anchor="end">7</text>
+<rect x="32.00" y="315" width="1072.00" height="50" fill="#f6f9fb" rx="0"/>
+<text x="48.00" y="346" font-size="17" font-weight="normal" fill="#102c40" text-anchor="start">Historia XY i aktywny EKF</text>
+<rect x="357.00" y="332" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="357.00" y="332" width="39.17" height="16" fill="#006e76" rx="3"/>
+<text x="686.00" y="346" font-size="19" font-weight="bold" fill="#006e76" text-anchor="end">4</text>
+<rect x="733.00" y="332" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="733.00" y="332" width="107.72" height="16" fill="#ad4318" rx="3"/>
+<text x="1062.00" y="346" font-size="19" font-weight="bold" fill="#ad4318" text-anchor="end">11</text>
+<text x="48.00" y="398" font-size="17" font-weight="normal" fill="#102c40" text-anchor="start">Prognoza IMU/GPS</text>
+<rect x="357.00" y="384" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="357.00" y="384" width="117.52" height="16" fill="#006e76" rx="3"/>
+<text x="686.00" y="398" font-size="19" font-weight="bold" fill="#006e76" text-anchor="end">12</text>
+<rect x="733.00" y="384" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="733.00" y="384" width="176.28" height="16" fill="#ad4318" rx="3"/>
+<text x="1062.00" y="398" font-size="19" font-weight="bold" fill="#ad4318" text-anchor="end">18</text>
+<rect x="32.00" y="419" width="1072.00" height="50" fill="#edf8f6" rx="0"/>
+<text x="48.00" y="450" font-size="17" font-weight="bold" fill="#102c40" text-anchor="start">Model z zapasowym EKF</text>
+<rect x="357.00" y="436" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="357.00" y="436" width="117.52" height="16" fill="#006e76" rx="3"/>
+<text x="686.00" y="450" font-size="19" font-weight="bold" fill="#006e76" text-anchor="end">12</text>
+<rect x="733.00" y="436" width="284.00" height="16" fill="#e2ebef" rx="3"/>
+<rect x="733.00" y="436" width="88.14" height="16" fill="#ad4318" rx="3"/>
+<text x="1062.00" y="450" font-size="19" font-weight="bold" fill="#ad4318" text-anchor="end">9</text>
+<rect x="32.00" y="478" width="1072.00" height="1" fill="#d4e3eb" rx="0"/>
+<text x="36.00" y="513" font-size="17" font-weight="normal" fill="#476073" text-anchor="start">Trafienie liczymy najwyżej raz na przerwę. Fałszywy alarm oznacza brak przerwy przez kolejne 500 ms.</text>
+<rect x="32.00" y="540" width="1072.00" height="66" fill="#102c40" rx="6"/>
+<text x="49.00" y="580" font-size="18" font-weight="bold" fill="#fff" text-anchor="start">Gdy kamera gaśnie na sekundę</text>
+<text x="399.00" y="580" font-size="17" font-weight="normal" fill="#e1f2f5" text-anchor="start">Wiek pomiaru dał 18 trafień na 18 przerw i 8 fałszywych alarmów.</text>
+</g></svg>
