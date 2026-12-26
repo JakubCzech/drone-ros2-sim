@@ -28,7 +28,7 @@ def jobs(seeds=SEEDS, cases=tuple(CASES)):
             for fault, policy in ARMS]
 
 
-def flight(job, exchange=None):
+def flight(job, exchange=None, *, channel=None):
     seed, case, fault, policy = job
     link = None
     if (fault, policy) in CONTROLS:
@@ -39,7 +39,7 @@ def flight(job, exchange=None):
             camera = ModeReserve(PERIOD, following=lambda: pilot.mode == 'FOLLOW')
             camera.fixed_limit = MAX_WAIT
     else:
-        link = ModeChannel(policy, fault, exchange)
+        link = channel if channel is not None else ModeChannel(policy, fault, exchange)
         pilot = ReportingPilot(channel=link, controller='pid', follow_xy=True)
         camera = ReceivingCamera(channel=link)
     config = dict(research.conditions(seed), scenario='combined', delay_ticks=10)

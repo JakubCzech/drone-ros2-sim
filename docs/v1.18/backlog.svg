@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="614" viewBox="0 0 1240 614" role="img" aria-labelledby="title desc">
+<title id="title">Wiek informacji o trybie lotu po pauzie odbiornika</title>
+<desc id="desc">W modelu kolejki odczyt do czterech wiadomości na krok obniża 95. percentyl wieku stanu z 250 do 50 ms. Dodatkowy znacznik zachowuje informację o wejściu w HOLD. Z prawej wyniki osobnego odtworzenia ROS 2.</desc>
+<rect width="1240" height="614" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="32" fill="#143348" font-weight="700" text-anchor="start">Jaki stan widzi kamera po pauzie odbiornika?</text>
+<text x="36" y="90" font-size="19" fill="#405d70" font-weight="400" text-anchor="start">90 sekwencji na wariant   /   3 ziarna symulacji   /   6 scenariuszy kamery   /   5 profili odbioru</text>
+<line x1="36" y1="116" x2="1204" y2="116" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="161" font-size="21" fill="#143348" font-weight="700" text-anchor="start">Obsługa kolejki</text>
+<text x="340" y="161" font-size="21" fill="#143348" font-weight="700" text-anchor="start">Model w MuJoCo</text>
+<text x="793" y="161" font-size="21" fill="#143348" font-weight="700" text-anchor="start">Odtworzenie w ROS 2 po poprawce</text>
+<text x="36" y="202" font-size="16" fill="#405d70" font-weight="400" text-anchor="start">Pojemność i limit na krok</text>
+<text x="340" y="202" font-size="16" fill="#405d70" font-weight="400" text-anchor="start">Wiek stanu, P95 [ms]</text>
+<text x="743" y="202" font-size="16" fill="#405d70" font-weight="400" text-anchor="end">Brak śladu HOLD</text>
+<text x="793" y="202" font-size="16" fill="#405d70" font-weight="400" text-anchor="start">Wiek stanu, P95 [ms]</text>
+<text x="1196" y="202" font-size="16" fill="#405d70" font-weight="400" text-anchor="end">Brak śladu HOLD</text>
+<line x1="760" y1="142" x2="760" y2="459" stroke="#d1dfe6" stroke-width="1"/>
+<text x="36" y="260" font-size="17" fill="#326282" font-weight="700" text-anchor="start">1 miejsce, 1 odczyt</text>
+<line x1="340" y1="253" x2="560" y2="253" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="340" y="244" width="85.0" height="18" rx="3" fill="#326282"/>
+<text x="434.0" y="260" font-size="18" fill="#326282" font-weight="700" text-anchor="start">250</text>
+<text x="743" y="260" font-size="18" fill="#143348" font-weight="400" text-anchor="end">21 / 90</text>
+<line x1="793" y1="253" x2="1013" y2="253" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="793" y="244" width="217.60000000000002" height="18" rx="3" fill="#326282"/>
+<text x="1019.6" y="260" font-size="18" fill="#326282" font-weight="700" text-anchor="start">640</text>
+<text x="1196" y="260" font-size="18" fill="#143348" font-weight="400" text-anchor="end">21 / 90</text>
+<text x="36" y="320" font-size="17" fill="#a3431a" font-weight="700" text-anchor="start">4 miejsca, 1 odczyt</text>
+<line x1="340" y1="313" x2="560" y2="313" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="340" y="304" width="119.00000000000001" height="18" rx="3" fill="#a3431a"/>
+<text x="468.0" y="320" font-size="18" fill="#a3431a" font-weight="700" text-anchor="start">350</text>
+<text x="743" y="320" font-size="18" fill="#143348" font-weight="400" text-anchor="end">3 / 90</text>
+<line x1="793" y1="313" x2="1013" y2="313" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="793" y="304" width="217.60000000000002" height="18" rx="3" fill="#a3431a"/>
+<text x="1019.6" y="320" font-size="18" fill="#a3431a" font-weight="700" text-anchor="start">640</text>
+<text x="1196" y="320" font-size="18" fill="#143348" font-weight="400" text-anchor="end">8 / 90</text>
+<text x="36" y="380" font-size="17" fill="#006b5f" font-weight="700" text-anchor="start">4 miejsca, do 4 odczytów</text>
+<line x1="340" y1="373" x2="560" y2="373" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="340" y="364" width="17.0" height="18" rx="3" fill="#006b5f"/>
+<text x="366.0" y="380" font-size="18" fill="#006b5f" font-weight="700" text-anchor="start">50</text>
+<text x="743" y="380" font-size="18" fill="#143348" font-weight="400" text-anchor="end">3 / 90</text>
+<line x1="793" y1="373" x2="1013" y2="373" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="793" y="364" width="217.60000000000002" height="18" rx="3" fill="#006b5f"/>
+<text x="1019.6" y="380" font-size="18" fill="#006b5f" font-weight="700" text-anchor="start">640</text>
+<text x="1196" y="380" font-size="18" fill="#143348" font-weight="400" text-anchor="end">6 / 90</text>
+<text x="36" y="440" font-size="17" fill="#006b5f" font-weight="700" text-anchor="start">Jak wyżej + czas HOLD</text>
+<line x1="340" y1="433" x2="560" y2="433" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="340" y="424" width="17.0" height="18" rx="3" fill="#006b5f"/>
+<text x="366.0" y="440" font-size="18" fill="#006b5f" font-weight="700" text-anchor="start">50</text>
+<text x="743" y="440" font-size="18" fill="#143348" font-weight="400" text-anchor="end">0 / 90</text>
+<line x1="793" y1="433" x2="1013" y2="433" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="793" y="424" width="217.60000000000002" height="18" rx="3" fill="#006b5f"/>
+<text x="1019.6" y="440" font-size="18" fill="#006b5f" font-weight="700" text-anchor="start">640</text>
+<text x="1196" y="440" font-size="18" fill="#143348" font-weight="400" text-anchor="end">5 / 90</text>
+<line x1="36" y1="478" x2="1204" y2="478" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="519" font-size="17" fill="#405d70" font-weight="400" text-anchor="start">P95 w ROS 2 obejmuje 89 odczytów w dwóch pierwszych wierszach i 90 w pozostałych. Puste próby pomijamy.</text>
+<text x="36" y="565" font-size="20" fill="#143348" font-weight="700" text-anchor="start">W symulacji 95. percentyl czasu poza FOLLOW wyniósł 700 ms dla każdego wariantu.</text>
+</g>
+</svg>

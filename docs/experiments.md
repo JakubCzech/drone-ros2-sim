@@ -323,6 +323,39 @@ python3 docs/v1.17/check.py --dir reports/mode --dds
 
 W `reports/mode/` główna seria zapisuje `flights.csv`, `pairs.csv` i `summary.json`. W parach dodatnie `gain_ms` oznacza krótszą przerwę względem braku informacji zwrotnej, a dodatnie `delay_vs_local_ms` dłuższą względem odczytu po poprzednim kroku. `extra` oznacza wcześniejsze zdjęcie po powrocie do FOLLOW, zaś `no_gain` obejmuje wszystkie przesunięcia bez skrócenia przerwy. Próba ROS zapisuje `dds_flights.csv` i `dds.json`. Bez niej pomiń flagę `--dds`. Plik `budget.csv` zawiera odtworzone decyzje dla lotów, w których sterownik zdążył wrócić przed decyzją kamery.
 
+### Pauzy odbiornika trybu
+
+[Eksperyment 1.18](v1.18/README.md) rozdziela pojemność kolejki, liczbę odczytów w kroku i pamięć o ostatnim wejściu w HOLD. W 360 lotach MuJoCo czas wyznacza symulator. Druga próba odtwarza te same 90 sekwencji wiadomości w czasie rzeczywistym w dwóch procesach ROS 2 na jednym hoście.
+
+```bash
+# Sprawdzenie opublikowanych wyników samym Pythonem 3.10+
+python3 docs/v1.18/check.py --dds --initial --pilot
+
+# Budowa i pełna seria w MuJoCo
+make benchmark-backlog JOBS=4
+
+# Opcjonalna próba 20 lotów w osobnym katalogu
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab backlog_eval --seed 1986 --case edge90 --jobs 2 \
+  --out /reports/backlog-edge90
+
+# Dodatkowe testy obsługi kolejki w rclpy
+docker run --rm --network none -v "$PWD/docs/v1.18:/probe:ro" \
+  drone-lab:lyrical python /probe/check_dispatch.py -v
+
+# Odtworzenie strumieni z pełnej serii. Publikujący nie czeka na odczyty.
+docker run --rm --init --network none -w /lab \
+  -e ROS_DOMAIN_ID=88 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+  -e FASTDDS_BUILTIN_TRANSPORTS=UDPv4 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+  -e ROS_STATIC_PEERS=127.0.0.1 -e LP_NUM_THREADS=1 \
+  -v "$PWD/docs/v1.18:/probe:ro" -v "$PWD/reports:/reports" \
+  drone-lab:lyrical python /probe/pace.py --streams /reports/backlog/streams.csv \
+  --out /reports/backlog
+python3 docs/v1.18/check.py --dir reports/backlog --dds
+```
+
+W `reports/backlog/` symulacja zapisuje loty, różnice względem `open/latest`, dane wejściowe do odtworzenia i podsumowanie. Skrypt kontrolny wymaga pełnej siatki lotów. Pomiń `--dds`, jeśli sprawdzasz samą symulację. Flaga `--pilot` dodatkowo sprawdza zapis wcześniejszej próby dla ziarna 1975 w podkatalogu `pilot/`. Aby odtworzyć pełną próbę przed poprawką, powtórz polecenie z `pace.py`, zmieniając końcówkę na `--out /reports/backlog/initial --stop-on-empty`. Wtedy dodaj `--initial` do wywołania `check.py`. Terminy wywołań ROS zależą od obciążenia komputera. Kontrola odtwarza decyzje z lokalnych znaczników czasu, więc różnice w samych czasach między uruchomieniami są dopuszczalne.
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

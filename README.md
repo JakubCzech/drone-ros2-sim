@@ -6,7 +6,15 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.17.0
+## Wersja 1.18.0
+
+Po pauzie odbiornika kamera może odczytać do czterech wiadomości o trybie lotu w jednym kroku. W 360 lotach MuJoCo **95. percentyl wieku informacji spadł z 250 do 50 ms** względem kolejki na jedną wiadomość. Znacznik wejścia w HOLD pozwolił rozpoznać także krótkie przerwy. Czas powrotu do FOLLOW pozostał taki sam.
+
+W osobnej próbie ROS 2 z kolejką na cztery wiadomości kamera przyspieszyła zdjęcie mimo powrotu do FOLLOW w **7 z 90 przypadków** przy odczycie grupowym i w 25 przy pojedynczym. P95 wieku informacji wyniósł 640 ms w obu wariantach. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.18/README.md) · [Porównanie odbiorników](docs/v1.18/backlog.svg) · [Odtwarzanie w Compose i ROS 2](docs/experiments.md#pauzy-odbiornika-trybu)
+
+### Wersja 1.17.0
 
 Kamera w eksperymencie sprawdza, kiedy sterownik wysłał informację o trybie lotu. W próbach z opóźnieniami, przerwami w transmisji i powtórkami starych wiadomości **95. percentyl przerwy w FOLLOW spadł z 850 do 700 ms** względem odbioru samego tekstu co 100 ms. To wynik równy lokalnemu odczytowi z 1.16. Dodatkowa wiadomość przy zmianie trybu ograniczyła liczbę przesunięć zdjęć po odzyskaniu FOLLOW. Domyślny sterownik i tematy ROS pozostały bez zmian.
 
@@ -115,6 +123,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 | Nierówne opóźnienia kamery po sprzecznej detekcji | `make benchmark-jitter JOBS=4` |
 | Limit oczekiwania i decyzja o zdjęciu na podstawie trybu lotu | `make benchmark-latency JOBS=4` |
 | Opóźnione lub utracone komunikaty o trybie lotu | `make benchmark-mode JOBS=4` |
+| Pauzy odbiornika i historia HOLD | `make benchmark-backlog JOBS=4` |
 | Dokładność limitu 800 ms i porównanie z 234 lotami z wersji 1.11 | `make benchmark-deadline JOBS=4` |
 | Opóźniony wynik kamery, utrata wiadomości i zasłonięcie postaci | `make benchmark-expiry JOBS=4` |
 | Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |
