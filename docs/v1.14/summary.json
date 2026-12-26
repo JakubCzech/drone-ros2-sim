@@ -1,0 +1,117 @@
+{
+  "flights": 432,
+  "violations": 0,
+  "gate_breaches": 0,
+  "immediate": {
+    "conflicts": {
+      "flights": 96,
+      "withdrawn_ticks": 96,
+      "affected": 36,
+      "max_reaction_ms": 0,
+      "interruptions": 96,
+      "median_recovery_ms": 310.0,
+      "mean_outside_ms": 325,
+      "max_delta_a_mps2": 3.7523722576251486,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.3117148440800291,
+      "mean_alt_rmse_m": 0.06875208200803076
+    },
+    "clean": {
+      "flights": 12,
+      "withdrawn_ticks": 0,
+      "affected": 0,
+      "max_reaction_ms": null,
+      "interruptions": 0,
+      "median_recovery_ms": null,
+      "mean_outside_ms": 0,
+      "max_delta_a_mps2": 1.2792111523558256,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.3132003730253009,
+      "mean_alt_rmse_m": 0.06872839893275456
+    }
+  },
+  "wait": {
+    "conflicts": {
+      "flights": 96,
+      "withdrawn_ticks": 0,
+      "affected": 0,
+      "max_reaction_ms": 0,
+      "interruptions": 96,
+      "median_recovery_ms": 310.0,
+      "mean_outside_ms": 328.125,
+      "max_delta_a_mps2": 3.7606560495438695,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.31171541527510843,
+      "mean_alt_rmse_m": 0.06875310161507886
+    },
+    "clean": {
+      "flights": 12,
+      "withdrawn_ticks": 0,
+      "affected": 0,
+      "max_reaction_ms": null,
+      "interruptions": 6,
+      "median_recovery_ms": 50.0,
+      "mean_outside_ms": 25,
+      "max_delta_a_mps2": 3.047010090022885,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.31309259280176444,
+      "mean_alt_rmse_m": 0.0687262463608369
+    }
+  },
+  "camera": {
+    "conflicts": {
+      "flights": 96,
+      "withdrawn_ticks": 96,
+      "affected": 36,
+      "max_reaction_ms": 0,
+      "interruptions": 96,
+      "median_recovery_ms": 160.0,
+      "mean_outside_ms": 175,
+      "max_delta_a_mps2": 3.5302747005055912,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.31373675197074646,
+      "mean_alt_rmse_m": 0.06873742574778924
+    },
+    "clean": {
+      "flights": 12,
+      "withdrawn_ticks": 0,
+      "affected": 0,
+      "max_reaction_ms": null,
+      "interruptions": 0,
+      "median_recovery_ms": null,
+      "mean_outside_ms": 0,
+      "max_delta_a_mps2": 1.2792111523558256,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.3132003730253009,
+      "mean_alt_rmse_m": 0.06872839893275456
+    }
+  },
+  "advance": {
+    "conflicts": {
+      "flights": 96,
+      "withdrawn_ticks": 0,
+      "affected": 0,
+      "max_reaction_ms": 0,
+      "interruptions": 96,
+      "median_recovery_ms": 160.0,
+      "mean_outside_ms": 178.125,
+      "max_delta_a_mps2": 3.5302747005055912,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.31384113355541704,
+      "mean_alt_rmse_m": 0.06873901887929522
+    },
+    "clean": {
+      "flights": 12,
+      "withdrawn_ticks": 0,
+      "affected": 0,
+      "max_reaction_ms": null,
+      "interruptions": 6,
+      "median_recovery_ms": 50.0,
+      "mean_outside_ms": 25,
+      "max_delta_a_mps2": 3.047010090022885,
+      "min_distance_m": 3.550204809599807,
+      "mean_range_rmse_m": 0.31309259280176444,
+      "mean_alt_rmse_m": 0.0687262463608369
+    }
+  }
+}

@@ -21,7 +21,7 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
              gains=(1., 1., 1.), force_n=.032, light=1., delay_ticks=10, noise=1., period=20,
              sampling='fixed', blackout=None, occlusion=None, notice_ticks=1, confirm_ticks=1,
              switch_tracker=None, record_guidance=False, result_transport=None,
-             pilot_factory=None):
+             pilot_factory=None, schedule_factory=None):
     if notice_ticks < 1:
         raise ValueError('A notice can only affect a later simulation tick')
     pilot = (pilot_factory or Pilot)(controller=controller, follow_xy=True)
@@ -29,7 +29,7 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
         if estimator != 'ekf_guard' or switch_tracker.started:
             raise ValueError('Use a fresh switch tracker with ekf_guard')
         pilot.follower = switch_tracker
-    schedule = CaptureSchedule(period, sampling)
+    schedule = (schedule_factory or CaptureSchedule)(period, sampling)
     gate = HeightRecovery(confirm_ticks)
     notices = {}
     s, nav = Simulation(), Navigation(estimator, seed)

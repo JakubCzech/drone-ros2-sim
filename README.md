@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.13.0
+## Wersja 1.14.0
+
+W 432 lotach CF2X porównaliśmy cztery sposoby obsługi sprzecznych wyników z jednego zdjęcia. Przy stałym opóźnieniu potwierdzeń bufor 50 ms i wcześniejsze zdjęcie skróciły średni czas poza FOLLOW **z 325 do 178 ms**. Liczba kroków z później wycofanym pomiarem spadła z 96 do 0. W osobnym teście ze zmiennym opóźnieniem powrót trwał dłużej w 7 z 25 par. Oba rozwiązania pozostają w eksperymencie offline.
+
+[Wyniki i dziennik badań](docs/v1.14/README.md) · [Wpływ opóźnienia kamery](docs/v1.14/retraction.svg) · [Odtwarzanie w Compose](docs/experiments.md#wycofanie-pomiaru-po-kroku-sterowania)
+
+### Wersja 1.13.0
 
 Sterownik CF2X odrzuca sprzeczne wyniki dotyczące tego samego zdjęcia. W 270 lotach sprawdziliśmy opóźnienia, duplikaty i dostawy poza kolejnością. Odwrócenie kolejności sprzecznych wyników zmieniło lot w **27 z 27 par w wersji 1.12 i w 0 z 27 po poprawce**. Przy konflikcie średni czas poza FOLLOW wzrósł ze 160 do 303 ms. W osobnej próbie ROS 2 powiększenie kolejki odbiornika z jednej do dwóch wiadomości pozwoliło odebrać w całości 60 z 60 par.
 
@@ -87,6 +93,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 | Eksperyment | Polecenie |
 |---|---|
 | Opóźnione, powtórzone i sprzeczne wyniki kamery | `make benchmark-delivery JOBS=4` |
+| Wycofanie pomiaru między krokami sterownika i powrót do FOLLOW | `make benchmark-retraction JOBS=4` |
 | Dokładność limitu 800 ms i porównanie z 234 lotami z wersji 1.11 | `make benchmark-deadline JOBS=4` |
 | Opóźniony wynik kamery, utrata wiadomości i zasłonięcie postaci | `make benchmark-expiry JOBS=4` |
 | Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |

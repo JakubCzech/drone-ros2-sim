@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="610" viewBox="0 0 1220 610" role="img" aria-labelledby="title desc">
+<title id="title">Wcześniejsze zdjęcie a powrót do FOLLOW</title>
+<desc id="desc">Przy stałym opóźnieniu zdjęć potwierdzających bufor i wcześniejsze zdjęcie skracają średnią przerwę z 325 do 178 ms w locie. W próbie statycznej ze zmiennym opóźnieniem w 7 z 25 par powrót trwa dłużej.</desc>
+<rect width="1220" height="610" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="50" fill="#103047" font-size="32" font-weight="700" text-anchor="start">Kiedy wcześniejsze zdjęcie skraca przerwę w FOLLOW?</text>
+<text x="37" y="84" fill="#415D71" font-size="18" font-weight="400" text-anchor="start">CF2X   /   ROS 2 Lyrical   /   100 kroków sterowania na sekundę</text>
+<rect x="35" y="105" width="1148" height="2" rx="0" fill="#D7E3E8"/>
+<rect x="640" y="131" width="1" height="415" rx="0" fill="#D7E3E8"/>
+<text x="36" y="150" fill="#103047" font-size="23" font-weight="700" text-anchor="start">Loty ze sprzecznymi wynikami</text>
+<text x="36" y="180" fill="#415D71" font-size="17" font-weight="400" text-anchor="start">96 lotów na wariant · potwierdzenia po 100 ms</text>
+<text x="36" y="224" fill="#415D71" font-size="18" font-weight="700" text-anchor="start">Średni czas poza FOLLOW</text>
+<text x="590" y="224" fill="#415D71" font-size="18" font-weight="700" text-anchor="end">Kroki¹</text>
+<text x="36" y="262" fill="#103047" font-size="17" font-weight="700" text-anchor="start">Wersja 1.13</text>
+<rect x="37" y="273" width="325" height="14" rx="4" fill="#346292"/>
+<text x="373" y="287" fill="#103047" font-size="17" font-weight="700" text-anchor="start">325,0 ms</text>
+<text x="585" y="277" fill="#103047" font-size="21" font-weight="700" text-anchor="end">96</text>
+<text x="36" y="330" fill="#103047" font-size="17" font-weight="700" text-anchor="start">Bufor 50 ms</text>
+<rect x="37" y="341" width="328.125" height="14" rx="4" fill="#346292"/>
+<text x="376.125" y="355" fill="#103047" font-size="17" font-weight="700" text-anchor="start">328,1 ms</text>
+<text x="585" y="345" fill="#103047" font-size="21" font-weight="700" text-anchor="end">0</text>
+<text x="36" y="398" fill="#103047" font-size="17" font-weight="700" text-anchor="start">Wcześniejsze zdjęcie</text>
+<rect x="37" y="409" width="175" height="14" rx="4" fill="#046655"/>
+<text x="223" y="423" fill="#103047" font-size="17" font-weight="700" text-anchor="start">175,0 ms</text>
+<text x="585" y="413" fill="#103047" font-size="21" font-weight="700" text-anchor="end">96</text>
+<text x="36" y="466" fill="#103047" font-size="17" font-weight="700" text-anchor="start">Obie zmiany</text>
+<rect x="37" y="477" width="178.125" height="14" rx="4" fill="#046655"/>
+<text x="226.125" y="491" fill="#103047" font-size="17" font-weight="700" text-anchor="start">178,1 ms</text>
+<text x="585" y="481" fill="#103047" font-size="21" font-weight="700" text-anchor="end">0</text>
+<text x="36" y="535" fill="#415D71" font-size="16" font-weight="400" text-anchor="start">¹ Łączna liczba kroków z później wycofanym pomiarem.</text>
+<text x="675" y="150" fill="#103047" font-size="21" font-weight="700" text-anchor="start">Próba statyczna ze zmiennym opóźnieniem</text>
+<text x="675" y="180" fill="#415D71" font-size="17" font-weight="400" text-anchor="start">Zysk obu zmian względem 1.13 w ms</text>
+<text x="940" y="219" fill="#415D71" font-size="17" font-weight="700" text-anchor="middle">Opóźnienie drugiego wyniku (ms)</text>
+<text x="780" y="249" fill="#415D71" font-size="16" font-weight="700" text-anchor="middle">40</text>
+<text x="862" y="249" fill="#415D71" font-size="16" font-weight="700" text-anchor="middle">100</text>
+<text x="944" y="249" fill="#415D71" font-size="16" font-weight="700" text-anchor="middle">190</text>
+<text x="1026" y="249" fill="#415D71" font-size="16" font-weight="700" text-anchor="middle">200</text>
+<text x="1108" y="249" fill="#415D71" font-size="16" font-weight="700" text-anchor="middle">280</text>
+<text x="725" y="286" fill="#415D71" font-size="16" font-weight="700" text-anchor="end">40</text>
+<rect x="741" y="260" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="780" y="287" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="823" y="260" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="862" y="287" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="905" y="260" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="944" y="287" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="987" y="260" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1026" y="287" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<rect x="1069" y="260" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1108" y="287" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<text x="725" y="330" fill="#415D71" font-size="16" font-weight="700" text-anchor="end">100</text>
+<rect x="741" y="304" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="780" y="331" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="823" y="304" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="862" y="331" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="905" y="304" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="944" y="331" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="987" y="304" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1026" y="331" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<rect x="1069" y="304" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1108" y="331" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<text x="725" y="374" fill="#415D71" font-size="16" font-weight="700" text-anchor="end">190</text>
+<rect x="741" y="348" width="78" height="40" rx="4" fill="#FFD8C6"/>
+<text x="780" y="375" fill="#A4431B" font-size="18" font-weight="700" text-anchor="middle">−310</text>
+<rect x="823" y="348" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="862" y="375" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="905" y="348" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="944" y="375" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="987" y="348" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1026" y="375" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<rect x="1069" y="348" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1108" y="375" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<text x="725" y="418" fill="#415D71" font-size="16" font-weight="700" text-anchor="end">200</text>
+<rect x="741" y="392" width="78" height="40" rx="4" fill="#FFD8C6"/>
+<text x="780" y="419" fill="#A4431B" font-size="18" font-weight="700" text-anchor="middle">−310</text>
+<rect x="823" y="392" width="78" height="40" rx="4" fill="#FFD8C6"/>
+<text x="862" y="419" fill="#A4431B" font-size="18" font-weight="700" text-anchor="middle">−250</text>
+<rect x="905" y="392" width="78" height="40" rx="4" fill="#B3E4D6"/>
+<text x="944" y="419" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+150</text>
+<rect x="987" y="392" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1026" y="419" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<rect x="1069" y="392" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1108" y="419" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<text x="725" y="462" fill="#415D71" font-size="16" font-weight="700" text-anchor="end">280</text>
+<rect x="741" y="436" width="78" height="40" rx="4" fill="#FFD8C6"/>
+<text x="780" y="463" fill="#A4431B" font-size="18" font-weight="700" text-anchor="middle">−310</text>
+<rect x="823" y="436" width="78" height="40" rx="4" fill="#FFD8C6"/>
+<text x="862" y="463" fill="#A4431B" font-size="18" font-weight="700" text-anchor="middle">−250</text>
+<rect x="905" y="436" width="78" height="40" rx="4" fill="#FEECE4"/>
+<text x="944" y="463" fill="#A4431B" font-size="18" font-weight="700" text-anchor="middle">−160</text>
+<rect x="987" y="436" width="78" height="40" rx="4" fill="#FEECE4"/>
+<text x="1026" y="463" fill="#A4431B" font-size="18" font-weight="700" text-anchor="middle">−150</text>
+<rect x="1069" y="436" width="78" height="40" rx="4" fill="#DFF3EE"/>
+<text x="1108" y="463" fill="#046655" font-size="18" font-weight="700" text-anchor="middle">+100</text>
+<text x="675" y="505" fill="#415D71" font-size="16" font-weight="400" text-anchor="start">Wiersze podają opóźnienie pierwszego wyniku (ms).</text>
+<text x="675" y="535" fill="#046655" font-size="17" font-weight="700" text-anchor="start">+ krótsza przerwa</text>
+<text x="936" y="535" fill="#A4431B" font-size="17" font-weight="700" text-anchor="start">− dłuższa przerwa</text>
+<rect x="35" y="559" width="1148" height="1" rx="0" fill="#D7E3E8"/>
+<text x="36" y="591" fill="#103047" font-size="17" font-weight="400" text-anchor="start">W locie każdy wariant wykorzystał 44 zdjęcia. W próbie statycznej obie zmiany opóźniły powrót w 7 z 25 par.</text>
+</g>
+</svg>

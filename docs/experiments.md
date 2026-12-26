@@ -219,6 +219,27 @@ docker compose --profile report run --rm --no-deps \
 
 W `reports/delivery/` znajdziesz wyniki pojedynczych lotów (`flights.csv`), porównania kolejności (`orders.csv`), grupy według czasu i rodzaju dostawy (`groups.csv`) oraz podsumowanie (`summary.json`). Pole `recovery_ms` ma wartość 0 przy braku przerwy. Mediana w grupie obejmuje wyłącznie przerwy zakończone powrotem. Test kolejki wypisuje JSON. Pole `both` liczy odebrane pary, a `visible` pary zakończone dodatnim wynikiem. [Metoda, ograniczenia i źródła](v1.13/README.md).
 
+### Wycofanie pomiaru po kroku sterowania
+
+W 432 lotach CF2X sprawdzamy, czy sterownik zdąży użyć detekcji, zanim dostanie sprzeczny wynik z tego samego zdjęcia. Między odbiorami wykonuje 0, 1, 2 lub 5 kroków. W każdej grupie porównujemy sterownik z 1.13, oczekiwanie 50 ms na korektę opóźnionej detekcji, wcześniejsze zdjęcie potwierdzające i połączenie obu zmian. Warianty są dostępne wyłącznie w eksperymencie offline.
+
+```bash
+make benchmark-retraction JOBS=4
+# Po zbudowaniu obrazu można ograniczyć test do 72 lotów
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab retraction_eval --seed 1836 --out /reports/retraction-1836 --jobs 3
+# Osobno 462 próby z nieruchomym modelem i różnymi czasami dostawy
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.14:/probe:ro" experiment \
+  python /probe/timing.py --out /reports/retraction/timing.csv
+# 100 prób statycznych ze zmiennym opóźnieniem dwóch potwierdzeń
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.14:/probe:ro" experiment \
+  python /probe/jitter.py --out /reports/retraction/jitter.csv
+```
+
+W `reports/retraction/` plik `flights.csv` zawiera pomiary z każdego lotu. W `pairs.csv` dodatnie `net_gain_ms` oznacza krótszy czas poza FOLLOW po obu zmianach względem 1.13. Pola `camera_gain_ms` i `camera_gain_after_wait_ms` pokazują zysk z wcześniejszej klatki przy obu sposobach odbioru. Pliki `groups.csv` i `summary.json` podsumowują wyniki. [Raport i ograniczenia](v1.14/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.
