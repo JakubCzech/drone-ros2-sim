@@ -240,6 +240,31 @@ docker compose --profile report run --rm --no-deps \
 
 W `reports/retraction/` plik `flights.csv` zawiera pomiary z każdego lotu. W `pairs.csv` dodatnie `net_gain_ms` oznacza krótszy czas poza FOLLOW po obu zmianach względem 1.13. Pola `camera_gain_ms` i `camera_gain_after_wait_ms` pokazują zysk z wcześniejszej klatki przy obu sposobach odbioru. Pliki `groups.csv` i `summary.json` podsumowują wyniki. [Raport i ograniczenia](v1.14/README.md).
 
+### Zmienny czas dostawy potwierdzeń
+
+Porównanie offline obejmuje 300 lotów CF2X. Po dwóch sprzecznych odpowiedziach na jedno zdjęcie zmieniamy czasy dostawy dwóch następnych wyników. Cztery warianty korzystają z tego samego obrazu początkowego, modelu dynamiki i budżetu 44 zdjęć na lot. Pełna macierz zawiera trzy ziarna i po 25 par opóźnień na wariant.
+
+```bash
+make benchmark-jitter JOBS=4
+# Opcjonalnie tylko 100 lotów dla jednego ziarna
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab jitter_eval --seed 1849 --out /reports/jitter-1849 --jobs 3
+# Dodatkowe 820 prób przy stałej pozie, także z utratą wyników
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.15:/probe:ro" experiment \
+  python /probe/sensitivity.py --out /reports/jitter/sensitivity.csv
+# Osobne 160 lotów z zakłóceniami także trzeciej odpowiedzi
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.15:/probe:ro" experiment \
+  python /probe/transfer.py --out /reports/jitter/transfer.csv --jobs 4
+# Kontrola zapisanych tabel bez ROS i MuJoCo, wystarczy Python 3
+python3 docs/v1.15/check.py
+# Kontrola wyników własnego pełnego powtórzenia
+python3 docs/v1.15/check.py --dir reports/jitter
+```
+
+W katalogu `reports/jitter/` powstają miary lotów (`flights.csv`), porównania czterech wariantów w identycznych warunkach (`pairs.csv`) oraz statystyki (`summary.json`). Dodatnie `spread_gain_ms` oznacza krótszą przerwę po rozłożeniu przesunięcia, a dodatnie `receipt_gain_ms` dodatkową poprawę po uwzględnieniu odbioru. W obu dodatkowych tabelach puste pole opóźnienia oznacza utratę wyniku. W `transfer.csv` można zestawić czas z próby statycznej (`static_ms`) i z lotu (`outside_ms`). [Wyniki, źródła i ograniczenia](v1.15/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

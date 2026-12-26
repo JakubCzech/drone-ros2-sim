@@ -74,6 +74,10 @@ def validate(job, trace):
         required.append((first+gap, TARGET, case == 'negative_first'))
     if arrivals != required:
         raise ValueError('Missing or reordered fault injection')
+    check_observation_ages(trace)
+
+
+def check_observation_ages(trace):
     for i, row in enumerate(trace):
         stamp = tick(row['accepted_at_s'])
         if (stamp is not None) != (row['mode'] == 'FOLLOW'):
@@ -89,6 +93,12 @@ def measure(job, trace):
     seed, offset, case, gap, policy = job
     first = DEADLINE+offset
     dispute = None if case == 'single' else first+gap
+    return dict(seed=seed, offset_ms=offset*10, case=case, gap_ms=gap*10, policy=policy,
+                **recovery_metrics(trace, first, dispute))
+
+
+def recovery_metrics(trace, first, dispute):
+    """Shared metrics for retractions and variable confirmation latency."""
     modes = [r['mode'] for r in trace]
     losses = [i for i in range(START, END) if modes[i-1] == 'FOLLOW' and modes[i] != 'FOLLOW']
     lost = losses[0] if losses else None
@@ -111,8 +121,7 @@ def measure(job, trace):
         raise ValueError('Non-finite motion')
     changes = np.linalg.norm(np.diff(motion[START-1:, :2], axis=0), axis=1)
     stats = diagnostics(trace)
-    row = dict(seed=seed, offset_ms=offset*10, case=case, gap_ms=gap*10, policy=policy,
-               first_tick=first, dispute_tick=dispute, reaction_ms=reaction,
+    row = dict(first_tick=first, dispute_tick=dispute, reaction_ms=reaction,
                first_use_tick=exposure_use[0] if exposure_use else None,
                withdrawn_ticks=len(exposure_use) if dispute is not None else 0,
                withdrawn_xy_ticks=sum(tick(trace[i]['accepted_at_s']) == TARGET

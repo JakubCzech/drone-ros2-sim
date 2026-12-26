@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="572" viewBox="0 0 1220 572" role="img" aria-labelledby="title desc">
+<title id="title">Czy warto czekać na wynik pierwszego zdjęcia?</title>
+<desc id="desc">95. percentyl czasu poza FOLLOW w dwóch seriach lotów CF2X. W pierwszej serii najkrótszy czas dało rozłożenie przesunięcia. W drugiej, po zmianie opóźnień wszystkich trzech odpowiedzi, wygrywa harmonogram domyślny. Korzysta on z później podważonego pomiaru.</desc>
+<rect width="1220" height="572" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="35" y="49" font-size="33" font-weight="700" text-anchor="start" fill="#123247">Jak długo trwa powrót do FOLLOW?</text>
+<text x="36" y="84" font-size="19" font-weight="400" text-anchor="start" fill="#39586b">95. percentyl czasu poza FOLLOW w milisekundach   /   CF2X   /   44 zdjęcia na lot</text>
+<rect x="35" y="105" width="1150" height="2" rx="0" fill="#d6e2e9"/>
+<text x="35" y="151" font-size="20" font-weight="700" text-anchor="start" fill="#123247">Harmonogram</text>
+<text x="35" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">Cztery warianty</text>
+<text x="320" y="151" font-size="21" font-weight="700" text-anchor="start" fill="#123247">Dwa zmienne opóźnienia</text>
+<text x="320" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">75 lotów na wariant · trzeci wynik po 100 ms</text>
+<rect x="320.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="320.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">0</text>
+<rect x="431.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="431.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">300</text>
+<rect x="542.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="542.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">600</text>
+<rect x="653.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="653.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">900</text>
+<text x="774" y="151" font-size="21" font-weight="700" text-anchor="start" fill="#123247">Trzy zmienne opóźnienia</text>
+<text x="774" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">25 lotów na wariant · komplet wyników</text>
+<rect x="774.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="774.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">0</text>
+<rect x="885.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="885.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">300</text>
+<rect x="996.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="996.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">600</text>
+<rect x="1107.0" y="203" width="1" height="230" rx="0" fill="#d9e5e9"/>
+<text x="1107.0" y="456" font-size="15" font-weight="400" text-anchor="middle" fill="#39586b">900</text>
+<text x="35" y="226" font-size="17" font-weight="700" text-anchor="start" fill="#123247">Domyślny</text>
+<text x="35" y="248" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">bez bufora</text>
+<rect x="320" y="216" width="196.1" height="21" rx="3" fill="#39586b"/>
+<text x="525.1" y="233" font-size="19" font-weight="700" text-anchor="start" fill="#39586b">530</text>
+<rect x="774" y="216" width="188.7" height="21" rx="3" fill="#39586b"/>
+<text x="971.7" y="233" font-size="19" font-weight="700" text-anchor="start" fill="#39586b">510</text>
+<text x="35" y="285" font-size="17" font-weight="700" text-anchor="start" fill="#123247">Wersja 1.14</text>
+<text x="35" y="307" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">wcześniejsze zdjęcie</text>
+<rect x="320" y="275" width="222.0" height="21" rx="3" fill="#326084"/>
+<text x="551.0" y="292" font-size="19" font-weight="700" text-anchor="start" fill="#326084">600</text>
+<rect x="774" y="275" width="307.1" height="21" rx="3" fill="#326084"/>
+<text x="1090.1" y="292" font-size="19" font-weight="700" text-anchor="start" fill="#326084">830</text>
+<text x="35" y="344" font-size="17" font-weight="700" text-anchor="start" fill="#123247">Rozłożenie przesunięcia</text>
+<text x="35" y="366" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">korekta w dwóch odstępach</text>
+<rect x="320" y="334" width="192.4" height="21" rx="3" fill="#006b5d"/>
+<text x="521.4" y="351" font-size="19" font-weight="700" text-anchor="start" fill="#006b5d">520</text>
+<rect x="774" y="334" width="277.5" height="21" rx="3" fill="#006b5d"/>
+<text x="1060.5" y="351" font-size="19" font-weight="700" text-anchor="start" fill="#006b5d">750</text>
+<text x="35" y="403" font-size="17" font-weight="700" text-anchor="start" fill="#123247">Po odbiorze</text>
+<text x="35" y="425" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">oczekiwanie z limitem</text>
+<rect x="320" y="393" width="214.6" height="21" rx="3" fill="#994215"/>
+<text x="543.6" y="410" font-size="19" font-weight="700" text-anchor="start" fill="#994215">580</text>
+<rect x="774" y="393" width="210.9" height="21" rx="3" fill="#994215"/>
+<text x="993.9" y="410" font-size="19" font-weight="700" text-anchor="start" fill="#994215">570</text>
+<rect x="35" y="484" width="1150" height="1" rx="0" fill="#d6e2e9"/>
+<text x="35" y="515" font-size="16" font-weight="400" text-anchor="start" fill="#123247">Wariant domyślny przez jeden krok korzystał z później wycofanej obserwacji. Pozostałe warianty odrzucały ją przed użyciem.</text>
+<text x="35" y="545" font-size="16" font-weight="400" text-anchor="start" fill="#39586b">Serie różnią się opóźnieniami i warunkami lotu. Wartości porównuj w obrębie jednej kolumny.</text>
+</g>
+</svg>

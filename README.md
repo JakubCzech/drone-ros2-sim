@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.14.0
+## Wersja 1.15.0
+
+Przy zmiennym czasie dostawy dwóch potwierdzeń rozłożenie przesunięcia zdjęcia skróciło **95. percentyl przerwy w FOLLOW z 600 do 520 ms** względem eksperymentu 1.14. Każdy wariant wykonał 44 zdjęcia na lot. Gdy zmieniał się też czas trzeciej odpowiedzi, wśród wariantów z buforem lepiej wypadło czekanie na pierwszy wynik. Jego utrata zmniejsza korzyści z czekania. Domyślny sterownik pozostał bez zmian.
+
+[Raport i dziennik badań](docs/v1.15/README.md) · [Porównanie harmonogramów](docs/v1.15/jitter.svg) · [Odtwarzanie w Compose](docs/experiments.md#zmienny-czas-dostawy-potwierdzeń)
+
+### Wersja 1.14.0
 
 W 432 lotach CF2X porównaliśmy cztery sposoby obsługi sprzecznych wyników z jednego zdjęcia. Przy stałym opóźnieniu potwierdzeń bufor 50 ms i wcześniejsze zdjęcie skróciły średni czas poza FOLLOW **z 325 do 178 ms**. Liczba kroków z później wycofanym pomiarem spadła z 96 do 0. W osobnym teście ze zmiennym opóźnieniem powrót trwał dłużej w 7 z 25 par. Oba rozwiązania pozostają w eksperymencie offline.
 
@@ -94,6 +100,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 |---|---|
 | Opóźnione, powtórzone i sprzeczne wyniki kamery | `make benchmark-delivery JOBS=4` |
 | Wycofanie pomiaru między krokami sterownika i powrót do FOLLOW | `make benchmark-retraction JOBS=4` |
+| Nierówne opóźnienia kamery po sprzecznej detekcji | `make benchmark-jitter JOBS=4` |
 | Dokładność limitu 800 ms i porównanie z 234 lotami z wersji 1.11 | `make benchmark-deadline JOBS=4` |
 | Opóźniony wynik kamery, utrata wiadomości i zasłonięcie postaci | `make benchmark-expiry JOBS=4` |
 | Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |
