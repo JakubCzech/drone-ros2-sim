@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.10.0
+## Wersja 1.11.0
+
+Po powrocie obrazu monitor może chwilę poczekać na wynik już wykonanego zdjęcia. W 54 lotach z kompletem wyników oczekiwanie do 130 ms zmniejszyło liczbę fałszywych alarmów **z 7 do 0**. Przy zaniku obrazu zachowało 250 ms wyprzedzenia. Po utracie jednego wyniku mediana wyprzedzenia kolejnej przerwy spadła do 120 ms. Po zasłonięciu postaci monitor stracił oba trafienia metody bazowej. Wariant pozostaje w eksperymencie offline.
+
+[Wyniki 234 lotów i dziennik badań](docs/v1.11/README.md) · [Alarmy i czas na reakcję](docs/v1.11/expiry.svg) · [Odtwarzanie w Compose](docs/experiments.md#alarm-przy-opóźnionym-wyniku-kamery)
+
+### Wersja 1.10.0
 
 Monitor offline ostrzega o ryzyku utraty FOLLOW na podstawie pomiarów kamery i nawigacji. W 108 lotach testowych model z zapasowym filtrem IMU/GPS przewidział **12 z 29 przerw** z medianą wyprzedzenia 200 ms. Prosta prognoza wysokości uzyskała tyle samo trafień. Model zmniejszył liczbę fałszywych alarmów **z 18 do 9**. Wszystkie trafienia dotyczyły blokady wysokości. Nadal nie udało się ostrzec przed odrzuceniem pomiaru pozycji postaci. Sterowanie i progi bezpieczeństwa pozostają bez zmian.
 
@@ -68,6 +74,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 
 | Eksperyment | Polecenie |
 |---|---|
+| Opóźniony wynik kamery, utrata wiadomości i zasłonięcie postaci | `make benchmark-expiry JOBS=4` |
 | Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |
 | Prędkość postaci po korekcie pozycji i reakcja regulatora | `make benchmark-velocity JOBS=4` |
 | Korekta pozycji po przełączeniu EKF, 4 warianty | `make benchmark-switch JOBS=4` |

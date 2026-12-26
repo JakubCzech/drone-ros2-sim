@@ -110,11 +110,11 @@ class Warning:
         self.model = model
         self.low = 10
 
-    def step(self, row):
+    def step(self, row, *, age_limit=AGE_LIMIT):
         if row is None:
             self.low = 10
             return False
-        high = row['age'] >= AGE_LIMIT
+        high = row['age'] >= age_limit
         if self.model is not None:
             high |= score(self.model, row) > self.model['threshold']
         emit = high and self.low >= 10

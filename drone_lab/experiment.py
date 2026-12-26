@@ -51,7 +51,10 @@ def simulate(camera, controller, scenario, seed, duration, estimator, *,
             observation = ((bearing(box, W, FOCAL), True, vertical_bearing(box, H, FOCAL, 'vest'))
                            if box else (0., False, 0.))
             latency = delay_ticks(tick) if callable(delay_ticks) else delay_ticks
-            heappush(queue, (tick+latency, t, observation))
+            # Offline transport fault. The camera still spent the exposure and
+            # the scheduler receives no positive or negative result for it.
+            if latency is not None:
+                heappush(queue, (tick+latency, t, observation))
         stale = 0
         while queue and queue[0][0] <= tick:
             _, stamp, angles = heappop(queue)

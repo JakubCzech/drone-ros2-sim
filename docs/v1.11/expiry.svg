@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="629" viewBox="0 0 1220 629" role="img" aria-labelledby="title desc">
+<title id="title">Ile czasu na reakcję kosztuje oczekiwanie na wynik kamery?</title>
+<desc id="desc">Po powrocie obrazu wariant 130 ms bez utraty wyników usuwa 7 z 7 fałszywych alarmów. Przy zaniku obrazu zachowuje wyprzedzenie 250 ms. Gdy znika wynik wykonanego zdjęcia, wyprzedzenie spada do 120 ms.</desc>
+<rect width="1220" height="629" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="35.0" y="46" font-size="29" font-weight="bold" fill="#132e42" text-anchor="start">Ile czasu na reakcję kosztuje oczekiwanie na wynik kamery?</text>
+<text x="35.0" y="81" font-size="18" font-weight="normal" fill="#4b6174" text-anchor="start">Te same 54 loty w każdym scenariuszu. Najpierw kamera gaśnie na sekundę, potem wznawia pracę.</text>
+<rect x="32.0" y="106" width="1156.0" height="91" fill="#eff5f8" rx="0"/>
+<text x="47.0" y="164" font-size="18" font-weight="bold" fill="#132e42" text-anchor="start">Próg alarmu</text>
+<text x="494.0" y="139" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="middle">Fałszywe alarmy po powrocie obrazu</text>
+<text x="963.0" y="139" font-size="18" font-weight="bold" fill="#04716c" text-anchor="middle">Mediana wyprzedzenia w ms</text>
+<text x="276.0" y="176" font-size="16" font-weight="bold" fill="#132e42" text-anchor="start">Bez straty wyniku</text>
+<text x="508.0" y="176" font-size="16" font-weight="bold" fill="#132e42" text-anchor="start">Strata 1 wyniku</text>
+<text x="740.0" y="176" font-size="16" font-weight="bold" fill="#132e42" text-anchor="start">Zanik obrazu</text>
+<text x="972.0" y="176" font-size="16" font-weight="bold" fill="#132e42" text-anchor="start">Strata 1 wyniku</text>
+<text x="47.0" y="234" font-size="17" font-weight="normal" fill="#132e42" text-anchor="start">550 ms, baza</text>
+<rect x="276.0" y="221" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="276.0" y="221" width="45.0" height="14" fill="#ae4315" rx="3"/>
+<text x="464.0" y="234" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">7</text>
+<rect x="508.0" y="221" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="508.0" y="221" width="135.0" height="14" fill="#ae4315" rx="3"/>
+<text x="696.0" y="234" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">21</text>
+<rect x="740.0" y="221" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="740.0" y="221" width="135.0" height="14" fill="#04716c" rx="3"/>
+<text x="928.0" y="234" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">250</text>
+<rect x="972.0" y="221" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="972.0" y="221" width="135.0" height="14" fill="#04716c" rx="3"/>
+<text x="1160.0" y="234" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">250</text>
+<rect x="32.0" y="256" width="1156.0" height="52" fill="#f5f8fa" rx="0"/>
+<text x="47.0" y="288" font-size="17" font-weight="normal" fill="#132e42" text-anchor="start">680 ms, zawsze</text>
+<rect x="276.0" y="275" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<text x="464.0" y="288" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">0</text>
+<rect x="508.0" y="275" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="508.0" y="275" width="96.4" height="14" fill="#ae4315" rx="3"/>
+<text x="696.0" y="288" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">15</text>
+<rect x="740.0" y="275" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="740.0" y="275" width="64.8" height="14" fill="#04716c" rx="3"/>
+<text x="928.0" y="288" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">120</text>
+<rect x="972.0" y="275" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="972.0" y="275" width="64.8" height="14" fill="#04716c" rx="3"/>
+<text x="1160.0" y="288" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">120</text>
+<text x="47.0" y="342" font-size="17" font-weight="normal" fill="#132e42" text-anchor="start">550 ms + do 50 ms</text>
+<rect x="276.0" y="329" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="276.0" y="329" width="25.7" height="14" fill="#ae4315" rx="3"/>
+<text x="464.0" y="342" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">4</text>
+<rect x="508.0" y="329" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="508.0" y="329" width="135.0" height="14" fill="#ae4315" rx="3"/>
+<text x="696.0" y="342" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">21</text>
+<rect x="740.0" y="329" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="740.0" y="329" width="135.0" height="14" fill="#04716c" rx="3"/>
+<text x="928.0" y="342" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">250</text>
+<rect x="972.0" y="329" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="972.0" y="329" width="108.0" height="14" fill="#04716c" rx="3"/>
+<text x="1160.0" y="342" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">200</text>
+<rect x="32.0" y="364" width="1156.0" height="52" fill="#f5f8fa" rx="0"/>
+<text x="47.0" y="396" font-size="17" font-weight="normal" fill="#132e42" text-anchor="start">550 ms + do 100 ms</text>
+<rect x="276.0" y="383" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="276.0" y="383" width="12.9" height="14" fill="#ae4315" rx="3"/>
+<text x="464.0" y="396" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">2</text>
+<rect x="508.0" y="383" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="508.0" y="383" width="109.3" height="14" fill="#ae4315" rx="3"/>
+<text x="696.0" y="396" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">17</text>
+<rect x="740.0" y="383" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="740.0" y="383" width="135.0" height="14" fill="#04716c" rx="3"/>
+<text x="928.0" y="396" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">250</text>
+<rect x="972.0" y="383" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="972.0" y="383" width="81.0" height="14" fill="#04716c" rx="3"/>
+<text x="1160.0" y="396" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">150</text>
+<rect x="32.0" y="418" width="1156.0" height="52" fill="#eaf7f4" rx="0"/>
+<text x="47.0" y="450" font-size="17" font-weight="bold" fill="#132e42" text-anchor="start">550 ms + do 130 ms</text>
+<rect x="276.0" y="437" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<text x="464.0" y="450" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">0</text>
+<rect x="508.0" y="437" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="508.0" y="437" width="96.4" height="14" fill="#ae4315" rx="3"/>
+<text x="696.0" y="450" font-size="18" font-weight="bold" fill="#ae4315" text-anchor="end">15</text>
+<rect x="740.0" y="437" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="740.0" y="437" width="135.0" height="14" fill="#04716c" rx="3"/>
+<text x="928.0" y="450" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">250</text>
+<rect x="972.0" y="437" width="135.0" height="14" fill="#e3ecf0" rx="3"/>
+<rect x="972.0" y="437" width="64.8" height="14" fill="#04716c" rx="3"/>
+<text x="1160.0" y="450" font-size="18" font-weight="bold" fill="#04716c" text-anchor="end">120</text>
+<rect x="32.0" y="486" width="1156.0" height="1" fill="#c8dce5" rx="0"/>
+<text x="40.0" y="522" font-size="17" font-weight="normal" fill="#4b6174" text-anchor="start">Próg warunkowy obowiązuje tylko wtedy, gdy kamera zgłosiła wykonanie nowszego zdjęcia.</text>
+<text x="40.0" y="553" font-size="17" font-weight="normal" fill="#4b6174" text-anchor="start">Przy zaniku obrazu mierzymy 54 wygaśnięcia śladu. Po utracie jednego wyniku mierzymy 25 kolejnych wygaśnięć.</text>
+<text x="40.0" y="600" font-size="18" font-weight="bold" fill="#132e42" text-anchor="start">Po zasłonięciu postaci baza przewidziała 2 z 46 przerw. Warianty z odroczeniem nie przewidziały żadnej.</text>
+</g></svg>

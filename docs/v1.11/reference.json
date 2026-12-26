@@ -1,0 +1,358 @@
+{
+  "flights": 18,
+  "min_distance": 3.491091456868873,
+  "violations": 0,
+  "gate_breaches": 0,
+  "dropped": 0,
+  "full": {
+    "age": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 8,
+      "false_flights": 8,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    },
+    "fixed": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 120.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 120
+    },
+    "pending50": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 4,
+      "false_flights": 4,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    },
+    "pending100": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    },
+    "pending130": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    }
+  },
+  "blackout": {
+    "age": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    },
+    "fixed": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 120.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 120
+    },
+    "pending50": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    },
+    "pending100": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    },
+    "pending130": {
+      "flights": 18,
+      "losses": 18,
+      "hits": 18,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": 250.0,
+      "by_reason": {
+        "timeout": {
+          "events": 18,
+          "hits": 18
+        }
+      },
+      "minimum_lead_ms": 250
+    }
+  },
+  "recovery": {
+    "age": {
+      "flights": 18,
+      "losses": 0,
+      "hits": 0,
+      "missed": 0,
+      "false": 8,
+      "false_flights": 8,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {},
+      "minimum_lead_ms": null
+    },
+    "fixed": {
+      "flights": 18,
+      "losses": 0,
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {},
+      "minimum_lead_ms": null
+    },
+    "pending50": {
+      "flights": 18,
+      "losses": 0,
+      "hits": 0,
+      "missed": 0,
+      "false": 4,
+      "false_flights": 4,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {},
+      "minimum_lead_ms": null
+    },
+    "pending100": {
+      "flights": 18,
+      "losses": 0,
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {},
+      "minimum_lead_ms": null
+    },
+    "pending130": {
+      "flights": 18,
+      "losses": 0,
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "false_flights": 0,
+      "late": 0,
+      "repeat": 0,
+      "outside": 0,
+      "median_lead_ms": null,
+      "by_reason": {},
+      "minimum_lead_ms": null
+    }
+  },
+  "recovery_vs_age_per_100": {
+    "fixed_false": {
+      "delta": -44.44444444444444,
+      "ci95": [
+        -77.77777777777777,
+        -11.11111111111111
+      ]
+    },
+    "pending50_false": {
+      "delta": -22.22222222222222,
+      "ci95": [
+        -55.55555555555556,
+        0.0
+      ]
+    },
+    "pending100_false": {
+      "delta": -44.44444444444444,
+      "ci95": [
+        -77.77777777777777,
+        -11.11111111111111
+      ]
+    },
+    "pending130_false": {
+      "delta": -44.44444444444444,
+      "ci95": [
+        -77.77777777777777,
+        -11.11111111111111
+      ]
+    },
+    "fixed_hit": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "pending50_hit": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "pending100_hit": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "pending130_hit": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "pending130_recovery_notice_delay": {
+    "0ms": {
+      "false": 0,
+      "late": 0,
+      "hits": 0
+    },
+    "10ms": {
+      "false": 0,
+      "late": 0,
+      "hits": 0
+    },
+    "150ms": {
+      "false": 0,
+      "late": 0,
+      "hits": 0
+    },
+    "160ms": {
+      "false": 8,
+      "late": 0,
+      "hits": 0
+    },
+    "missing": {
+      "false": 8,
+      "late": 0,
+      "hits": 0
+    }
+  }
+}

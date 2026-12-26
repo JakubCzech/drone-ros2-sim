@@ -175,6 +175,19 @@ docker compose --profile report run --rm --no-deps \
 
 Pełny eksperyment zapisuje współczynniki i progi w `reports/risk/models.json`. Dla każdej serii powstaje plik CSV z lotami i JSON z podsumowaniem. W plikach `*-alerts.csv` są alarmy, a w `*-losses.csv` przerwy z wyprzedzeniem w milisekundach. Jednostka pól `*_tick` wynosi 10 ms. Zakres `post` mieści się w `full`, więc nie sumuj tych wierszy. [Raport, ograniczenia i definicje miar](v1.10/README.md).
 
+### Alarm przy opóźnionym wyniku kamery
+
+Porównanie po powrocie obrazu obejmuje 234 loty z syntetyczną postacią. Każdy monitor widzi tylko czas ostatniego przyjętego pomiaru oraz powiadomienia o wykonanych zdjęciach. Przetwarza dane po locie w kolejności ich dostępności. W symulatorze można zgubić wynik przetwarzania mimo wykonanej ekspozycji.
+
+```bash
+make benchmark-expiry JOBS=4
+# Po zbudowaniu obrazu można uruchomić tylko jedną serię
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab expiry_eval --series single --out /reports/expiry --jobs 2
+```
+
+Opcja `--series` wybiera powtórkę z 1.10 (`reference`), zwykłe dostarczanie wyników (`normal`), utratę jednego wyniku (`single`), dwóch kolejnych (`burst`) albo zasłonięcie postaci na jednej klatce (`hidden`). W `reports/expiry/` znajdziesz loty, alarmy i przerwy w CSV. Jednostka pól `*_tick` to 10 ms. W JSON wyniki z `blackout` i `recovery` są częścią `full`. [Wyniki, źródła i opis progów](v1.11/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.
