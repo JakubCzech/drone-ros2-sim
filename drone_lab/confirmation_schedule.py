@@ -29,6 +29,11 @@ class SpreadSchedule(ConflictSchedule):
             slow = (self.last_tick - stamp) * TICK_NS >= SLOW_NS
             self.ready = self.last_tick + (WAIT_TICKS if slow else 1)
 
+    def wait_limit(self, original):
+        # With a 25-tick period and a 10-tick fast interval the two
+        # recovery gaps can be at most 33 ticks. Bound waiting likewise.
+        return original + (self.period - FAST + 1)//2
+
     def capture(self, tick, available):
         if tick == self.last_tick:
             return False
@@ -51,9 +56,7 @@ class SpreadSchedule(ConflictSchedule):
 
         original = self.deadline
         if original is not None:
-            # With a 25-tick period and 10-tick fast interval, the two
-            # recovery gaps can be at most 33 ticks. Bound waiting likewise.
-            limit = original + (self.period - FAST + 1)//2
+            limit = self.wait_limit(original)
             ready = not self.feedback or (self.ready is not None and tick >= self.ready)
             if not available or tick >= limit or (ready and tick-self.last_frame >= FAST):
                 self.next_tick = tick if available else original

@@ -265,6 +265,31 @@ python3 docs/v1.15/check.py --dir reports/jitter
 
 W katalogu `reports/jitter/` powstają miary lotów (`flights.csv`), porównania czterech wariantów w identycznych warunkach (`pairs.csv`) oraz statystyki (`summary.json`). Dodatnie `spread_gain_ms` oznacza krótszą przerwę po rozłożeniu przesunięcia, a dodatnie `receipt_gain_ms` dodatkową poprawę po uwzględnieniu odbioru. W obu dodatkowych tabelach puste pole opóźnienia oznacza utratę wyniku. W `transfer.csv` można zestawić czas z próby statycznej (`static_ms`) i z lotu (`outside_ms`). [Wyniki, źródła i ograniczenia](v1.15/README.md).
 
+### Limit oczekiwania na potwierdzenie
+
+W głównej serii po 486 lotach CF2X powstają tabele `reports/latency/flights.csv` i `pairs.csv` oraz `summary.json`. Dla każdej kombinacji zakłóceń porównujemy limity 250, 290 i 330 ms, limit wyznaczony z historii i dwie metody przesunięcia kolejnych zdjęć. Wszystkie warianty są dostępne wyłącznie w symulacji offline.
+
+```bash
+make benchmark-latency JOBS=4
+# Opcjonalnie 54 loty z jednym ziarnem i profilem historii
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab latency_eval --seed 1892 --history medium \
+  --out /reports/latency-medium --jobs 3
+# Stały limit 330 ms z decyzją na podstawie trybu lotu, 81 lotów
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.16:/probe:ro" experiment python /probe/fixed_mode.py --jobs 4
+# Opóźnienie czwartej odpowiedzi, 408 prób przy stałej pozie i 24 loty
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.16:/probe:ro" experiment python /probe/fourth.py
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.16:/probe:ro" experiment python /probe/fourth.py --flights --jobs 3
+# Kontrola zapisanych tabel lub własnego pełnego powtórzenia, bez ROS i MuJoCo
+python3 docs/v1.16/check.py
+python3 docs/v1.16/check.py --dir reports/latency
+```
+
+W `pairs.csv` dodatnie `net_gain_ms` oznacza krótszą przerwę w wariancie `mode` względem limitu 330 ms z wersji 1.15. Zysk rozkłada się na `history_gain_ms`, `reserve_gain_ms` i `mode_gain_ms`. W tabelach `fourth.csv` i `fourth_flights.csv` puste pole `fourth_ms` oznacza utratę czwartej wiadomości. Plik `fixed_mode.csv` zawiera dodatkową serię ze stałym limitem i sygnałem FOLLOW. [Wyniki i dziennik badań](v1.16/README.md).
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.
