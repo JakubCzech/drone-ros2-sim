@@ -1,0 +1,18 @@
+{
+  "rmw": "rmw_fastrtps_cpp",
+  "flights": 21,
+  "callback_us": {
+    "plain": {
+      "count": 903,
+      "p50_us": 773.116,
+      "p95_us": 4769.912,
+      "max_us": 29866.781
+    },
+    "stamped": {
+      "count": 1838,
+      "p50_us": 962.16,
+      "p95_us": 5563.688,
+      "max_us": 31731.512
+    }
+  }
+}

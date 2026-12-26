@@ -75,6 +75,10 @@ benchmark-jitter: build
 benchmark-latency: build
 	$(RUN) ros2 run drone_lab latency_eval --out /reports/latency --jobs $(JOBS)
 
+.PHONY: benchmark-mode
+benchmark-mode: build
+	$(RUN) ros2 run drone_lab mode_eval --out /reports/mode --jobs $(JOBS)
+
 benchmark-tracking: build
 	$(RUN) ros2 run drone_lab tracking_eval --out /reports/tracking
 

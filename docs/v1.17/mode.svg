@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="654" viewBox="0 0 1240 654" role="img" aria-labelledby="title desc">
+<title id="title">Wpływ opóźnień informacji o trybie lotu na harmonogram kamery</title>
+<desc id="desc">Znacznik czasu ogranicza 95. percentyl przerwy w FOLLOW z 850 do 700 milisekund. Wysyłanie stanu również przy zmianie trybu pozwala rzadziej przesuwać zdjęcie po powrocie sterownika do FOLLOW.</desc>
+<rect width="1240" height="654" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="37" y="53" font-size="33" fill="#143348" font-weight="700" text-anchor="start">Czy kamera zdąży odebrać zmianę trybu?</text>
+<text x="37" y="90" font-size="19" fill="#405d70" font-weight="400" text-anchor="start">CF2X   /   44 zdjęcia na lot   /   12 sekwencji wyników kamery   /   7 warunków transmisji stanu</text>
+<line x1="36" y1="116" x2="1204" y2="116" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="160" font-size="23" fill="#143348" font-weight="700" text-anchor="start">Przerwa w FOLLOW</text>
+<text x="36" y="191" font-size="17" fill="#405d70" font-weight="400" text-anchor="start">Czas symulacji w milisekundach</text>
+<text x="36" y="239" font-size="17" fill="#405d70" font-weight="700" text-anchor="start">Informacja o trybie</text>
+<text x="292" y="239" font-size="17" fill="#405d70" font-weight="700" text-anchor="start">95. percentyl</text>
+<text x="596" y="239" font-size="17" fill="#405d70" font-weight="700" text-anchor="end">Średnia</text>
+<text x="36" y="287" font-size="18" fill="#405d70" font-weight="400" text-anchor="start">Brak</text>
+<rect x="292" y="272" width="159.5" height="16" rx="3" fill="#405d70"/>
+<text x="461.5" y="287" font-size="17" fill="#405d70" font-weight="700" text-anchor="start">1100</text>
+<text x="596" y="287" font-size="18" fill="#143348" font-weight="400" text-anchor="end">584,2</text>
+<text x="36" y="336" font-size="18" fill="#405d70" font-weight="400" text-anchor="start">Odczyt lokalny</text>
+<rect x="292" y="321" width="101.5" height="16" rx="3" fill="#405d70"/>
+<text x="403.5" y="336" font-size="17" fill="#405d70" font-weight="700" text-anchor="start">700</text>
+<text x="596" y="336" font-size="18" fill="#143348" font-weight="400" text-anchor="end">525,8</text>
+<text x="36" y="403" font-size="18" fill="#a3431a" font-weight="700" text-anchor="start">Tekst co 100 ms</text>
+<rect x="292" y="388" width="123.24999999999999" height="16" rx="3" fill="#a3431a"/>
+<text x="425.25" y="403" font-size="17" fill="#a3431a" font-weight="700" text-anchor="start">850</text>
+<text x="596" y="403" font-size="18" fill="#143348" font-weight="700" text-anchor="end">542,5</text>
+<text x="36" y="452" font-size="18" fill="#326282" font-weight="400" text-anchor="start">Czas źródłowy</text>
+<rect x="292" y="437" width="101.5" height="16" rx="3" fill="#326282"/>
+<text x="403.5" y="452" font-size="17" fill="#326282" font-weight="700" text-anchor="start">700</text>
+<text x="596" y="452" font-size="18" fill="#143348" font-weight="400" text-anchor="end">525,8</text>
+<text x="36" y="501" font-size="18" fill="#006b5f" font-weight="700" text-anchor="start">Czas + zmiana trybu</text>
+<rect x="292" y="486" width="101.5" height="16" rx="3" fill="#006b5f"/>
+<text x="403.5" y="501" font-size="17" fill="#006b5f" font-weight="700" text-anchor="start">700</text>
+<text x="596" y="501" font-size="18" fill="#143348" font-weight="700" text-anchor="end">525,8</text>
+<line x1="36" y1="363" x2="596" y2="363" stroke="#d1dfe6" stroke-width="1"/>
+<line x1="633" y1="144" x2="633" y2="549" stroke="#d1dfe6" stroke-width="1"/>
+<text x="667" y="160" font-size="22" fill="#143348" font-weight="700" text-anchor="start">Różnice względem odczytu lokalnego</text>
+<text x="667" y="191" font-size="17" fill="#405d70" font-weight="400" text-anchor="start">Decyzje o przyspieszeniu czwartego zdjęcia</text>
+<rect x="667" y="224" width="15" height="15" rx="3" fill="#a3431a"/>
+<text x="691" y="238" font-size="16" fill="#a3431a" font-weight="700" text-anchor="start">Pominięte przesunięcia</text>
+<rect x="942" y="224" width="15" height="15" rx="3" fill="#326282"/>
+<text x="966" y="238" font-size="16" fill="#326282" font-weight="700" text-anchor="start">Dodatkowe przesunięcia</text>
+<text x="667" y="285" font-size="17" fill="#143348" font-weight="700" text-anchor="start">Tekst co 100 ms</text>
+<line x1="667" y1="310" x2="863" y2="310" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="667" y="303" width="58.8" height="14" rx="3" fill="#a3431a"/>
+<text x="901" y="316" font-size="18" fill="#a3431a" font-weight="700" text-anchor="end">24</text>
+<line x1="942" y1="310" x2="1138" y2="310" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="942" y="303" width="117.6" height="14" rx="3" fill="#326282"/>
+<text x="1176" y="316" font-size="18" fill="#326282" font-weight="700" text-anchor="end">48</text>
+<text x="667" y="379" font-size="17" fill="#143348" font-weight="700" text-anchor="start">Czas źródłowy</text>
+<line x1="667" y1="404" x2="863" y2="404" stroke="#d1dfe6" stroke-width="2"/>
+<text x="901" y="410" font-size="18" fill="#a3431a" font-weight="700" text-anchor="end">0</text>
+<line x1="942" y1="404" x2="1138" y2="404" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="942" y="397" width="191.1" height="14" rx="3" fill="#326282"/>
+<text x="1176" y="410" font-size="18" fill="#326282" font-weight="700" text-anchor="end">78</text>
+<text x="667" y="473" font-size="17" fill="#143348" font-weight="700" text-anchor="start">Czas + zmiana trybu</text>
+<line x1="667" y1="498" x2="863" y2="498" stroke="#d1dfe6" stroke-width="2"/>
+<text x="901" y="504" font-size="18" fill="#a3431a" font-weight="700" text-anchor="end">0</text>
+<line x1="942" y1="498" x2="1138" y2="498" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="942" y="491" width="139.65" height="14" rx="3" fill="#326282"/>
+<text x="1176" y="504" font-size="18" fill="#326282" font-weight="700" text-anchor="end">57</text>
+<text x="36" y="548" font-size="17" fill="#405d70" font-weight="400" text-anchor="start">Dwa warianty odniesienia po 36 lotów. Każdy wariant z transmisją trybu obejmuje 252 loty.</text>
+<line x1="36" y1="577" x2="1204" y2="577" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="619" font-size="18" fill="#143348" font-weight="400" text-anchor="start">Spóźniony komunikat może zmienić decyzję o zdjęciu, nawet jeśli czas powrotu do FOLLOW pozostaje taki sam.</text>
+</g>
+</svg>

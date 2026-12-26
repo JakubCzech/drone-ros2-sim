@@ -41,9 +41,9 @@ def jobs(seeds=SEEDS, histories=tuple(HISTORIES)):
     return list(product(seeds, histories, CASES, LIMITS))
 
 
-def transport(history, case):
+def transport(history, case, *, cases=CASES):
     earlier = dict(zip(PRIOR, HISTORIES[history]))
-    delays = iter(CASES[case])
+    delays = iter(cases[case])
 
     def deliver(stamp, latency, result):
         if stamp <= TARGET:
@@ -70,7 +70,7 @@ def flight(job):
     return trace, schedule.limit, schedule.sample
 
 
-def measure(job, trace, limit, sample):
+def measure(job, trace, limit, sample, *, cases=CASES):
     seed, history, case, policy = job
     if len(trace) != END or any(tick(r['time_s']) != i for i, r in enumerate(trace)):
         raise ValueError('Incomplete trajectory')
@@ -96,13 +96,13 @@ def measure(job, trace, limit, sample):
                 for stamp, hit in r['received'] if stamp >= PRIOR[0]]
     required = [(s+d, s, True) for s, d in zip(PRIOR, sample, strict=True)]
     required.extend([(START, TARGET, True), (DISPUTE, TARGET, False)])
-    required.extend((s+d, s, True) for s, d in zip(after, (*CASES[case], 10, 10, 10, 10),
+    required.extend((s+d, s, True) for s, d in zip(after, (*cases[case], 10, 10, 10, 10),
                                                   strict=True) if d is not None)
     if arrivals != sorted(required):
         raise ValueError('Unexpected timing, missed detection or packet loss')
     stats = recovery_metrics(trace, START, DISPUTE)
     return dict(seed=seed, history=history, case=case, policy=policy,
-                limit_ms=10*limit, missing=CASES[case].count(None),
+                limit_ms=10*limit, missing=cases[case].count(None),
                 third_capture_tick=after[2], fourth_capture_tick=after[3],
                 fifth_capture_tick=after[4], shifted=moved, max_gap_ms=10*max(gaps),
                 first_used=any(r['visible'] and tick(r['observed_at_s']) == FIRST

@@ -290,6 +290,39 @@ python3 docs/v1.16/check.py --dir reports/latency
 
 W `pairs.csv` dodatnie `net_gain_ms` oznacza krótszą przerwę w wariancie `mode` względem limitu 330 ms z wersji 1.15. Zysk rozkłada się na `history_gain_ms`, `reserve_gain_ms` i `mode_gain_ms`. W tabelach `fourth.csv` i `fourth_flights.csv` puste pole `fourth_ms` oznacza utratę czwartej wiadomości. Plik `fixed_mode.csv` zawiera dodatkową serię ze stałym limitem i sygnałem FOLLOW. [Wyniki i dziennik badań](v1.16/README.md).
 
+### Opóźnienia informacji o trybie lotu
+
+W [eksperymencie 1.17](v1.17/README.md) sprawdzamy, jak odczyt trybu sterownika wpływa na moment wykonania zdjęcia po sprzecznych detekcjach. Główna seria obejmuje 828 lotów. Osobna próba używa dwóch procesów ROS 2 w izolowanym kontenerze. Obie korzystają wyłącznie z symulacji i syntetycznej postaci.
+
+```bash
+# Kontrola opublikowanych danych standardową biblioteką Pythona
+python3 docs/v1.17/check.py --dds
+python3 docs/v1.17/budget.py --dir docs/v1.17 --check
+
+# Własne powtórzenie głównej serii w MuJoCo
+make benchmark-mode JOBS=4
+
+# Opcjonalnie tylko jedna grupa 23 lotów, w osobnym katalogu
+docker compose --profile report run --rm --no-deps experiment \
+  ros2 run drone_lab mode_eval --seed 1934 --case edge10 --jobs 2 \
+  --out /reports/mode-edge10
+
+# Powtórzenie 21 lotów z lokalnym DDS w obrazie zbudowanym przez make
+docker run --rm --init --network none -w /lab \
+  -e ROS_DOMAIN_ID=85 -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+  -e FASTDDS_BUILTIN_TRANSPORTS=UDPv4 -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+  -e ROS_STATIC_PEERS=127.0.0.1 -e LP_NUM_THREADS=1 \
+  -v "$PWD/docs/v1.17:/probe:ro" -v "$PWD/reports:/reports" \
+  drone-lab:lyrical python /probe/dds_probe.py --out /reports/mode
+
+# Odtworzenie decyzji przy mniejszej liczbie wiadomości i kontrola pełnych wyników
+docker compose --profile report run --rm --no-deps \
+  -v "$PWD/docs/v1.17:/probe:ro" experiment python /probe/budget.py --dir /reports/mode
+python3 docs/v1.17/check.py --dir reports/mode --dds
+```
+
+W `reports/mode/` główna seria zapisuje `flights.csv`, `pairs.csv` i `summary.json`. W parach dodatnie `gain_ms` oznacza krótszą przerwę względem braku informacji zwrotnej, a dodatnie `delay_vs_local_ms` dłuższą względem odczytu po poprzednim kroku. `extra` oznacza wcześniejsze zdjęcie po powrocie do FOLLOW, zaś `no_gain` obejmuje wszystkie przesunięcia bez skrócenia przerwy. Próba ROS zapisuje `dds_flights.csv` i `dds.json`. Bez niej pomiń flagę `--dds`. Plik `budget.csv` zawiera odtworzone decyzje dla lotów, w których sterownik zdążył wrócić przed decyzją kamery.
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

@@ -6,7 +6,13 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.16.0
+## Wersja 1.17.0
+
+Kamera w eksperymencie sprawdza, kiedy sterownik wysłał informację o trybie lotu. W próbach z opóźnieniami, przerwami w transmisji i powtórkami starych wiadomości **95. percentyl przerwy w FOLLOW spadł z 850 do 700 ms** względem odbioru samego tekstu co 100 ms. To wynik równy lokalnemu odczytowi z 1.16. Dodatkowa wiadomość przy zmianie trybu ograniczyła liczbę przesunięć zdjęć po odzyskaniu FOLLOW. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.17/README.md) · [Porównanie decyzji](docs/v1.17/mode.svg) · [Odtwarzanie w Compose i ROS 2](docs/experiments.md#opóźnienia-informacji-o-trybie-lotu)
+
+### Wersja 1.16.0
 
 Po sprzecznych detekcjach kamera może przyspieszyć czwarte zdjęcie, jeśli sterownik wciąż czeka na powrót do FOLLOW. W 81 parach lotów przy limicie 330 ms **95. percentyl przerwy spadł z 1100 do 700 ms** względem wariantu z wersji 1.15. W każdym locie kamera wykonała 44 zdjęcia. W pojedynczych parach minimalny odstęp od postaci zmalał nawet o 9,9 cm. Zmiana pozostaje w eksperymencie offline.
 
@@ -108,6 +114,7 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 | Wycofanie pomiaru między krokami sterownika i powrót do FOLLOW | `make benchmark-retraction JOBS=4` |
 | Nierówne opóźnienia kamery po sprzecznej detekcji | `make benchmark-jitter JOBS=4` |
 | Limit oczekiwania i decyzja o zdjęciu na podstawie trybu lotu | `make benchmark-latency JOBS=4` |
+| Opóźnione lub utracone komunikaty o trybie lotu | `make benchmark-mode JOBS=4` |
 | Dokładność limitu 800 ms i porównanie z 234 lotami z wersji 1.11 | `make benchmark-deadline JOBS=4` |
 | Opóźniony wynik kamery, utrata wiadomości i zasłonięcie postaci | `make benchmark-expiry JOBS=4` |
 | Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |
