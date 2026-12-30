@@ -8,7 +8,7 @@ nodes = ['simulator', 'flight', 'camera', 'tracker', 'dashboard', 'smoke', 'benc
          'jitter_eval', 'latency_eval', 'mode_eval', 'backlog_eval']
 setup(
     name='drone_lab',
-    version='1.18.0',
+    version='1.35.0',
     packages=['drone_lab'],
     package_data={'drone_lab': ['models/*.xml', 'index.html', 'twin.js']},
     data_files=[

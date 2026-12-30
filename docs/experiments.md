@@ -356,6 +356,190 @@ python3 docs/v1.18/check.py --dir reports/backlog --dds
 
 W `reports/backlog/` symulacja zapisuje loty, różnice względem `open/latest`, dane wejściowe do odtworzenia i podsumowanie. Skrypt kontrolny wymaga pełnej siatki lotów. Pomiń `--dds`, jeśli sprawdzasz samą symulację. Flaga `--pilot` dodatkowo sprawdza zapis wcześniejszej próby dla ziarna 1975 w podkatalogu `pilot/`. Aby odtworzyć pełną próbę przed poprawką, powtórz polecenie z `pace.py`, zmieniając końcówkę na `--out /reports/backlog/initial --stop-on-empty`. Wtedy dodaj `--initial` do wywołania `check.py`. Terminy wywołań ROS zależą od obciążenia komputera. Kontrola odtwarza decyzje z lokalnych znaczników czasu, więc różnice w samych czasach między uruchomieniami są dopuszczalne.
 
+### Budżet obsługi kolejki trybu
+
+[Eksperyment 1.19](v1.19/README.md) porównuje 3, 5 i 8 ms na obsługę kolejki w kroku 10 ms. Odtwarza te same 90 sekwencji co 1.18. Kolejność budżetów zmienia się między sekwencjami.
+
+```bash
+# Sprawdzenie opublikowanych wyników samym Pythonem 3.10+
+python3 docs/v1.19/check.py
+
+# Testy obsługi kolejki w rclpy
+python3 docs/v1.19/check_dispatch.py -v
+
+# Odtworzenie strumieni. Wymaga ROS 2 Lyrical z rclpy. Publikujący nie czeka na odczyty.
+python3 docs/v1.19/pace.py --streams docs/v1.18/streams.csv --out reports/budget
+python3 docs/v1.19/check.py --dir reports/budget
+```
+
+W `reports/budget/` próba zapisuje decyzje, publikacje, odczyty i czasy kroków. Kontrola wymaga pełnej siatki 90 sekwencji i trzech budżetów. Terminy zależą od obciążenia komputera, więc porównuj budżety tylko w obrębie jednego uruchomienia.
+
+### Jeden odbiornik i trzej odbiorcy
+
+[Eksperyment 1.20](v1.20/README.md) porównuje jedną subskrypcję grupową z trzema odbiornikami przy 3 i 8 ms.
+
+```bash
+python3 docs/v1.20/check.py
+python3 docs/v1.20/check_dispatch.py -v
+python3 docs/v1.20/pace.py --streams docs/v1.18/streams.csv --out reports/layout
+python3 docs/v1.20/check.py --dir reports/layout
+```
+
+`pace.py` wymaga ROS 2 Lyrical z `rclpy`. Kontrola działa w samym Pythonie 3.10+. Porównuj układy tylko w obrębie jednego uruchomienia.
+
+### Budżet 4, 6 i 7 ms
+
+[Eksperyment 1.21](v1.21/README.md) szuka najkrótszego budżetu, który odzyskuje P95 50 ms dla odczytu grupowego.
+
+```bash
+python3 docs/v1.21/check.py
+python3 docs/v1.21/check_dispatch.py -v
+python3 docs/v1.21/pace.py --streams docs/v1.18/streams.csv --out reports/window
+python3 docs/v1.21/check.py --dir reports/window
+```
+
+### Potwierdzenie budżetu 8 ms
+
+[Eksperyment 1.22](v1.22/README.md) porównuje 6, 7 i 8 ms przy trzech odbiorcach w jednym uruchomieniu.
+
+```bash
+python3 docs/v1.22/check.py
+python3 docs/v1.22/check_dispatch.py -v
+python3 docs/v1.22/pace.py --streams docs/v1.18/streams.csv --out reports/confirm
+python3 docs/v1.22/check.py --dir reports/confirm
+```
+
+### Powtórzenia budżetu 8 ms
+
+[Eksperyment 1.23](v1.23/README.md) powtarza budżet 8 ms przy trzech odbiorcach w trzech niezależnych uruchomieniach.
+
+```bash
+python3 docs/v1.23/check_all.py
+python3 docs/v1.23/check_dispatch.py -v
+python3 docs/v1.23/pace.py --streams docs/v1.18/streams.csv --out reports/repeat/run1
+python3 docs/v1.23/check.py --dir reports/repeat/run1
+```
+
+### Obciążenie hosta przy 8 ms
+
+[Eksperyment 1.24](v1.24/README.md) powtarza budżet 8 ms sześć razy i zapisuje obciążenie hosta oraz opóźnienie publikacji.
+
+```bash
+python3 docs/v1.24/check_all.py
+python3 docs/v1.24/check_dispatch.py -v
+python3 docs/v1.24/pace.py --streams docs/v1.18/streams.csv --out reports/load/run1
+python3 docs/v1.24/check.py --dir reports/load/run1
+```
+
+### Porównanie 8 i 9 ms
+
+[Eksperyment 1.25](v1.25/README.md) porównuje 8 i 9 ms w trzech parach uruchomień przy trzech odbiorcach.
+
+```bash
+python3 docs/v1.25/check_all.py
+python3 docs/v1.25/check_dispatch.py -v
+python3 docs/v1.25/pace.py --streams docs/v1.18/streams.csv --out reports/nine/run1
+python3 docs/v1.25/check.py --dir reports/nine/run1
+```
+
+### Powtórzenie par 8 i 9 ms
+
+[Eksperyment 1.26](v1.26/README.md) powtarza pary 8 i 9 ms po przerwie.
+
+```bash
+python3 docs/v1.26/check_all.py
+python3 docs/v1.26/check_dispatch.py -v
+python3 docs/v1.26/pace.py --streams docs/v1.18/streams.csv --out reports/again/run1
+python3 docs/v1.26/check.py --dir reports/again/run1
+```
+
+### Przyczyny dodatkowych przesunięć
+
+[Eksperyment 1.27](v1.27/README.md) klasyfikuje zapisane decyzje z serii 1.23–1.26. Nie wymaga ROS 2.
+
+```bash
+python3 docs/v1.27/check.py
+python3 docs/v1.27/classify.py --out reports/causes
+```
+
+### Zapas czasu kroku decyzji
+
+[Eksperyment 1.28](v1.28/README.md) liczy zapas czasu na starcie kroku decyzji w zapisach 1.25 i 1.26. Nie wymaga ROS 2.
+
+```bash
+python3 docs/v1.28/check.py
+python3 docs/v1.28/slack.py --out reports/slack
+```
+
+### Ostatnia publikacja przed decyzją
+
+[Eksperyment 1.29](v1.29/README.md) sprawdza, czy `drain` przyjął ostatnią publikację sprzed decyzji w zapisach 1.25 i 1.26. Nie wymaga ROS 2.
+
+```bash
+python3 docs/v1.29/check.py
+python3 docs/v1.29/last.py --out reports/last
+```
+
+### Spóźnione odczyty przy dodatkowych przesunięciach
+
+[Eksperyment 1.30](v1.30/README.md) dzieli dodatkowe przesunięcia z 1.25 i 1.26 według spóźnionych odczytów i pominiętych kroków. Nie wymaga ROS 2.
+
+```bash
+python3 docs/v1.30/check.py
+python3 docs/v1.30/late.py --out reports/late
+```
+
+### Treść odczytu odrzuconego po terminie
+
+[Eksperyment 1.31](v1.31/README.md) zapisuje treść odczytów odrzuconych po terminie kroku przy budżecie 8 ms.
+
+```bash
+python3 docs/v1.31/check_all.py
+python3 docs/v1.31/check_dispatch.py -v
+python3 docs/v1.31/pace.py --streams docs/v1.18/streams.csv --out reports/late/run1
+python3 docs/v1.31/check.py --dir reports/late/run1
+```
+
+### Ostatnia publikacja u sąsiednich odbiorników
+
+[Eksperyment 1.32](v1.32/README.md) sprawdza, który odbiornik zapisał ostatnią publikację pominiętą przez `drain` w serii 1.31. Nie wymaga ROS 2.
+
+```bash
+python3 docs/v1.32/check.py
+python3 docs/v1.32/peers.py --out reports/peers
+```
+
+### Kolejność odbiorników przy ostatniej publikacji
+
+[Eksperyment 1.33](v1.33/README.md) sprawdza kolejność odbiorników w przypadkach, w których `latest` przyjął ostatnią publikację, a `drain` jej nie zapisał. Nie wymaga ROS 2.
+
+```bash
+python3 docs/v1.33/check.py
+python3 docs/v1.33/order.py --out reports/order
+```
+
+### Obsługa drain przed pozostałymi odbiornikami
+
+[Eksperyment 1.34](v1.34/README.md) obsługuje `drain` przed `single` i `latest` przy budżecie 8 ms.
+
+```bash
+python3 docs/v1.34/check_all.py
+python3 docs/v1.34/check_dispatch.py -v
+python3 docs/v1.34/pace.py --streams docs/v1.18/streams.csv --out reports/drain-first/run1
+python3 docs/v1.34/check.py --dir reports/drain-first/run1
+```
+
+### Porównanie kolejności drain i latest
+
+[Eksperyment 1.35](v1.35/README.md) porównuje w jednej parze kolejność `drain` pierwszy i `latest` pierwszy przy budżecie 8 ms.
+
+```bash
+python3 docs/v1.35/check_all.py
+python3 docs/v1.35/check_dispatch.py -v
+python3 docs/v1.35/pace.py --streams docs/v1.18/streams.csv --out reports/order-pair/run1
+python3 docs/v1.35/check.py --dir reports/order-pair/run1
+```
+
 ### Regulatory translacji
 
 [Implementacja](../drone_lab/regulators.py) porównuje zewnętrzną pętlę pozycji. Dla wszystkich wariantów pozostają wspólne sterowanie orientacją i kursem, alokacja ciągu oraz model silników.

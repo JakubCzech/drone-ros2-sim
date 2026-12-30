@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+<title id="title">Sześć powtórzeń budżetu 8 ms z obciążeniem hosta</title>
+<desc id="desc">Cztery serie nie dały dodatkowego przesunięcia. Dwie serie z większą liczbą pominiętych kroków dały łącznie trzy.</desc>
+<rect width="1100" height="520" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="30" fill="#143348" font-weight="700">Czy obciążenie hosta tłumaczy zbędne zdjęcie?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">6 uruchomień   /   90 sekwencji   /   8 ms   /   trzej odbiorcy</text>
+<line x1="36" y1="112" x2="1064" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="150" font-size="17" fill="#143348" font-weight="700">Seria</text>
+<text x="220" y="150" font-size="17" fill="#143348" font-weight="700">Dodatkowe</text>
+<text x="420" y="150" font-size="17" fill="#143348" font-weight="700">Pominięte kroki drain</text>
+<text x="36" y="200" font-size="18" fill="#006b5f" font-weight="700">run1</text>
+<text x="220" y="200" font-size="18" fill="#006b5f" font-weight="700">0</text>
+<text x="420" y="200" font-size="18" fill="#143348">13</text>
+<text x="36" y="245" font-size="18" fill="#006b5f" font-weight="700">run2</text>
+<text x="220" y="245" font-size="18" fill="#006b5f" font-weight="700">0</text>
+<text x="420" y="245" font-size="18" fill="#143348">6</text>
+<text x="36" y="290" font-size="18" fill="#006b5f" font-weight="700">run3</text>
+<text x="220" y="290" font-size="18" fill="#006b5f" font-weight="700">0</text>
+<text x="420" y="290" font-size="18" fill="#143348">3</text>
+<text x="36" y="335" font-size="18" fill="#006b5f" font-weight="700">run4</text>
+<text x="220" y="335" font-size="18" fill="#006b5f" font-weight="700">0</text>
+<text x="420" y="335" font-size="18" fill="#143348">16</text>
+<text x="36" y="380" font-size="18" fill="#a3431a" font-weight="700">run5</text>
+<text x="220" y="380" font-size="18" fill="#a3431a" font-weight="700">2</text>
+<text x="420" y="380" font-size="18" fill="#143348">50</text>
+<text x="36" y="425" font-size="18" fill="#a3431a" font-weight="700">run6</text>
+<text x="220" y="425" font-size="18" fill="#a3431a" font-weight="700">1</text>
+<text x="420" y="425" font-size="18" fill="#143348">33</text>
+<line x1="36" y1="460" x2="1064" y2="460" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="496" font-size="17" fill="#143348" font-weight="700">Średnie obciążenie było wyższe w seriach bez dodatkowego przesunięcia.</text>
+</g></svg>

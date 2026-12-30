@@ -1,0 +1,35 @@
+{
+  "decisions": 1080,
+  "extra": 31,
+  "extra_kinds": {
+    "late": 21,
+    "skipped_only": 8,
+    "neither": 2
+  },
+  "other": 1049,
+  "other_late": 77,
+  "neither": [
+    {
+      "version": "1.26",
+      "run": "run2",
+      "budget_ms": "9",
+      "seed": "1986",
+      "case": "edge20",
+      "fault": "early",
+      "callbacks": "8",
+      "last_mode": "ACQUIRE",
+      "age_ms": "50"
+    },
+    {
+      "version": "1.26",
+      "run": "run3",
+      "budget_ms": "9",
+      "seed": "1975",
+      "case": "medium_short",
+      "fault": "long",
+      "callbacks": "3",
+      "last_mode": "FOLLOW",
+      "age_ms": "250"
+    }
+  ]
+}

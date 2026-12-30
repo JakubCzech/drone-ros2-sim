@@ -1,0 +1,68 @@
+{
+  "runs": 3,
+  "streams": 90,
+  "budgets_ms": [
+    8,
+    9
+  ],
+  "run1": {
+    "8": {
+      "available": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 45.55555555555556,
+      "extra": 0,
+      "skipped": 33,
+      "load_mean": 1.7335111111111112,
+      "lost_hold": 3
+    },
+    "9": {
+      "available": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 50,
+      "extra": 1,
+      "skipped": 10,
+      "load_mean": 1.7390777777777777,
+      "lost_hold": 3
+    }
+  },
+  "run2": {
+    "8": {
+      "available": 90,
+      "age_p95_ms": 150,
+      "age_mean_ms": 54.77777777777778,
+      "extra": 5,
+      "skipped": 50,
+      "load_mean": 6.197,
+      "lost_hold": 4
+    },
+    "9": {
+      "available": 90,
+      "age_p95_ms": 150,
+      "age_mean_ms": 58.77777777777778,
+      "extra": 6,
+      "skipped": 20,
+      "load_mean": 6.194755555555555,
+      "lost_hold": 3
+    }
+  },
+  "run3": {
+    "8": {
+      "available": 90,
+      "age_p95_ms": 240,
+      "age_mean_ms": 72.77777777777777,
+      "extra": 7,
+      "skipped": 109,
+      "load_mean": 8.743855555555555,
+      "lost_hold": 4
+    },
+    "9": {
+      "available": 90,
+      "age_p95_ms": 150,
+      "age_mean_ms": 53.666666666666664,
+      "extra": 5,
+      "skipped": 52,
+      "load_mean": 8.755422222222222,
+      "lost_hold": 3
+    }
+  }
+}

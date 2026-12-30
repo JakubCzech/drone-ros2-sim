@@ -1,0 +1,10 @@
+{
+  "extra": 36,
+  "kinds": {
+    "drain_late": 12,
+    "latest_accepted": 13,
+    "unseen": 11
+  },
+  "unseen_latest_absent": 11,
+  "unseen_single_absent": 11
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Kolejność odbiorników przy ostatniej publikacji</title>
+<desc id="desc">W 13 z 13 przypadków latest działał przed drain i przyjął ostatnią publikację. Drain obsłużył krok decyzji w 11 z nich.</desc>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="28" fill="#143348" font-weight="700">Czy drain działał za późno względem latest?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">13 przypadków   /   latest przyjął ostatnią publikację   /   seria 1.31</text>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="180" font-size="18" fill="#143348" font-weight="700">latest przed drain</text>
+<text x="420" y="180" font-size="22" fill="#a3431a" font-weight="700">13 z 13</text>
+<text x="36" y="250" font-size="18" fill="#143348" font-weight="700">drain obsłużył krok decyzji</text>
+<text x="420" y="250" font-size="22" fill="#a3431a" font-weight="700">11 z 13</text>
+<line x1="36" y1="360" x2="964" y2="360" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="396" font-size="17" fill="#143348" font-weight="700">latest zdążył przyjąć wiadomość, zanim drain zaczął obsługę.</text>
+</g></svg>

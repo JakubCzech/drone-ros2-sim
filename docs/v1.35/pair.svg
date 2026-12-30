@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Porównanie kolejności drain pierwszy i latest pierwszy</title>
+<desc id="desc">W trzech parach drain pierwszy dał 6 dodatkowych przesunięć, a latest pierwszy 21.</desc>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="28" fill="#143348" font-weight="700">Czy kolejność zmienia zbędne zdjęcie?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">3 pary   /   90 sekwencji   /   budżet 8 ms   /   ROS 2 Lyrical</text>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="150" font-size="17" fill="#143348" font-weight="700">Para</text>
+<text x="240" y="150" font-size="17" fill="#143348" font-weight="700">drain pierwszy: P95 / dodatkowe</text>
+<text x="620" y="150" font-size="17" fill="#143348" font-weight="700">latest pierwszy: P95 / dodatkowe</text>
+<text x="36" y="210" font-size="18" fill="#143348" font-weight="700">run1</text>
+<text x="240" y="210" font-size="18" fill="#006b5f" font-weight="700">50 ms / 3</text>
+<text x="620" y="210" font-size="18" fill="#a3431a" font-weight="700">150 ms / 4</text>
+<text x="36" y="260" font-size="18" fill="#143348" font-weight="700">run2</text>
+<text x="240" y="260" font-size="18" fill="#006b5f" font-weight="700">150 ms / 1</text>
+<text x="620" y="260" font-size="18" fill="#a3431a" font-weight="700">340 ms / 9</text>
+<text x="36" y="310" font-size="18" fill="#143348" font-weight="700">run3</text>
+<text x="240" y="310" font-size="18" fill="#006b5f" font-weight="700">50 ms / 2</text>
+<text x="620" y="310" font-size="18" fill="#a3431a" font-weight="700">250 ms / 8</text>
+<line x1="36" y1="360" x2="964" y2="360" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="396" font-size="17" fill="#143348" font-weight="700">W każdej parze drain pierwszy dał mniej dodatkowych przesunięć.</text>
+</g></svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="title desc">
+<title id="title">Budżet 4, 6 i 7 ms dla odczytu grupowego</title>
+<desc id="desc">Jeden odbiornik odzyskuje P95 50 ms już przy 4 ms. Przy trzech odbiorcach 6 ms daje P95 50 ms, ale zostaje jedno dodatkowe przesunięcie.</desc>
+<rect width="1100" height="500" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="30" fill="#143348" font-weight="700">Jaki najkrótszy budżet odzyskuje 50 ms?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">90 sekwencji   /   odczyt do czterech wiadomości   /   ROS 2 Lyrical</text>
+<line x1="36" y1="112" x2="1064" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="430" y="150" font-size="17" fill="#143348" font-weight="700">4 ms</text>
+<text x="430" y="176" font-size="15" fill="#405d70">P95 / dodatkowe</text>
+<text x="640" y="150" font-size="17" fill="#143348" font-weight="700">6 ms</text>
+<text x="640" y="176" font-size="15" fill="#405d70">P95 / dodatkowe</text>
+<text x="850" y="150" font-size="17" fill="#143348" font-weight="700">7 ms</text>
+<text x="850" y="176" font-size="15" fill="#405d70">P95 / dodatkowe</text>
+<text x="36" y="230" font-size="17" fill="#006b5f" font-weight="700">Jeden odbiornik</text>
+<line x1="430" y1="222" x2="570" y2="222" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="213" width="10.8" height="18" rx="3" fill="#006b5f"/>
+<text x="448.8" y="230" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="430" y="258" font-size="16" fill="#143348">0 dodatkowe</text>
+<line x1="640" y1="222" x2="780" y2="222" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="640" y="213" width="10.8" height="18" rx="3" fill="#006b5f"/>
+<text x="658.8" y="230" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="640" y="258" font-size="16" fill="#143348">0 dodatkowe</text>
+<line x1="850" y1="222" x2="990" y2="222" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="850" y="213" width="10.8" height="18" rx="3" fill="#006b5f"/>
+<text x="868.8" y="230" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="850" y="258" font-size="16" fill="#143348">0 dodatkowe</text>
+<text x="36" y="320" font-size="17" fill="#a3431a" font-weight="700">Trzej odbiorcy</text>
+<line x1="430" y1="312" x2="570" y2="312" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="303" width="32.3" height="18" rx="3" fill="#a3431a"/>
+<text x="470.3" y="320" font-size="18" fill="#a3431a" font-weight="700">150</text>
+<text x="430" y="348" font-size="16" fill="#143348">3 dodatkowe</text>
+<line x1="640" y1="312" x2="780" y2="312" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="640" y="303" width="10.8" height="18" rx="3" fill="#a3431a"/>
+<text x="658.8" y="320" font-size="18" fill="#a3431a" font-weight="700">50</text>
+<text x="640" y="348" font-size="16" fill="#143348">1 dodatkowe</text>
+<line x1="850" y1="312" x2="990" y2="312" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="850" y="303" width="10.8" height="18" rx="3" fill="#a3431a"/>
+<text x="868.8" y="320" font-size="18" fill="#a3431a" font-weight="700">50</text>
+<text x="850" y="348" font-size="16" fill="#143348">1 dodatkowe</text>
+<line x1="36" y1="420" x2="1064" y2="420" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="458" font-size="17" fill="#143348" font-weight="700">P95 50 ms nie oznacza jeszcze zera dodatkowych przesunięć przy trzech odbiorcach.</text>
+</g></svg>

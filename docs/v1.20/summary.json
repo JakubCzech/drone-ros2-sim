@@ -1,0 +1,120 @@
+{
+  "streams": 90,
+  "replays": 360,
+  "layouts": [
+    "solo",
+    "trio"
+  ],
+  "budgets_ms": [
+    3,
+    8
+  ],
+  "solo_3": {
+    "missed_ticks": 43,
+    "drain": {
+      "n": 90,
+      "age_p95_ms": 150,
+      "age_mean_ms": 58.22222222222222,
+      "extra": 3,
+      "lost_hold": 4,
+      "skipped": 43
+    },
+    "history": {
+      "n": 90,
+      "age_p95_ms": 150,
+      "age_mean_ms": 58.22222222222222,
+      "extra": 3,
+      "lost_hold": 1,
+      "skipped": 43
+    }
+  },
+  "solo_8": {
+    "missed_ticks": 4,
+    "drain": {
+      "n": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 43.77777777777778,
+      "extra": 0,
+      "lost_hold": 3,
+      "skipped": 4
+    },
+    "history": {
+      "n": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 43.77777777777778,
+      "extra": 0,
+      "lost_hold": 0,
+      "skipped": 4
+    }
+  },
+  "trio_3": {
+    "missed_ticks": 656,
+    "latest": {
+      "n": 90,
+      "age_p95_ms": 650,
+      "age_mean_ms": 125.44444444444444,
+      "extra": 16,
+      "lost_hold": 21,
+      "skipped": 300
+    },
+    "single": {
+      "n": 90,
+      "age_p95_ms": 650,
+      "age_mean_ms": 173,
+      "extra": 25,
+      "lost_hold": 8,
+      "skipped": 220
+    },
+    "drain": {
+      "n": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 70.66666666666667,
+      "extra": 6,
+      "lost_hold": 3,
+      "skipped": 136
+    },
+    "history": {
+      "n": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 70.66666666666667,
+      "extra": 6,
+      "lost_hold": 1,
+      "skipped": 136
+    }
+  },
+  "trio_8": {
+    "missed_ticks": 34,
+    "latest": {
+      "n": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 77,
+      "extra": 10,
+      "lost_hold": 21,
+      "skipped": 11
+    },
+    "single": {
+      "n": 90,
+      "age_p95_ms": 350,
+      "age_mean_ms": 139.66666666666666,
+      "extra": 24,
+      "lost_hold": 3,
+      "skipped": 11
+    },
+    "drain": {
+      "n": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 44.44444444444444,
+      "extra": 0,
+      "lost_hold": 3,
+      "skipped": 12
+    },
+    "history": {
+      "n": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 44.44444444444444,
+      "extra": 0,
+      "lost_hold": 0,
+      "skipped": 12
+    }
+  }
+}

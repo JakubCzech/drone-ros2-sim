@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460" role="img" aria-labelledby="title desc">
+<title id="title">Budżet 6, 7 i 8 ms przy trzech odbiorcach</title>
+<desc id="desc">Przy 6, 7 i 8 ms P95 wieku odczytu grupowego wynosi 50 ms. Tylko 8 ms nie dało dodatkowego przesunięcia zdjęcia.</desc>
+<rect width="1100" height="460" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="30" fill="#143348" font-weight="700">Czy 8 ms nadal usuwa zbędne zdjęcie?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">90 sekwencji   /   trzej odbiorcy   /   jedno uruchomienie   /   ROS 2 Lyrical</text>
+<line x1="36" y1="112" x2="1064" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="150" font-size="17" fill="#143348" font-weight="700">Budżet</text>
+<text x="280" y="150" font-size="17" fill="#143348" font-weight="700">P95 wieku drain [ms]</text>
+<text x="640" y="150" font-size="17" fill="#143348" font-weight="700">Dodatkowe przesunięcia</text>
+<text x="900" y="150" font-size="17" fill="#143348" font-weight="700">Brak HOLD</text>
+<text x="36" y="210" font-size="18" fill="#a3431a" font-weight="700">6 ms</text>
+<line x1="280" y1="202" x2="560" y2="202" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="280" y="193" width="21.5" height="18" rx="3" fill="#a3431a"/>
+<text x="309.5" y="210" font-size="18" fill="#a3431a" font-weight="700">50</text>
+<text x="640" y="210" font-size="18" fill="#143348">2</text>
+<text x="900" y="210" font-size="18" fill="#143348">4 / 90</text>
+<text x="36" y="280" font-size="18" fill="#a3431a" font-weight="700">7 ms</text>
+<line x1="280" y1="272" x2="560" y2="272" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="280" y="263" width="21.5" height="18" rx="3" fill="#a3431a"/>
+<text x="309.5" y="280" font-size="18" fill="#a3431a" font-weight="700">50</text>
+<text x="640" y="280" font-size="18" fill="#143348">1</text>
+<text x="900" y="280" font-size="18" fill="#143348">4 / 90</text>
+<text x="36" y="350" font-size="18" fill="#006b5f" font-weight="700">8 ms</text>
+<line x1="280" y1="342" x2="560" y2="342" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="280" y="333" width="21.5" height="18" rx="3" fill="#006b5f"/>
+<text x="309.5" y="350" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="640" y="350" font-size="18" fill="#143348">0</text>
+<text x="900" y="350" font-size="18" fill="#143348">3 / 90</text>
+<line x1="36" y1="400" x2="1064" y2="400" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="436" font-size="17" fill="#143348" font-weight="700">P95 50 ms przy 6 i 7 ms nie wystarczyło, żeby uniknąć zbędnego zdjęcia.</text>
+</g></svg>

@@ -1,0 +1,18 @@
+{
+  "rmw": "rmw_fastrtps_cpp",
+  "streams": 90,
+  "replays": 180,
+  "retry_empty_spin": true,
+  "budgets_ms": [
+    8
+  ],
+  "layouts": [
+    "drain_first",
+    "latest_first"
+  ],
+  "published": 1566,
+  "received": 3547,
+  "ticks": 23040,
+  "hosts": 180,
+  "late": 161
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Trzy powtórzenia budżetu 8 ms</title>
+<desc id="desc">Dwa uruchomienia nie dały dodatkowego przesunięcia. Trzecie dało cztery, przy większej liczbie pominiętych kroków.</desc>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="30" fill="#143348" font-weight="700">Czy 8 ms zawsze wystarcza?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">3 uruchomienia   /   90 sekwencji   /   trzej odbiorcy   /   ROS 2 Lyrical</text>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="150" font-size="17" fill="#143348" font-weight="700">Uruchomienie</text>
+<text x="280" y="150" font-size="17" fill="#143348" font-weight="700">Dodatkowe przesunięcia</text>
+<text x="620" y="150" font-size="17" fill="#143348" font-weight="700">Pominięte kroki drain</text>
+<text x="36" y="210" font-size="18" fill="#006b5f" font-weight="700">run1</text>
+<text x="280" y="210" font-size="18" fill="#006b5f" font-weight="700">0</text>
+<text x="620" y="210" font-size="18" fill="#143348">6</text>
+<text x="36" y="270" font-size="18" fill="#006b5f" font-weight="700">run2</text>
+<text x="280" y="270" font-size="18" fill="#006b5f" font-weight="700">0</text>
+<text x="620" y="270" font-size="18" fill="#143348">9</text>
+<text x="36" y="330" font-size="18" fill="#a3431a" font-weight="700">run3</text>
+<text x="280" y="330" font-size="18" fill="#a3431a" font-weight="700">4</text>
+<text x="620" y="330" font-size="18" fill="#143348">48</text>
+<line x1="36" y1="360" x2="964" y2="360" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="396" font-size="17" fill="#143348" font-weight="700">P95 wieku drain pozostał 50 ms we wszystkich trzech seriach.</text>
+</g></svg>

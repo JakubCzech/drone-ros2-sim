@@ -1,0 +1,41 @@
+{
+  "runs": 3,
+  "streams": 90,
+  "budget_ms": 8,
+  "run1": {
+    "available": 90,
+    "age_p95_ms": 250,
+    "age_mean_ms": 78.44444444444444,
+    "extra": 8,
+    "last_late": 2,
+    "last_absent": 6,
+    "skipped": 491,
+    "load_mean": 29.772077777777778,
+    "drain_late": 87
+  },
+  "run2": {
+    "available": 89,
+    "age_p95_ms": 250,
+    "age_mean_ms": 78.65168539325843,
+    "extra": 11,
+    "last_late": 2,
+    "last_absent": 9,
+    "skipped": 917,
+    "load_mean": 27.468322222222223,
+    "drain_late": 130
+  },
+  "run3": {
+    "available": 89,
+    "age_p95_ms": 250,
+    "age_mean_ms": 94.04494382022472,
+    "extra": 17,
+    "last_late": 8,
+    "last_absent": 9,
+    "skipped": 752,
+    "load_mean": 27.62491111111111,
+    "drain_late": 128
+  },
+  "extra": 36,
+  "last_late": 12,
+  "last_absent": 24
+}

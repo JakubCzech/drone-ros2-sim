@@ -6,7 +6,109 @@ Laboratorium stabilizacji lotu i śledzenia syntetycznych postaci w symulacji 3D
 
 ![Panel lotu i detekcja z kamery w symulacji](docs/dashboard.png)
 
-## Wersja 1.18.0
+## Wersja 1.35.0
+
+W trzech parach przy budżecie 8 ms kolejność **drain pierwszy** dała łącznie 6 dodatkowych przesunięć `drain`, a **latest pierwszy** 21. W każdej parze drain pierwszy miał też niższy P95 wieku. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.35/README.md) · [Porównanie kolejności](docs/v1.35/pair.svg) · [Odtwarzanie obu kolejności](docs/experiments.md#porownanie-kolejnosci-drain-i-latest)
+
+### Wersja 1.34.0
+
+Gdy `drain` był obsługiwany pierwszy, trzy serie dały **łącznie 8 dodatkowych przesunięć `drain`**. P95 wieku wyniósł 140, 50 i 140 ms. Obciążenie było niższe niż w 1.31, więc ta seria nie oddziela samej kolejności. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.34/README.md) · [Drain jako pierwszy](docs/v1.34/first.svg) · [Odtwarzanie z kolejnością](docs/experiments.md#obsluga-drain-przed-pozostalymi-odbiornikami)
+
+### Wersja 1.33.0
+
+W **13 przypadkach** `latest` przyjął ostatnią publikację w kroku decyzji, a `drain` jej nie zapisał. We wszystkich tych przypadkach `latest` działał przed `drain`. W 11 z nich `drain` obsłużył ten sam krok. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.33/README.md) · [Kolejność odbiorników](docs/v1.33/order.svg) · [Porównanie kolejności](docs/experiments.md#kolejnosc-odbiornikow-przy-ostatniej-publikacji)
+
+### Wersja 1.32.0
+
+W 36 dodatkowych przesunięciach `drain` z 1.31 **13 ostatnich publikacji przyjął `latest`, a `drain` ich nie zapisał**. W 12 przypadkach `drain` zdjął tę wiadomość po terminie, a w 11 nie zapisał jej żaden odbiornik. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.32/README.md) · [Ostatnia publikacja u odbiorników](docs/v1.32/peers.svg) · [Porównanie odbiorników](docs/experiments.md#ostatnia-publikacja-u-sasiednich-odbiornikow)
+
+### Wersja 1.31.0
+
+Przy budżecie 8 ms i obciążeniu około 28 zapisaliśmy **36 dodatkowych przesunięć `drain`**. W 12 z nich ostatnia publikacja była spóźnionym odczytem. W 24 nie było jej ani wśród przyjętych, ani wśród spóźnionych wiadomości. P95 wieku wyniósł 250 ms. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.31/README.md) · [Spóźniona ostatnia publikacja](docs/v1.31/late.svg) · [Zapis spóźnionych odczytów](docs/experiments.md#tresc-odczytu-odrzuconego-po-terminie)
+
+### Wersja 1.30.0
+
+Z 31 dodatkowych przesunięć `drain` w seriach 1.25 i 1.26 **21 miało spóźniony odczyt**. Osiem miało tylko pominięty krok, a dwa nie miały żadnego z tych śladów. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.30/README.md) · [Spóźnione odczyty](docs/v1.30/late.svg) · [Klasyfikacja odczytów](docs/experiments.md#spoznione-odczyty-przy-dodatkowych-przesunieciach)
+
+### Wersja 1.29.0
+
+W seriach 1.25 i 1.26 **żadne z 31 dodatkowych przesunięć `drain`** nie przyjęło ostatniej publikacji sprzed decyzji. W pozostałych decyzjach `drain` przyjął ją w 1023 z 1049 przypadków. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.29/README.md) · [Ostatnia publikacja](docs/v1.29/last.svg) · [Porównanie odbioru](docs/experiments.md#ostatnia-publikacja-przed-decyzja)
+
+### Wersja 1.28.0
+
+Przy dodatkowych przesunięciach `drain` wykonanych na czas mediana zapasu kroku decyzji wyniosła **6,54 ms**. Przy pozostałych decyzjach 7,79 ms. Tylko 2 z 24 takich decyzji miały mniej niż 1 ms zapasu. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.28/README.md) · [Zapas kroku decyzji](docs/v1.28/slack.svg) · [Pomiar zapasu](docs/experiments.md#zapas-czasu-kroku-decyzji)
+
+### Wersja 1.27.0
+
+W seriach 1.23–1.26 znaleźliśmy **38 dodatkowych przesunięć `drain`** przy lokalnym FOLLOW. Tylko 8 z nich pominęło krok decyzji. Pozostałe 30 wykonało ten krok na czas, ale stan był stary albo wskazywał inny tryb. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.27/README.md) · [Przyczyny przesunięć](docs/v1.27/causes.svg) · [Klasyfikacja zapisów](docs/experiments.md#przyczyny-dodatkowych-przesuniec)
+
+### Wersja 1.26.0
+
+Po przerwie powtórzone pary 8 i 9 ms dały **po 12 dodatkowych przesunięć `drain`**. P95 wieku 50 ms utrzymał się tylko w pierwszej parze, przy obciążeniu około 1,7. W kolejnych parach obciążenie wzrosło, a zbędne zdjęcia wróciły przy obu budżetach. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.26/README.md) · [Porównanie par](docs/v1.26/again.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#powtorzenie-par-8-i-9-ms)
+
+### Wersja 1.25.0
+
+W trzech parach uruchomień budżet 9 ms zmniejszył liczbę dodatkowych przesunięć `drain` **z 5 do 2** względem 8 ms, ale ich nie usunął. W najsłabszej parze 9 ms zostawiło jedną sekwencję bez przyjętego stanu. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.25/README.md) · [Porównanie par](docs/v1.25/nine.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#porownanie-8-i-9-ms)
+
+### Wersja 1.24.0
+
+W sześciu powtórzeniach budżetu 8 ms P95 wieku `drain` pozostał 50 ms. **Dodatkowe przesunięcia `drain` wystąpiły w dwóch seriach z większą liczbą pominiętych kroków, a nie przy wyższym średnim obciążeniu hosta.** Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.24/README.md) · [Porównanie serii](docs/v1.24/load.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#obciazenie-hosta-przy-8-ms)
+
+### Wersja 1.23.0
+
+W trzech powtórzeniach budżetu 8 ms przy trzech odbiorcach P95 wieku `drain` pozostał 50 ms. **Zero dodatkowych przesunięć `drain` wystąpiło w dwóch seriach, a w trzeciej były cztery.** Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.23/README.md) · [Porównanie powtórzeń](docs/v1.23/repeat.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#powtorzenia-budzetu-8-ms)
+
+### Wersja 1.22.0
+
+W jednym uruchomieniu przy trzech odbiorcach budżety 6, 7 i 8 ms dały P95 wieku `drain` 50 ms. **Tylko 8 ms nie wykonało dodatkowego przesunięcia `drain`.** Przy 6 ms były dwa takie przypadki, przy 7 ms jeden. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.22/README.md) · [Porównanie budżetów](docs/v1.22/confirm.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#potwierdzenie-budzetu-8-ms)
+
+### Wersja 1.21.0
+
+Jeden odbiornik odzyskał wynik modelu już przy 4 ms: **P95 wieku `drain` 50 ms** i zero dodatkowych przesunięć tego odbiornika. Przy trzech odbiorcach 6 ms też dało P95 50 ms dla `drain`, ale raz przyspieszyło zdjęcie po długiej pauzie. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.21/README.md) · [Porównanie budżetów](docs/v1.21/window.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#budzet-4-6-i-7-ms)
+
+### Wersja 1.20.0
+
+Samo ograniczenie do jednego odbiornika nie zastąpiło budżetu 8 ms. Przy 3 ms odczyt grupowy bez sąsiednich subskrypcji obniżył **95. percentyl wieku z 250 do 150 ms**, ale nie odzyskał 50 ms z modelu. Przy 8 ms jeden i trzej odbiorcy osiągnęli 50 ms dla `drain`. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.20/README.md) · [Porównanie układów](docs/v1.20/layout.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#jeden-odbiornik-i-trzej-odbiorcy)
+
+### Wersja 1.19.0
+
+Przy 8 ms na obsługę kolejki w kroku 10 ms odczyt do czterech wiadomości odzyskał wynik modelu z 1.18. W 90 sekwencjach ROS 2 **95. percentyl wieku stanu `drain` spadł z 250 do 50 ms** względem budżetu 3 ms. Dodatkowe przesunięcia `drain` zmalały z 9 do 0. Samo wydłużenie okna nie poprawiło odbiornika z jednym miejscem. Domyślny sterownik i tematy ROS pozostały bez zmian.
+
+[Raport i dziennik badań](docs/v1.19/README.md) · [Porównanie budżetów](docs/v1.19/budget.svg) · [Odtwarzanie w ROS 2](docs/experiments.md#budzet-obslugi-kolejki-trybu)
+
+### Wersja 1.18.0
 
 Po pauzie odbiornika kamera może odczytać do czterech wiadomości o trybie lotu w jednym kroku. W 360 lotach MuJoCo **95. percentyl wieku informacji spadł z 250 do 50 ms** względem kolejki na jedną wiadomość. Znacznik wejścia w HOLD pozwolił rozpoznać także krótkie przerwy. Czas powrotu do FOLLOW pozostał taki sam.
 
@@ -124,6 +226,23 @@ Filtr hamowania w symulacji CF2X ogranicza prędkość w pobliżu przedniej gran
 | Limit oczekiwania i decyzja o zdjęciu na podstawie trybu lotu | `make benchmark-latency JOBS=4` |
 | Opóźnione lub utracone komunikaty o trybie lotu | `make benchmark-mode JOBS=4` |
 | Pauzy odbiornika i historia HOLD | `make benchmark-backlog JOBS=4` |
+| Budżet 3, 5 i 8 ms na obsługę kolejki trybu | `python3 docs/v1.19/check.py` |
+| Jeden odbiornik i trzej odbiorcy przy 3 i 8 ms | `python3 docs/v1.20/check.py` |
+| Budżet 4, 6 i 7 ms dla odczytu grupowego | `python3 docs/v1.21/check.py` |
+| Potwierdzenie 6, 7 i 8 ms przy trzech odbiorcach | `python3 docs/v1.22/check.py` |
+| Trzy powtórzenia budżetu 8 ms | `python3 docs/v1.23/check_all.py` |
+| Obciążenie hosta przy sześciu powtórzeniach 8 ms | `python3 docs/v1.24/check_all.py` |
+| Porównanie 8 i 9 ms w trzech parach | `python3 docs/v1.25/check_all.py` |
+| Powtórzenie par 8 i 9 ms po przerwie | `python3 docs/v1.26/check_all.py` |
+| Przyczyny dodatkowych przesunięć w seriach 1.23–1.26 | `python3 docs/v1.27/check.py` |
+| Zapas czasu na starcie kroku decyzji | `python3 docs/v1.28/check.py` |
+| Ostatnia publikacja przed decyzją kamery | `python3 docs/v1.29/check.py` |
+| Spóźnione odczyty przy dodatkowych przesunięciach | `python3 docs/v1.30/check.py` |
+| Treść odczytu odrzuconego po terminie kroku | `python3 docs/v1.31/check_all.py` |
+| Ostatnia publikacja u sąsiednich odbiorników | `python3 docs/v1.32/check.py` |
+| Kolejność odbiorników przy ostatniej publikacji | `python3 docs/v1.33/check.py` |
+| Obsługa drain przed pozostałymi odbiornikami | `python3 docs/v1.34/check_all.py` |
+| Porównanie kolejności drain pierwszy i latest pierwszy | `python3 docs/v1.35/check_all.py` |
 | Dokładność limitu 800 ms i porównanie z 234 lotami z wersji 1.11 | `make benchmark-deadline JOBS=4` |
 | Opóźniony wynik kamery, utrata wiadomości i zasłonięcie postaci | `make benchmark-expiry JOBS=4` |
 | Ostrzeżenia przed utratą FOLLOW, kalibracja i testy na nowych ziarnach | `make benchmark-risk JOBS=4` |
