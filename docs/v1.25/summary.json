@@ -1,0 +1,56 @@
+{
+  "runs": 3,
+  "streams": 90,
+  "budgets_ms": [
+    8,
+    9
+  ],
+  "run1": {
+    "8": {
+      "available": 90,
+      "age_p95_ms": 140,
+      "extra": 4,
+      "skipped": 55,
+      "lost_hold": 3
+    },
+    "9": {
+      "available": 89,
+      "age_p95_ms": 50,
+      "extra": 2,
+      "skipped": 57,
+      "lost_hold": 3
+    }
+  },
+  "run2": {
+    "8": {
+      "available": 90,
+      "age_p95_ms": 50,
+      "extra": 1,
+      "skipped": 11,
+      "lost_hold": 3
+    },
+    "9": {
+      "available": 90,
+      "age_p95_ms": 50,
+      "extra": 0,
+      "skipped": 3,
+      "lost_hold": 3
+    }
+  },
+  "run3": {
+    "8": {
+      "available": 90,
+      "age_p95_ms": 50,
+      "extra": 0,
+      "skipped": 14,
+      "lost_hold": 4
+    },
+    "9": {
+      "available": 90,
+      "age_p95_ms": 50,
+      "extra": 0,
+      "skipped": 4,
+      "lost_hold": 3
+    }
+  }
+}

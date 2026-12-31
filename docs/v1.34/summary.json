@@ -1,0 +1,34 @@
+{
+  "runs": 3,
+  "streams": 90,
+  "budget_ms": 8,
+  "order": [
+    "drain",
+    "single",
+    "latest"
+  ],
+  "run1": {
+    "available": 90,
+    "age_p95_ms": 140,
+    "age_mean_ms": 62.666666666666664,
+    "extra": 2,
+    "skipped": 154,
+    "load_mean": 20.548366666666666
+  },
+  "run2": {
+    "available": 90,
+    "age_p95_ms": 50,
+    "age_mean_ms": 49.666666666666664,
+    "extra": 2,
+    "skipped": 129,
+    "load_mean": 21.159755555555556
+  },
+  "run3": {
+    "available": 90,
+    "age_p95_ms": 140,
+    "age_mean_ms": 61.77777777777778,
+    "extra": 4,
+    "skipped": 63,
+    "load_mean": 18.346744444444443
+  }
+}

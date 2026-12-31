@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+<title id="title">Jeden odbiornik i trzech odbiorców przy 3 i 8 ms</title>
+<desc id="desc">Przy 8 ms odczyt grupowy osiąga P95 50 ms w obu układach. Przy 3 ms nawet jeden odbiornik zostaje przy 150 ms.</desc>
+<rect width="1100" height="520" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="30" fill="#143348" font-weight="700">Czy 3 ms wystarcza jednemu odbiornikowi?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">90 sekwencji   /   odczyt do czterech wiadomości   /   ROS 2 Lyrical</text>
+<line x1="36" y1="112" x2="1064" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="150" font-size="17" fill="#143348" font-weight="700">Układ</text>
+<text x="430" y="150" font-size="17" fill="#143348" font-weight="700">P95 wieku [ms]</text>
+<text x="760" y="150" font-size="17" fill="#143348" font-weight="700">Pominięte kroki</text>
+<text x="940" y="150" font-size="17" fill="#143348" font-weight="700">Brak HOLD</text>
+<text x="36" y="200" font-size="17" fill="#a3431a" font-weight="700">Jeden odbiornik, 3 ms</text>
+<line x1="430" y1="192" x2="710" y2="192" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="183" width="64.6" height="18" rx="3" fill="#a3431a"/>
+<text x="502.6" y="200" font-size="18" fill="#a3431a" font-weight="700">150</text>
+<text x="760" y="200" font-size="18" fill="#143348">43</text>
+<text x="940" y="200" font-size="18" fill="#143348">4 / 90</text>
+<text x="36" y="270" font-size="17" fill="#a3431a" font-weight="700">Trzej odbiorcy, 3 ms</text>
+<line x1="430" y1="262" x2="710" y2="262" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="253" width="107.7" height="18" rx="3" fill="#a3431a"/>
+<text x="545.7" y="270" font-size="18" fill="#a3431a" font-weight="700">250</text>
+<text x="760" y="270" font-size="18" fill="#143348">136</text>
+<text x="940" y="270" font-size="18" fill="#143348">3 / 90</text>
+<text x="36" y="340" font-size="17" fill="#006b5f" font-weight="700">Jeden odbiornik, 8 ms</text>
+<line x1="430" y1="332" x2="710" y2="332" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="323" width="21.5" height="18" rx="3" fill="#006b5f"/>
+<text x="459.5" y="340" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="760" y="340" font-size="18" fill="#143348">4</text>
+<text x="940" y="340" font-size="18" fill="#143348">3 / 90</text>
+<text x="36" y="410" font-size="17" fill="#006b5f" font-weight="700">Trzej odbiorcy, 8 ms</text>
+<line x1="430" y1="402" x2="710" y2="402" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="393" width="21.5" height="18" rx="3" fill="#006b5f"/>
+<text x="459.5" y="410" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="760" y="410" font-size="18" fill="#143348">12</text>
+<text x="940" y="410" font-size="18" fill="#143348">3 / 90</text>
+<line x1="36" y1="460" x2="1064" y2="460" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="496" font-size="17" fill="#143348" font-weight="700">Samo ograniczenie do jednego odbiornika nie zastąpiło budżetu 8 ms.</text>
+</g></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Przyczyny dodatkowych przesunięć w seriach 1.23–1.26</title>
+<desc id="desc">Z 38 dodatkowych przesunięć 8 pominęło krok decyzji, 13 zostawiło stary FOLLOW, a 17 przyjęło inny tryb na czas.</desc>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="28" fill="#143348" font-weight="700">Dlaczego kamera przesuwa zdjęcie za wcześnie?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">38 przypadków   /   serie 1.23–1.26   /   odbiornik drain   /   lokalny FOLLOW</text>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="180" font-size="18" fill="#143348" font-weight="700">Pominięty krok decyzji</text>
+<rect x="360" y="158" width="184" height="28" fill="#a3431a"/>
+<text x="554" y="180" font-size="18" fill="#143348" font-weight="700">8</text>
+<text x="36" y="240" font-size="18" fill="#143348" font-weight="700">FOLLOW na czas, ale stary</text>
+<rect x="360" y="218" width="274" height="28" fill="#a3431a"/>
+<text x="644" y="240" font-size="18" fill="#143348" font-weight="700">13</text>
+<text x="36" y="300" font-size="18" fill="#143348" font-weight="700">Inny tryb na czas</text>
+<rect x="360" y="278" width="346" height="28" fill="#a3431a"/>
+<text x="716" y="300" font-size="18" fill="#143348" font-weight="700">17</text>
+<line x1="36" y1="360" x2="964" y2="360" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="396" font-size="17" fill="#143348" font-weight="700">Większość zbędnych zdjęć powstała przy kroku decyzji wykonanym na czas.</text>
+</g></svg>

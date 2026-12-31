@@ -1,0 +1,11 @@
+{
+  "decisions": 1080,
+  "extra": 31,
+  "extra_accepted_last": 0,
+  "extra_published_after_start": 0,
+  "other": 1049,
+  "other_accepted_last": 1023,
+  "other_missed_last": 26,
+  "other_missed_follow_kept": 15,
+  "other_missed_acquire": 11
+}

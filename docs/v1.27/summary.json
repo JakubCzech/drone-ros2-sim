@@ -1,0 +1,57 @@
+{
+  "cases": 38,
+  "kinds": {
+    "missed": 8,
+    "stale_follow": 13,
+    "wrong_mode": 17
+  },
+  "1.23": {
+    "cases": 4,
+    "missed": 0,
+    "stale_follow": 1,
+    "wrong_mode": 3
+  },
+  "1.24": {
+    "cases": 3,
+    "missed": 1,
+    "stale_follow": 2,
+    "wrong_mode": 0
+  },
+  "1.25": {
+    "cases": 7,
+    "missed": 3,
+    "stale_follow": 3,
+    "wrong_mode": 1
+  },
+  "1.26": {
+    "cases": 24,
+    "missed": 4,
+    "stale_follow": 7,
+    "wrong_mode": 13
+  },
+  "budget_8": {
+    "cases": 24,
+    "missed": 4,
+    "stale_follow": 8,
+    "wrong_mode": 12
+  },
+  "budget_9": {
+    "cases": 14,
+    "missed": 4,
+    "stale_follow": 5,
+    "wrong_mode": 5
+  },
+  "cases_faults": {
+    "quick/long": 8,
+    "edge20/open": 1,
+    "edge20/replay": 3,
+    "edge20/long": 6,
+    "medium_short/tail": 1,
+    "quick/replay": 5,
+    "quick/tail": 2,
+    "medium_short/long": 5,
+    "edge90/long": 1,
+    "edge20/tail": 4,
+    "edge20/early": 2
+  }
+}

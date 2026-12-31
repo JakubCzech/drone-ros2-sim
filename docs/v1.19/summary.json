@@ -1,0 +1,138 @@
+{
+  "streams": 90,
+  "replays": 270,
+  "budgets_ms": [
+    3,
+    5,
+    8
+  ],
+  "3": {
+    "missed_ticks": 651,
+    "latest": {
+      "flights": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 86.66666666666667,
+      "extra": 9,
+      "missed": 0,
+      "lost_hold": 21,
+      "skipped": 76,
+      "late": 21
+    },
+    "single": {
+      "flights": 90,
+      "age_p95_ms": 350,
+      "age_mean_ms": 146.77777777777777,
+      "extra": 25,
+      "missed": 0,
+      "lost_hold": 4,
+      "skipped": 210,
+      "late": 29
+    },
+    "drain": {
+      "flights": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 89.55555555555556,
+      "extra": 9,
+      "missed": 0,
+      "lost_hold": 5,
+      "skipped": 365,
+      "late": 51
+    },
+    "history": {
+      "flights": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 89.55555555555556,
+      "extra": 9,
+      "missed": 0,
+      "lost_hold": 3,
+      "skipped": 365,
+      "late": 51
+    }
+  },
+  "5": {
+    "missed_ticks": 259,
+    "latest": {
+      "flights": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 108.88888888888889,
+      "extra": 15,
+      "missed": 0,
+      "lost_hold": 21,
+      "skipped": 187,
+      "late": 17
+    },
+    "single": {
+      "flights": 90,
+      "age_p95_ms": 350,
+      "age_mean_ms": 145.22222222222223,
+      "extra": 24,
+      "missed": 0,
+      "lost_hold": 4,
+      "skipped": 18,
+      "late": 9
+    },
+    "drain": {
+      "flights": 90,
+      "age_p95_ms": 150,
+      "age_mean_ms": 62.22222222222222,
+      "extra": 4,
+      "missed": 0,
+      "lost_hold": 4,
+      "skipped": 54,
+      "late": 13
+    },
+    "history": {
+      "flights": 90,
+      "age_p95_ms": 150,
+      "age_mean_ms": 62.22222222222222,
+      "extra": 4,
+      "missed": 0,
+      "lost_hold": 1,
+      "skipped": 54,
+      "late": 13
+    }
+  },
+  "8": {
+    "missed_ticks": 97,
+    "latest": {
+      "flights": 90,
+      "age_p95_ms": 250,
+      "age_mean_ms": 81.44444444444444,
+      "extra": 10,
+      "missed": 0,
+      "lost_hold": 21,
+      "skipped": 33,
+      "late": 5
+    },
+    "single": {
+      "flights": 90,
+      "age_p95_ms": 350,
+      "age_mean_ms": 145.22222222222223,
+      "extra": 24,
+      "missed": 0,
+      "lost_hold": 3,
+      "skipped": 58,
+      "late": 10
+    },
+    "drain": {
+      "flights": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 44.44444444444444,
+      "extra": 0,
+      "missed": 0,
+      "lost_hold": 3,
+      "skipped": 6,
+      "late": 4
+    },
+    "history": {
+      "flights": 90,
+      "age_p95_ms": 50,
+      "age_mean_ms": 44.44444444444444,
+      "extra": 0,
+      "missed": 0,
+      "lost_hold": 0,
+      "skipped": 6,
+      "late": 4
+    }
+  }
+}

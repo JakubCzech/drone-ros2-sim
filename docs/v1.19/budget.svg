@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" role="img" aria-labelledby="title desc">
+<title id="title">Czas na obsługę kolejki trybu w kroku 10 ms</title>
+<desc id="desc">Przy 8 ms odczyt do czterech wiadomości odzyskuje 95. percentyl wieku 50 ms z modelu. Przy 3 ms ten sam odbiornik zostaje przy 250 ms.</desc>
+<rect width="1240" height="640" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="32" fill="#143348" font-weight="700">Ile czasu potrzebuje odbiornik w kroku 10 ms?</text>
+<text x="36" y="90" font-size="19" fill="#405d70">90 sekwencji   /   3 budżety   /   naprzemienna kolejność   /   ROS 2 Lyrical</text>
+<line x1="36" y1="116" x2="1204" y2="116" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="156" font-size="18" fill="#143348" font-weight="700">Odbiornik</text>
+<text x="430" y="156" font-size="18" fill="#143348" font-weight="700">3 ms na krok</text>
+<text x="430" y="182" font-size="15" fill="#405d70">P95 wieku [ms]</text>
+<text x="580" y="182" font-size="15" fill="#405d70">Pominięte kroki</text>
+<text x="690" y="156" font-size="18" fill="#143348" font-weight="700">5 ms na krok</text>
+<text x="690" y="182" font-size="15" fill="#405d70">P95 wieku [ms]</text>
+<text x="840" y="182" font-size="15" fill="#405d70">Pominięte kroki</text>
+<text x="950" y="156" font-size="18" fill="#143348" font-weight="700">8 ms na krok</text>
+<text x="950" y="182" font-size="15" fill="#405d70">P95 wieku [ms]</text>
+<text x="1100" y="182" font-size="15" fill="#405d70">Pominięte kroki</text>
+<text x="36" y="230" font-size="17" fill="#326282" font-weight="700">1 miejsce, 1 odczyt</text>
+<line x1="430" y1="222" x2="570" y2="222" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="213" width="53.8" height="18" rx="3" fill="#326282"/>
+<text x="491.8" y="230" font-size="18" fill="#326282" font-weight="700">250</text>
+<text x="580" y="230" font-size="18" fill="#143348">76</text>
+<line x1="690" y1="222" x2="830" y2="222" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="690" y="213" width="53.8" height="18" rx="3" fill="#326282"/>
+<text x="751.8" y="230" font-size="18" fill="#326282" font-weight="700">250</text>
+<text x="840" y="230" font-size="18" fill="#143348">187</text>
+<line x1="950" y1="222" x2="1090" y2="222" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="950" y="213" width="53.8" height="18" rx="3" fill="#326282"/>
+<text x="1011.8" y="230" font-size="18" fill="#326282" font-weight="700">250</text>
+<text x="1100" y="230" font-size="18" fill="#143348">33</text>
+<text x="36" y="310" font-size="17" fill="#a3431a" font-weight="700">4 miejsca, 1 odczyt</text>
+<line x1="430" y1="302" x2="570" y2="302" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="293" width="75.4" height="18" rx="3" fill="#a3431a"/>
+<text x="513.4" y="310" font-size="18" fill="#a3431a" font-weight="700">350</text>
+<text x="580" y="310" font-size="18" fill="#143348">210</text>
+<line x1="690" y1="302" x2="830" y2="302" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="690" y="293" width="75.4" height="18" rx="3" fill="#a3431a"/>
+<text x="773.4" y="310" font-size="18" fill="#a3431a" font-weight="700">350</text>
+<text x="840" y="310" font-size="18" fill="#143348">18</text>
+<line x1="950" y1="302" x2="1090" y2="302" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="950" y="293" width="75.4" height="18" rx="3" fill="#a3431a"/>
+<text x="1033.4" y="310" font-size="18" fill="#a3431a" font-weight="700">350</text>
+<text x="1100" y="310" font-size="18" fill="#143348">58</text>
+<text x="36" y="390" font-size="17" fill="#006b5f" font-weight="700">4 miejsca, do 4 odczytów</text>
+<line x1="430" y1="382" x2="570" y2="382" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="373" width="53.8" height="18" rx="3" fill="#006b5f"/>
+<text x="491.8" y="390" font-size="18" fill="#006b5f" font-weight="700">250</text>
+<text x="580" y="390" font-size="18" fill="#143348">365</text>
+<line x1="690" y1="382" x2="830" y2="382" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="690" y="373" width="32.3" height="18" rx="3" fill="#006b5f"/>
+<text x="730.3" y="390" font-size="18" fill="#006b5f" font-weight="700">150</text>
+<text x="840" y="390" font-size="18" fill="#143348">54</text>
+<line x1="950" y1="382" x2="1090" y2="382" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="950" y="373" width="10.8" height="18" rx="3" fill="#006b5f"/>
+<text x="968.8" y="390" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="1100" y="390" font-size="18" fill="#143348">6</text>
+<text x="36" y="470" font-size="17" fill="#006b5f" font-weight="700">Jak wyżej + czas HOLD</text>
+<line x1="430" y1="462" x2="570" y2="462" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="430" y="453" width="53.8" height="18" rx="3" fill="#006b5f"/>
+<text x="491.8" y="470" font-size="18" fill="#006b5f" font-weight="700">250</text>
+<text x="580" y="470" font-size="18" fill="#143348">365</text>
+<line x1="690" y1="462" x2="830" y2="462" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="690" y="453" width="32.3" height="18" rx="3" fill="#006b5f"/>
+<text x="730.3" y="470" font-size="18" fill="#006b5f" font-weight="700">150</text>
+<text x="840" y="470" font-size="18" fill="#143348">54</text>
+<line x1="950" y1="462" x2="1090" y2="462" stroke="#d1dfe6" stroke-width="2"/>
+<rect x="950" y="453" width="10.8" height="18" rx="3" fill="#006b5f"/>
+<text x="968.8" y="470" font-size="18" fill="#006b5f" font-weight="700">50</text>
+<text x="1100" y="470" font-size="18" fill="#143348">6</text>
+<line x1="36" y1="530" x2="1204" y2="530" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="568" font-size="18" fill="#143348" font-weight="700">Przy 8 ms odczyt grupowy nie wykonał dodatkowego przesunięcia zdjęcia.</text>
+<text x="36" y="600" font-size="16" fill="#405d70">Pominięte kroki liczymy raz na odbiornik. Znacznik HOLD nie zmienia decyzji kamery.</text>
+</g></svg>

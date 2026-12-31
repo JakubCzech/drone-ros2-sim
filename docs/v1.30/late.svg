@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Spóźnione odczyty przy dodatkowych przesunięciach</title>
+<desc id="desc">Z 31 dodatkowych przesunięć 21 miało spóźniony odczyt, 8 tylko pominięty krok, a 2 żadnego z tych śladów.</desc>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="28" fill="#143348" font-weight="700">Czy wiadomość przyszła po terminie?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">31 dodatkowych przesunięć   /   serie 1.25 i 1.26   /   odbiornik drain</text>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="180" font-size="18" fill="#143348" font-weight="700">Był spóźniony odczyt</text>
+<rect x="430" y="158" width="376" height="28" fill="#a3431a"/>
+<text x="816" y="180" font-size="18" fill="#143348" font-weight="700">21</text>
+<text x="36" y="240" font-size="18" fill="#143348" font-weight="700">Tylko pominięty krok</text>
+<rect x="430" y="218" width="168" height="28" fill="#a3431a"/>
+<text x="608" y="240" font-size="18" fill="#143348" font-weight="700">8</text>
+<text x="36" y="300" font-size="18" fill="#143348" font-weight="700">Bez spóźnienia i bez pominięcia</text>
+<rect x="430" y="278" width="72" height="28" fill="#a3431a"/>
+<text x="512" y="300" font-size="18" fill="#143348" font-weight="700">2</text>
+<line x1="36" y1="360" x2="964" y2="360" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="396" font-size="17" fill="#143348" font-weight="700">Dwa zbędne zdjęcia nie miały ani spóźnionego odczytu, ani pominiętego kroku.</text>
+</g></svg>

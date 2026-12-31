@@ -1,0 +1,14 @@
+run,seed,case,fault,order,latest_before_drain,latest_tick,decision_tick,drain_missed,drain_taken,last_mode,age_ms
+run1,1975,quick,long,latest single drain,True,1184,1184,0,2,FOLLOW,340
+run1,1997,quick,long,latest single drain,True,1184,1184,0,3,FOLLOW,240
+run2,1975,quick,long,latest single drain,True,1184,1184,0,3,FOLLOW,240
+run2,1975,medium_short,replay,latest single drain,True,1185,1185,1,0,HOLD,450
+run2,1975,edge90,tail,latest single drain,True,1185,1185,1,0,HOLD,250
+run2,1986,edge20,long,latest single drain,True,1185,1185,0,3,ACQUIRE,150
+run2,1997,quick,long,latest single drain,True,1184,1184,0,3,FOLLOW,240
+run2,1997,edge20,long,latest single drain,True,1185,1185,0,1,FOLLOW,650
+run3,1975,quick,long,latest single drain,True,1184,1184,0,3,FOLLOW,240
+run3,1986,edge20,long,latest single drain,True,1185,1185,0,3,ACQUIRE,150
+run3,1997,quick,long,latest single drain,True,1184,1184,0,3,FOLLOW,240
+run3,1997,medium_short,replay,latest single drain,True,1185,1185,0,1,FOLLOW,250
+run3,1997,edge90,tail,latest single drain,True,1185,1185,0,2,ACQUIRE,150

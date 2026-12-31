@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Czy drain przyjął ostatnią publikację przed decyzją</title>
+<desc id="desc">Żadne z 31 dodatkowych przesunięć nie przyjęło ostatniej publikacji. W pozostałych decyzjach przyjęło ją 1023 z 1049.</desc>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="28" fill="#143348" font-weight="700">Czy kamera dostała ostatnią wiadomość?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">1080 decyzji drain   /   serie 1.25 i 1.26   /   publikacja przed decyzją</text>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="180" font-size="18" fill="#143348" font-weight="700">Zbędne zdjęcie</text>
+<text x="360" y="180" font-size="22" fill="#a3431a" font-weight="700">0 z 31</text>
+<text x="560" y="180" font-size="18" fill="#143348">przyjęło ostatnią publikację</text>
+<text x="36" y="250" font-size="18" fill="#143348" font-weight="700">Pozostałe decyzje</text>
+<text x="360" y="250" font-size="22" fill="#006b5f" font-weight="700">1023 z 1049</text>
+<text x="560" y="250" font-size="18" fill="#143348">przyjęło ostatnią publikację</text>
+<line x1="36" y1="360" x2="964" y2="360" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="396" font-size="17" fill="#143348" font-weight="700">Brak ostatniej wiadomości był wspólny dla wszystkich zbędnych zdjęć.</text>
+</g></svg>

@@ -1,0 +1,60 @@
+{
+  "runs": 6,
+  "streams": 90,
+  "budget_ms": 8,
+  "layout": "trio",
+  "run1": {
+    "age_p95_ms": 50,
+    "age_mean_ms": 43.333333333333336,
+    "extra": 0,
+    "lost_hold": 3,
+    "skipped": 13,
+    "load_mean": 5.712022222222222,
+    "pub_p95_median_ns": 1198430
+  },
+  "run2": {
+    "age_p95_ms": 50,
+    "age_mean_ms": 43.333333333333336,
+    "extra": 0,
+    "lost_hold": 3,
+    "skipped": 6,
+    "load_mean": 4.616955555555555,
+    "pub_p95_median_ns": 755551
+  },
+  "run3": {
+    "age_p95_ms": 50,
+    "age_mean_ms": 43.333333333333336,
+    "extra": 0,
+    "lost_hold": 3,
+    "skipped": 3,
+    "load_mean": 4.3393,
+    "pub_p95_median_ns": 446161
+  },
+  "run4": {
+    "age_p95_ms": 50,
+    "age_mean_ms": 44.44444444444444,
+    "extra": 0,
+    "lost_hold": 3,
+    "skipped": 16,
+    "load_mean": 3.637111111111111,
+    "pub_p95_median_ns": 820350
+  },
+  "run5": {
+    "age_p95_ms": 50,
+    "age_mean_ms": 48.888888888888886,
+    "extra": 2,
+    "lost_hold": 3,
+    "skipped": 50,
+    "load_mean": 3.8887,
+    "pub_p95_median_ns": 1914607
+  },
+  "run6": {
+    "age_p95_ms": 50,
+    "age_mean_ms": 53.333333333333336,
+    "extra": 1,
+    "lost_hold": 4,
+    "skipped": 33,
+    "load_mean": 3.8138,
+    "pub_p95_median_ns": 2273318
+  }
+}

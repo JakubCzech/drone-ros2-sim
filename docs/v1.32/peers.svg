@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Gdzie pojawiła się ostatnia publikacja</title>
+<desc id="desc">Z 36 dodatkowych przesunięć 12 miało ostatnią publikację jako spóźniony odczyt drain, 13 jako przyjętą przez latest, a 11 nie zapisało jej u żadnego odbiornika.</desc>
+<rect width="1000" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="52" font-size="28" fill="#143348" font-weight="700">Czy wiadomość dotarła do innego odbiornika?</text>
+<text x="36" y="88" font-size="18" fill="#405d70">36 dodatkowych przesunięć   /   seria 1.31   /   ostatnia publikacja</text>
+<line x1="36" y1="112" x2="964" y2="112" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="180" font-size="18" fill="#143348" font-weight="700">drain zdjął ją po terminie</text>
+<rect x="430" y="158" width="256" height="28" fill="#a3431a"/>
+<text x="696" y="180" font-size="18" fill="#143348" font-weight="700">12</text>
+<text x="36" y="240" font-size="18" fill="#143348" font-weight="700">latest przyjął ją na czas</text>
+<rect x="430" y="218" width="274" height="28" fill="#a3431a"/>
+<text x="714" y="240" font-size="18" fill="#143348" font-weight="700">13</text>
+<text x="36" y="300" font-size="18" fill="#143348" font-weight="700">żaden odbiornik jej nie zapisał</text>
+<rect x="430" y="278" width="238" height="28" fill="#a3431a"/>
+<text x="678" y="300" font-size="18" fill="#143348" font-weight="700">11</text>
+<line x1="36" y1="360" x2="964" y2="360" stroke="#d1dfe6" stroke-width="2"/>
+<text x="36" y="396" font-size="17" fill="#143348" font-weight="700">Część wiadomości dotarła do latest, ale nie do drain.</text>
+</g></svg>

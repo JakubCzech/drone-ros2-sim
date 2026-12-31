@@ -1,0 +1,7 @@
+{
+  "cases": 13,
+  "latest_before_drain": 13,
+  "latest_on_decision": 13,
+  "drain_served_decision": 11,
+  "drain_missed_decision": 2
+}

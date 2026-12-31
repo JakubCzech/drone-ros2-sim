@@ -1,0 +1,28 @@
+{
+  "decisions": 1080,
+  "extra_ontime": {
+    "n": 24,
+    "min_ms": 0.237,
+    "p05_ms": 0.455,
+    "median_ms": 6.5365,
+    "under_1ms": 2,
+    "under_2ms": 2
+  },
+  "extra_missed": {
+    "n": 7,
+    "min_ms": -10.057,
+    "p05_ms": -10.057,
+    "median_ms": -2.904,
+    "under_1ms": 7,
+    "under_2ms": 7
+  },
+  "other": {
+    "n": 1049,
+    "min_ms": -6.416,
+    "p05_ms": 4.235,
+    "median_ms": 7.785,
+    "under_1ms": 8,
+    "under_2ms": 17
+  },
+  "extra_ontime_under_1ms": 2
+}
